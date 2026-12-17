@@ -14,7 +14,7 @@ from pathlib import Path
 
 from detprof import config, seals
 
-EXTRA_EXCLUDE = ["SEALS.json", ".git"]  # пишет seal --approve (машиночитаемое)
+EXTRA_EXCLUDE = ["SEALS.json", ".git"] + list(config.RELAY_EXEMPT)  # seal + relay
 
 
 def _ts() -> str:
