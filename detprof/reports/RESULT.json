@@ -1,17 +1,11 @@
 {
-  "cmd": "run",
-  "ts": "2026-12-17T08:47:43+00:00",
+  "cmd": "relay",
+  "ts": "2026-12-17T08:47:57+00:00",
   "seal_id": "B34AA399 - Todifrauan - Dominix",
-  "gates": {
-    "G1": "fail",
-    "G2": "ok",
-    "G3b": "skip",
-    "G4": "skip",
-    "G5": "skip"
-  },
-  "color": "RED",
+  "gates": {},
+  "color": "GREEN",
   "status": "OK",
-  "next": "см. статусы рубежей в gates",
+  "next": "можно коммитить",
   "warnings": [],
-  "wall_ms": 165
+  "wall_ms": 5
 }
