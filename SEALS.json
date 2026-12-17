@@ -1,0 +1,52 @@
+{
+  "v": 3,
+  "project": "Dp-review",
+  "created": "2026-12-15T15:02:35+00:00",
+  "algo": "sha256-lf",
+  "include": [
+    "detprof",
+    "CONSTITUTION.md",
+    "AGENT.md",
+    ".clinerules"
+  ],
+  "exclude": [
+    "detprof/reports",
+    "detprof/logs",
+    "STATUS.md",
+    "HEATMAP.md",
+    "dist",
+    "build",
+    ".venv",
+    "pycache",
+    ".pyc",
+    ".o",
+    ".git"
+  ],
+  "entries": {
+    ".clinerules": "ca4b0f3281b6bf8798bbefe0c83c3bbebc6c94e2278b1e40ce8b55c8fc269123",
+    "AGENT.md": "97bfe61d067d5cda03ed9959c7eb7ebeae1c3b621a5902ceab3222085e5bed00",
+    "CONSTITUTION.md": "cbadfe6762a4ce853093226a6d5c9821bdf8804a328a45966bdd67823d612b23",
+    "detprof/__init__.py": "2c122a7d4d27a4865b61de73e45a2f7dd69be03f9d610b81d9fcc2b51c72a0ce",
+    "detprof/__main__.py": "f0b5680f728e738002524e8d70d4300b6fee53610b0e3ad5855804e2b9ab9daa",
+    "detprof/bench.py": "4d6ca036022dfdbc2e5afd1a1626613483119da1e67728b7b4eddccc6e88838f",
+    "detprof/brief.py": "cf93393e14be288592cb41e897d8ce3ad4f6379e858c657045b3b069ea4e9b16",
+    "detprof/build.py": "e751aeb706df1aa03b83a90e5347d7c2d82d90f61fdefd2e70a8fe3d8a68635a",
+    "detprof/cli.py": "51433d4bc3d3690488066308ce9392586b724c3ffcd198135d0296474ebb5128",
+    "detprof/config.py": "7d7246d0fe0e4513ebd61c9848f6a802afdc9b5d88fee6b1ee93432d23a6599f",
+    "detprof/eve_lexicon.json": "0d40eac4311923148742a9e35c5df7eb202bc7f15aa9dddc67e7b07fcfa2716a",
+    "detprof/fixtures.py": "38fb707d8941f6b0a99e6686bef404b2feda496001f5584df2fc07628999a3f8",
+    "detprof/g1_integrity.py": "8800efadfc8be3c50400a79b697d593dc8dfade3aee2a1917eb634944e7677a9",
+    "detprof/g2_contracts.py": "cee43875ed44edc6c618cc43c92e5cda940768c9fe26f14d8d908a4ed97a8153",
+    "detprof/g5_seams.py": "348e56272151a61016d5004bc39a162c42259efdcc5e01040505c1ca5c8f7c3c",
+    "detprof/gate_util.py": "225a1e522f8f71bd169e7418479bfb4e0decd27246b6238801ecbc419596e4cf",
+    "detprof/heatmap.py": "9f0fd2106b4834fce39dc22e4cbc492c6392e18c1fb42cbbf8705fd1b3042b02",
+    "detprof/maplib.py": "0d6007c836cdd3d48ae24c97ec1ae3346835e07850925841a10a4c881790708b",
+    "detprof/probe.py": "e1235cb2602afb14402b558cd56f27aec8efa9c3a35512ace5c4be01754574d8",
+    "detprof/rules.py": "de0bb0eaf6fea0e4896723d9dd3553014129cb93dc97be26cd5ad0a2ed8dea0f",
+    "detprof/schema.py": "a991dac5a20807757cefefe8f52a1087dcdc202402ec6b0ea45cd3bb5d0b120b",
+    "detprof/seals.py": "22301ef5b4c977ba8497c6c30cd6791e21cc70872854c9015498d6e2dbf9ea3a",
+    "detprof/wavelock.py": "a153e91b1fafe3511ba709eaa94bf8a3150512fc3a22d4313f66f93e12f47149"
+  },
+  "digest": "b34aa3996ed67efaf21de293cc61f05cbb1b00ab316fc060a0637abaadede276",
+  "seal_id": "B34AA399 - Todifrauan - Dominix"
+}
