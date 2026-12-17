@@ -56,9 +56,26 @@ def _sections_ok(text: str):
     return want == list(relay.RELAY_SECTIONS)
 
 
+def _refs(folder: Path, text: str):
+    """Ссылки: [ATTACH] и картинки JOURNAL (жёлтые); PNG у HTML (красные)."""
+    yellow, red = [], []
+    for ref in ATTACH_RE.findall(text):
+        if not (folder / ref).is_file():
+            yellow.append(f"[ATTACH] нет файла: {ref}")
+    art = folder / "artifacts"
+    for html in sorted(art.glob("*.html")) if art.is_dir() else []:
+        if not html.with_suffix(".png").is_file():
+            red.append(f"нет PNG-скриншота для {html.name}")
+    journal = folder / "JOURNAL.md"
+    if journal.is_file():
+        for ref in IMG_RE.findall(journal.read_text(encoding="utf-8")):
+            if not (folder / ref).is_file():
+                yellow.append(f"в JOURNAL нет картинки: {ref}")
+    return yellow, red
+
+
 def _check_session(root: Path, branch: str):
     """Ядро проверки: (красные, жёлтые, заметки) для ветки branch."""
-    red, yellow = [], []
     try:
         state = relay.load_state(root)
     except ValueError as exc:
@@ -70,12 +87,11 @@ def _check_session(root: Path, branch: str):
     folder = root / config.RELAY_ROOT / name
     if not folder.is_dir():
         return [f"нет папки сессии: {name}"], [], []
+    red, notes = _guard(root, name)
     lex = seals.load_lexicon()
     system, _, ship = name.partition("-")
     if not lex or system not in lex[0] or ship not in lex[1]:
         red.append(f"имя сессии не из словаря: {name}")
-    g_red, g_notes = _guard(root, name)
-    red += g_red
     if config.RELAY_ROOT not in config.RELAY_EXEMPT:
         red.append("исключение docs/relay не объявлено в config.RELAY_EXEMPT")
     relay_md = folder / "RELAY.md"
@@ -85,18 +101,8 @@ def _check_session(root: Path, branch: str):
         red.append("RELAY.md: нет всех разделов по порядку")
     if not journal.is_file() or not journal.read_text(encoding="utf-8").strip():
         red.append("JOURNAL.md отсутствует или пуст")
-    for ref in ATTACH_RE.findall(text):
-        if not (folder / ref).is_file():
-            yellow.append(f"[ATTACH] нет файла: {ref}")
-    art = folder / "artifacts"
-    for html in sorted(art.glob("*.html")) if art.is_dir() else []:
-        if not html.with_suffix(".png").is_file():
-            red.append(f"нет PNG-скриншота для {html.name}")
-    if journal.is_file():
-        for ref in IMG_RE.findall(journal.read_text(encoding="utf-8")):
-            if not (folder / ref).is_file():
-                yellow.append(f"в JOURNAL нет картинки: {ref}")
-    return red, yellow, g_notes
+    yellow, more_red = _refs(folder, text)
+    return red + more_red, yellow, notes
 
 
 def _verdict(red, yellow, notes, name):

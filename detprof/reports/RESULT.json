@@ -1,11 +1,17 @@
 {
-  "cmd": "relay",
-  "ts": "2026-12-17T08:53:34+00:00",
+  "cmd": "run",
+  "ts": "2026-12-17T08:54:44+00:00",
   "seal_id": "446EAB40 - Obe - Bifrost",
-  "gates": {},
-  "color": "GREEN",
+  "gates": {
+    "G1": "fail",
+    "G2": "ok",
+    "G3b": "skip",
+    "G4": "skip",
+    "G5": "skip"
+  },
+  "color": "RED",
   "status": "OK",
-  "next": "можно коммитить",
+  "next": "см. статусы рубежей в gates",
   "warnings": [],
-  "wall_ms": 5
+  "wall_ms": 161
 }
