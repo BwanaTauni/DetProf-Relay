@@ -1,17 +1,11 @@
 {
-  "cmd": "run",
-  "ts": "2026-12-17T08:54:44+00:00",
-  "seal_id": "446EAB40 - Obe - Bifrost",
-  "gates": {
-    "G1": "fail",
-    "G2": "ok",
-    "G3b": "skip",
-    "G4": "skip",
-    "G5": "skip"
-  },
-  "color": "RED",
+  "cmd": "relay",
+  "ts": "2026-12-17T08:55:01+00:00",
+  "seal_id": "C282E1C8 - Sujarento - Kikimora",
+  "gates": {},
+  "color": "GREEN",
   "status": "OK",
-  "next": "см. статусы рубежей в gates",
+  "next": "можно коммитить",
   "warnings": [],
-  "wall_ms": 161
+  "wall_ms": 7
 }

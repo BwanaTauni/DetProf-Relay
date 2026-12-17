@@ -1,7 +1,7 @@
 {
   "v": 3,
   "project": "Relay-project",
-  "created": "2026-12-17T08:53:34+00:00",
+  "created": "2026-12-17T08:55:01+00:00",
   "algo": "sha256-lf",
   "include": [
     "detprof",
@@ -43,13 +43,13 @@
     "detprof/maplib.py": "0d6007c836cdd3d48ae24c97ec1ae3346835e07850925841a10a4c881790708b",
     "detprof/probe.py": "e1235cb2602afb14402b558cd56f27aec8efa9c3a35512ace5c4be01754574d8",
     "detprof/relay.py": "27454b276066b70d2698877a9d9a9b55396ba9132c10a6d7e3821c5dc106a87d",
-    "detprof/relay_check.py": "c0dabcaf572d13baa7506ad2e44a7a99afb1cab53aa7df2750338fb21a210cb1",
+    "detprof/relay_check.py": "0cac2a75125e61474c733f6ec1f5fc570f7e2b94102995206cea9425b85262ad",
     "detprof/relay_templates.py": "503790c1f9d1a546a20ed1a489d86395e06a88530c710bbe36fe3de16b1ffc67",
     "detprof/rules.py": "de0bb0eaf6fea0e4896723d9dd3553014129cb93dc97be26cd5ad0a2ed8dea0f",
     "detprof/schema.py": "a991dac5a20807757cefefe8f52a1087dcdc202402ec6b0ea45cd3bb5d0b120b",
     "detprof/seals.py": "22301ef5b4c977ba8497c6c30cd6791e21cc70872854c9015498d6e2dbf9ea3a",
     "detprof/wavelock.py": "4d950f64e5a74928aaebe85a0b8c1f766958fce9f1c7778ad798cb7caf42fe6b"
   },
-  "digest": "446eab40fb77a1a8ebf651071c49c1cc7ed7656e3c5b8b3078f63e4f4c622cdb",
-  "seal_id": "446EAB40 - Obe - Bifrost"
+  "digest": "c282e1c8946ec377c3c87bdef1b5148f70659023d6494e1c9a93e9d4658e7632",
+  "seal_id": "C282E1C8 - Sujarento - Kikimora"
 }
