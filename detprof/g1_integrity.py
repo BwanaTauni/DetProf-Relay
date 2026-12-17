@@ -8,6 +8,7 @@
   [кодировка] open/read_text/write_text без encoding=; записи без newline= (I-10);
   [билет]    граница волны (I-13) — подключается с W14 (detprof.wavelock);
   [карта]    «исполняемая карта» — подключается с W05 (detprof.maplib).
+  [relay]    docs/relay/** и .detprof/** вне лимитов, MAP и G2–G5 (одобрено).
 Контракты подключений: wavelock.check_boundary(root) и maplib.check_drift(root)
 обе возвращают (список_нарушений, список_замечаний).
 Вердикт: run_gate(root) -> {"status": "ok|fail|skip", "summary", "color"}.
@@ -23,15 +24,21 @@ from detprof import seals as seals_mod
 SCAN_TOPS = ("src", "detprof", "demo")
 
 
+def _exempt(rel: str) -> bool:
+    """Relay-исключение: docs/relay/** и .detprof/** вне лимитов G1 (одобрено)."""
+    return any(rel.startswith(e + "/") for e in config.RELAY_EXEMPT)
+
+
 def _py_files(root: Path):
-    """Все .py под наблюдением: src/, detprof/, demo/ (без detprof/reports/)."""
+    """Все .py под наблюдением: src/, detprof/, demo/ (без reports и relay)."""
     out = []
     for top in SCAN_TOPS:
         base = root / top
         if base.is_dir():
             out += [p for p in sorted(base.rglob("*.py"))
                     if not p.relative_to(root).as_posix()
-                    .startswith(config.REPORTS_DIR)]
+                    .startswith(config.REPORTS_DIR)
+                    and not _exempt(p.relative_to(root).as_posix())]
     return out
 
 

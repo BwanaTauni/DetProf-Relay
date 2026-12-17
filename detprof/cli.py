@@ -1,4 +1,4 @@
-"""DetProf v3.3 — CLI: диспетчер команд стенда (команд ровно ШЕСТЬ).
+"""DetProf v3.3 — CLI: диспетчер команд стенда (семь команд: + relay init|check, одобрено).
 
 brief <путь...> [--type ТИП] | run | bench [узел] | seal --approve | build | restore
 Каждая команда: печатает вердикт цветом первым словом; пишет
@@ -172,6 +172,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--approve", action="store_true")
     sub.add_parser("build", help="сборка dist/ + дымовой прогон")
     sub.add_parser("restore", help="«Откат»: возврат файлов билета к snapshot")
+    p = sub.add_parser("relay", help="DetProf Relay: init | check (docs/relay/)")
+    p.add_argument("relay_cmd", choices=("init", "check"))
     return ap
 
 
