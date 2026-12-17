@@ -1,17 +1,11 @@
 {
-  "cmd": "run",
-  "ts": "2026-12-15T15:02:48+00:00",
-  "seal_id": "B34AA399 - Todifrauan - Dominix",
-  "gates": {
-    "G1": "ok",
-    "G2": "ok",
-    "G3b": "skip",
-    "G4": "skip",
-    "G5": "skip"
-  },
-  "color": "YELLOW",
+  "cmd": "relay",
+  "ts": "2026-12-17T08:55:01+00:00",
+  "seal_id": "C282E1C8 - Sujarento - Kikimora",
+  "gates": {},
+  "color": "GREEN",
   "status": "OK",
-  "next": "см. статусы рубежей в gates",
+  "next": "можно коммитить",
   "warnings": [],
-  "wall_ms": 224
+  "wall_ms": 7
 }

@@ -11,8 +11,8 @@
 VERSION = "3.3"                         # версия движка
 
 # --- Команды (ровно 6, заморожены) -----------------------------------------
-COMMANDS = ("brief", "run", "bench", "seal", "build", "restore")
-COMMAND_COUNT = len(COMMANDS)           # 6, заморожено
+COMMANDS = ("brief", "run", "bench", "seal", "build", "restore", "relay")
+COMMAND_COUNT = len(COMMANDS)           # 7 (relay одобрен заказчиком)
 
 # --- Лимиты кода (проверяет G1) --------------------------------------------
 FILE_MAX_LINES = 250        # жёсткий лимит: строк в файле
@@ -93,3 +93,9 @@ DEFAULT_EXCLUDE = [
     ".o",
     ".git",
 ]
+
+# --- DetProf Relay (одобрено заказчиком) ----------------------------------
+RELAY_ROOT = "docs/relay"                   # сессии: docs/relay/<SealName>/
+RELAY_STATE = ".detprof/session_relay.json"  # привязка ветка -> SealName (gitignore)
+RELAY_EXEMPT = ("docs/relay", ".detprof")   # вне границы билета и лимитов G1
+RELAY_MAX_TRIES = 4096                      # попыток перебора имени (64 x 64)
