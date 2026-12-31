@@ -1,0 +1,329 @@
+{
+  "schema": "detprof.automation-qualification.v1",
+  "stage": "DP-Hybrid H1.0",
+  "date_utc": "2026-12-31",
+  "status": "RESEARCH_ACCEPTED_FIXTURE_ONLY",
+  "scope": "SYNTHETIC_TEST_ONLY",
+  "release_permission": false,
+  "source": {
+    "branch": "research/detprof-h10-automation",
+    "commit": "283cd298576e8f0b58914ecb82957bef29805ce4",
+    "tree": "8ddec090d5881b4af4e722f07eb0829e04236a75",
+    "parent": "31432fc1c074ea2c3f0dc1e4a6dc3c23d400cd84",
+    "parent_tree": "5f69b60e8f3e5181c1e02e0b9402179bbdb464a6",
+    "paths": [
+      "AGENT.md",
+      "README.md",
+      "stand/H1.0-AUTOMATION.md",
+      "stand/core_v4/automation.py",
+      "stand/tests/h10_fixture.py",
+      "stand/tests/test_h10_automation.py"
+    ],
+    "metrics": {
+      "stand/core_v4/automation.py": {
+        "name": "automation.py",
+        "bytes": 10371,
+        "sha256": "247907424a2b8154d0b28827565732be185b8e2c2d6ee31e7c186e417b60477f",
+        "lines": 201
+      },
+      "stand/tests/h10_fixture.py": {
+        "name": "h10_fixture.py",
+        "bytes": 6529,
+        "sha256": "635d1d2be49422c48fef19c010386a6721d07ed38856c6ab5d0c182b1097efff",
+        "lines": 135
+      },
+      "stand/tests/test_h10_automation.py": {
+        "name": "test_h10_automation.py",
+        "bytes": 9204,
+        "sha256": "fc51d8272ecbb5e5a3a8d8482e6c2df52c90f16b9bad7c930533a7615c461b84",
+        "lines": 175
+      }
+    },
+    "unchanged_seals_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+    "unchanged_modules_sha256": {
+      "ticket_state": "ca3ae9c335e5b12064bf7bc7577fa286c1c816f7d5b9ee6c7c48e75c3f5b3424",
+      "ticket_transaction": "f851f7fe1c5b13dde842bace9aa28c88770c6a297b590046361849dfc35d8f29",
+      "accepted_evidence": "57f0612833151a878dd9fbf7573c165236063c097b8d4c5f9220d5f1cb3070f4",
+      "relay_handoff": "229d4de9ae6051e024da7630ac2045f41dc8868090d2c1d151bc3b099fab93bd",
+      "stable_release": "7a458fd1bba819433dd8bd79fe6b4bb620a85970e645afc18b92ecabf8a873da",
+      "cli": "75bd1f4e883929ba7723f0499be5e1bcfec654b271e34e24806a718abc84f14e"
+    }
+  },
+  "archives": [
+    {
+      "name": "DetProf-Hybrid-H10-automation.bundle",
+      "bytes": 378469,
+      "sha256": "110475464fd8d6112fc10ae5dcd051888be3df0bd2bb05d91ba50f41e613c9ef"
+    },
+    {
+      "name": "DetProf-Hybrid-H10-automation.zip",
+      "bytes": 386199,
+      "sha256": "b2ddd05315f206b569082cf3b7191f23d5befe78d429c6a31ac6d0b0c8efe054"
+    }
+  ],
+  "checks": {
+    "full_history_bundle": true,
+    "strict_fsck": "PASS",
+    "fresh_restore": "PASS",
+    "source_zip_crc": "PASS",
+    "archive_and_fresh_checkout_equal_to_git_blobs": 178,
+    "linux_checkout_autocrlf": true
+  },
+  "platform": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "git": "git version 2.56.1"
+  },
+  "spec": {
+    "repository": "openai/symphony",
+    "path": "SPEC.md",
+    "blob": "cd24131a1e2358cbfecc4f6efb028fc9fc6edefc",
+    "sections": [
+      "7",
+      "8"
+    ],
+    "copied_code": false,
+    "implemented": [
+      "distinct claims and attempts",
+      "serialized reservation and result recording",
+      "reconcile before dispatch",
+      "superseded revision history",
+      "per-attempt scratch isolation"
+    ],
+    "adaptation": "One explicit tick and a local SQLite journal. Confirmed quota requires both deadline and explicit matching resume. No timer-driven retry.",
+    "deferred": [
+      "tracker and polling",
+      "capacity policies",
+      "worker cancellation and liveness",
+      "automatic retry",
+      "cross-host claims",
+      "model providers",
+      "production lifecycle"
+    ]
+  },
+  "qualification": {
+    "suites": [
+      {
+        "argv": [
+          "python",
+          "-I",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "stand/tests",
+          "-p",
+          "test_h10_automation.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "tests": 5,
+        "passed": 5,
+        "skipped": 0,
+        "duration_s": 23.536,
+        "stdout_stderr_sha256": "a2805480deea57d9acaee31fa551abdf03108c89bad404541b119906850bf484",
+        "methods": [
+          "test_confirmed_quota_survives_restart_requires_due_and_explicit_resume",
+          "test_exit_success_and_claimed_pass_without_artifact_never_accept",
+          "test_lost_ack_and_archive_commit_restart",
+          "test_newer_base_wins_twice_delayed_pass_is_historical",
+          "test_two_process_claims_and_conflicting_redelivery"
+        ]
+      },
+      {
+        "argv": [
+          "python",
+          "-I",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "stand/tests",
+          "-p",
+          "test_p1[23]_context_chain.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "tests": 2,
+        "passed": 2,
+        "skipped": 0,
+        "duration_s": 2.829,
+        "stdout_stderr_sha256": "a5e6cd7d6d772aeeaa2e855dd086da4c6f3268977322b970a04af8bdd566e515",
+        "methods": [
+          "test_explicit_ticket_dirty_boundary_and_restore_before_diagnostic_probe",
+          "test_actual_diagnostic_never_implicitly_accepts_or_exports"
+        ]
+      }
+    ],
+    "passed": 7,
+    "skipped": 0,
+    "model_calls": 0,
+    "worker": "fixture-only copy or reverse, no execution of project code",
+    "archive": "P1.3 synthetic provider, independent input and artifact byte comparison. No real approval.",
+    "assertions": [
+      "Exit 74 after delivery commit. Exit 75 after archive placement before final scheduler commit. New process recovers one accepted record and one dispatch.",
+      "No implicit Relay. One explicit metadata-only export by exact reference after acceptance. Subsequent scheduler tick unchanged.",
+      "Synthetic clock. Early resume, elapsed deadline alone and wrong attempt all blocked. One new attempt on explicit due resume. Unknown usage stays null.",
+      "Two real fixture Git commits and evaluator revisions. A delayed PASS delivered twice after B acceptance. No overwrite or redispatch.",
+      "Two separate competing processes. One dispatch and one unresolved claim. Conflicting redelivery blocked.",
+      "Missing evidence with a claimed PASS stayed blocked over restart.",
+      "Read-only copied stand, project source, tests, contracts, raw index, outer Git, project manifest, output, legacy Seal, tickets, backups and opaque prior stable bytes unchanged.",
+      "P1.2 ticket restore and P1.3 independent acceptance and optional Relay compatibility passed."
+    ],
+    "measurements": [
+      {
+        "attempts": [
+          {
+            "resume_at": 1100,
+            "saved": false,
+            "state": "QUOTA_HOLD",
+            "usage": null
+          },
+          {
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "usage": null
+          }
+        ],
+        "case": "quota",
+        "jobs": [
+          {
+            "accepted": "37433969f0f4bf94993052f549128d744a0ef0c148d6fa8aadfae8e6ee1f47ec",
+            "evaluator": "0f2f9075a0134bdab644d6b296c3a17358b49b66f52e4f8ec408595405242939",
+            "head": "c9708c18d905767a36541189bb466dbcccb9d266",
+            "key": "1e06e36fca8d5ed3a0deff7dd1453aacc2ca5f1a4054231c5de834c98d20cceb",
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 1,
+        "records": 1,
+        "relay_exports": 0
+      },
+      {
+        "attempts": [
+          {
+            "resume_at": null,
+            "saved": true,
+            "state": "SAVED",
+            "usage": null
+          }
+        ],
+        "case": "missing-proof",
+        "jobs": [
+          {
+            "accepted": null,
+            "evaluator": "0f2f9075a0134bdab644d6b296c3a17358b49b66f52e4f8ec408595405242939",
+            "head": "90ee15f8b45dfaf940fdaacb70c8c315405091eb",
+            "key": "fc4883030e933f4e406ec74bd8160cffd03aa5e0cb0234b0461bda01ec0b086f",
+            "revision": 1,
+            "state": "RUNNING"
+          }
+        ],
+        "launches": 1,
+        "records": 0,
+        "relay_exports": 0
+      },
+      {
+        "attempts": [
+          {
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "usage": null
+          }
+        ],
+        "case": "restart",
+        "jobs": [
+          {
+            "accepted": "f74a4ecddfb09a5c3f2841fbb3269f3c1be3d9444bf2200ffa016f582951ef43",
+            "evaluator": "0f2f9075a0134bdab644d6b296c3a17358b49b66f52e4f8ec408595405242939",
+            "head": "92899c5222b1edeb4418f56b40c4fad20cf34f5e",
+            "key": "99b9e58f7eee85f4fa1ec0b8821cda3ee267b7c5c4114d9f528a71137f5db0d5",
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 1,
+        "records": 1,
+        "relay_exports": 1
+      },
+      {
+        "attempts": [
+          {
+            "resume_at": null,
+            "saved": true,
+            "state": "HISTORICAL",
+            "usage": null
+          },
+          {
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "usage": null
+          }
+        ],
+        "case": "supersession",
+        "jobs": [
+          {
+            "accepted": null,
+            "evaluator": "0f2f9075a0134bdab644d6b296c3a17358b49b66f52e4f8ec408595405242939",
+            "head": "157e2af21e4740e421a1ffe6c4086c3c7c8951b1",
+            "key": "84abf133b348774d2dcd8020379ae28a94caa35aa518042b430df3a398218b98",
+            "revision": 1,
+            "state": "SUPERSEDED"
+          },
+          {
+            "accepted": "59a5c9696a27c800be91d15ad85140fd942855182901406cbf3cbb0fe84e4907",
+            "evaluator": "3d1b6ac4ff2d4b6e5cc5488e2c0331135875be5282be54c444a20239f41ae3fe",
+            "head": "e12c94acc54fa07e7da509a9a5f6dc6a80405201",
+            "key": "9016b4a2aefb0e3100b56368432b5b3743ce06834261134cffa56d6c48681ff4",
+            "revision": 2,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 2,
+        "records": 1,
+        "relay_exports": 0
+      },
+      {
+        "attempts": [
+          {
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "usage": null
+          }
+        ],
+        "case": "concurrency",
+        "jobs": [
+          {
+            "accepted": "597f0c879e197a8c8548e944f8974915fe63424694947ff06c34e8808f5d2239",
+            "evaluator": "0f2f9075a0134bdab644d6b296c3a17358b49b66f52e4f8ec408595405242939",
+            "head": "621edb6e84675b41adc16b6328866872a67ccf3d",
+            "key": "7dc7c3cbc82aa85d2f4bd4fcf077c2a3d39ac1d82d6e060450ce44d5b1a82c0b",
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 1,
+        "records": 1,
+        "relay_exports": 0
+      }
+    ],
+    "limits": "Temporary test databases and workspaces. Receipts and hashes are diagnostics only. No power-loss, distributed or hostile-writer claim."
+  },
+  "holds": {
+    "full_regression": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "production_seal": "UNAPPROVED",
+    "production_ticket": "HOLD",
+    "live_dispatch": "HOLD",
+    "deployment": "HOLD"
+  }
+}
