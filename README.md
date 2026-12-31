@@ -1,13 +1,17 @@
-# DetProf DP-Hybrid H2.1.1 witness boundary research backup — 2027-01-01
+# DetProf Hybrid H2.2 research archive
+Source head: 8e6ca12390439d8ba78c3802d983ef53e0517381
+Tree: 2786e01a8c66621cf3700fdf73cd30950144eb9e
+Parent: ee8c50e206077ce6af5bd0f3cebff901c426d1f2
+Base H2.1.1: 67b9cef00c5fad6c7fc3cd29c4fc30eb38153304
+Candidate branch: research/detprof-h22-inspected-run
 
-1/1 focused test, 2 negative subcases (missing observer initially and loss before claim) HOLD, no live queue or witness consumption; runtime unchanged. Zero model calls in test, no actual worker or production qualification. Existing H2.1 prior focused results preserved, not re-run.
+25 targeted tests passed: Inspector 8, RAID 11, compatibility 2, bridge 4.
+195 files match source Git. Fresh restore and strict fsck passed.
+Production HOLD: synthetic offline fixture only; real execution, Strategy Lab, full regression, Windows and actual holdout unverified. No model calls within tests. No production changes.
+This branch is archive-only; not a product merge or release.
 
-HEAD 67b9cef00c5fad6c7fc3cd29c4fc30eb38153304, tree 4e9ec6e9234726bdc77185e61935847c08dfbbab, parent 41f05f8b0f2f53790821eceaa37b83fd947c9700.
-
-| File | Bytes | SHA-256 |
-|---|---:|---|
-| DetProf-Hybrid-H211-witness.bundle | 411768 | fb74ddc380a2a1bf442c604a1a0e068ef0bd0d899afaa8a4d7a46ca7f121a3df |
-| DetProf-Hybrid-H211-witness.zip | 417365 | cce0b7882f0d6a9411af1e059545b55e6409f72dbfb74308562d098e59c70c8a |
-| DetProf-Hybrid-H211-witness-evidence.json | 564 | 7a4d4fd40d48fd9543134f40fa4d7a30006f1f04df0b3adb495232217b5c1bb2 |
-
-Archive-only research backup, not native product ref. No main/Seal modification.
+| File | Bytes | SHA256 |
+| --- | ---: | --- |
+| DetProf-Hybrid-H22-inspected-run.bundle | 428918 | 606a6259000dbc0ad3f47cc037f132b5f8436844cb5d1b5caad9a6b50c871efa |
+| DetProf-Hybrid-H22-inspected-run.zip | 433947 | cfcfc0d242145f2541166b5a9133c7ce8daf34ad150a86a1203e8046b0fba56f |
+| DetProf-Hybrid-H22-inspected-run-evidence.json | 25489 | e84a11e6cfd815828fd51d9cb40b22147fd2cd704fcbd1685d468c1255f2949b |
