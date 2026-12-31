@@ -1,13 +1,13 @@
-# DetProf DP-Hybrid H2.0 inspected pilot research backup — 2027-01-01
+# DetProf DP-Hybrid R1.0 RAID per-class selection research backup — 2027-01-01
 
-14 distinct checks and 2 additional debug runs PASS. Zero model calls in tests. H1.1 + H1.2 + exact I1.0 Inspector synthetic integrated fixture; integer-cent budget/min-order, independent evidence blocks deliberately wrong overspend, forged receipt, changed candidate, missing observer. Repeat delivery yields one accepted record; debug and normal decisions agree, six journals verified. No actual market/project/worker, live trades, production, cold-recovery qualification.
+8/8 new, 8/8 Inspector, 4/4 integrated fixture focused checks (20/20). Independent evidence-only per-class Pareto projection, full frozen campaign and reservation roster, synthetic 4 candidates / 3 nondominated, deterministic replay, no global winner. Changed policy, tampered receipts and metrics, omitted/duplicate candidates, development/holdout overlap, unknown required cost all HOLD. No real candidate generation, holdout qualification, benchmarking, financial/stitch result, new authority, actual worker, or production. Zero model calls in tests.
 
-HEAD 932ac534b954d01c9a4ba67cb92063e890fdef96, tree 8e3a39954c3173e33bc2b15487c15050677dabaa, parent 51d31ff889c035393c688411c696ec73d1820814 imports 3 exact I1.0 files from d62c73c01685466aba8a96b01ac4f0a3dceb6832; grandparent H1.2 0a5bf6dcbf853ea418a0a144a2e9a183fa069ac6.
+HEAD 9d1a959e47a6aecea508553ef67e11ad3ea4ec39, tree 7f951a43efc43bc5f4446bf06e68dce54f02a7a9, parent 932ac534b954d01c9a4ba67cb92063e890fdef96.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| DetProf-Hybrid-H20-inspected-pilot.bundle | 403223 | 51b2ab936b3785c298f2ed533d26617fc271331ab162b8fafa68c9e23c681fd4 |
-| DetProf-Hybrid-H20-inspected-pilot.zip | 409206 | cf0199a02f848f486dc0c9f9eec9135bae01b3a0094ee0c6bc358b2049ccf35d |
-| DetProf-Hybrid-H20-inspected-pilot-evidence.json | 27419 | b30fc8e6827fff919fcf8514edbbd0e71ed25d1276c763a649e48e0a82d0e0a6 |
+| DetProf-Hybrid-R10-raid.bundle | 410108 | d011efa97b191049d16f2bd249560ed0ae5a5035ede707d2217b7de9e8b2b43b |
+| DetProf-Hybrid-R10-raid.zip | 416072 | d376bd0daaa2986571562f7d3aed77703838a070b16d274ee2664ea21909f026 |
+| DetProf-Hybrid-R10-raid-evidence.json | 3854 | bb4a3b4b5960180d9cd03c6cc0bb8b63de3349135f0891c5967639f5676da14e |
 
 Original research ref is contained in the Git bundle. Archive-only branch, not native product ref. No production release or main/Seal modification.

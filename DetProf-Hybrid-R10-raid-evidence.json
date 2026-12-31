@@ -1,0 +1,138 @@
+{
+  "actual_benchmark": "NOT_RUN",
+  "authorization": "NONE",
+  "candidate_or_receipt_or_report_tampering": "HOLD",
+  "deterministic_order": true,
+  "existing_files_changed": 0,
+  "full_regression": "NOT_RUN",
+  "head": "9d1a959e47a6aecea508553ef67e11ad3ea4ec39",
+  "heldout_overlap": "HOLD",
+  "holdout_qualification": "NOT_RUN",
+  "integration_with_real_generation": "NOT_RUN",
+  "live_worker": false,
+  "model_calls_in_tests": 0,
+  "new_files": [
+    "stand/R1.0-RAID.md",
+    "stand/core_v4/raid_selection.py",
+    "stand/tests/test_raid_selection.py"
+  ],
+  "omitted_candidate_even_with_removed_reservation": "HOLD",
+  "parent": "932ac534b954d01c9a4ba67cb92063e890fdef96",
+  "production": "HOLD",
+  "schema": "detprof.raid.research-evidence.v1",
+  "suites": [
+    {
+      "cases": [
+        {
+          "status": "PASS",
+          "test": "test_changed_criteria_and_frozen_campaign"
+        },
+        {
+          "status": "PASS",
+          "test": "test_class_independent_no_cross_profile"
+        },
+        {
+          "status": "PASS",
+          "test": "test_holdout_overlap_by_id_or_input_hash"
+        },
+        {
+          "status": "PASS",
+          "test": "test_missing_receipt_and_tampered_metric_report"
+        },
+        {
+          "status": "PASS",
+          "test": "test_missing_reservation_or_omitted_delivery_duplicate_candidate"
+        },
+        {
+          "status": "PASS",
+          "test": "test_pareto_ties_and_replay"
+        },
+        {
+          "status": "PASS",
+          "test": "test_population_cap"
+        },
+        {
+          "status": "PASS",
+          "test": "test_stale_candidate_attempt_and_unmeasured_cost"
+        }
+      ],
+      "elapsed_seconds": 0.346,
+      "log_sha256": "53e0ea574f60c2659f2860b11f45ac016f20b02bd7289fac41a300cc0e99de0f",
+      "name": "raid-tests.log",
+      "passed": 8,
+      "tests": 8
+    },
+    {
+      "cases": [
+        {
+          "status": "PASS",
+          "test": "test_bad_candidate_and_changed_candidate_reject_old_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_forged_pass_without_evidence_or_tampered_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_raw_trace_tamper_and_race"
+        },
+        {
+          "status": "PASS",
+          "test": "test_receipt_is_deterministic_evidence_only"
+        },
+        {
+          "status": "PASS",
+          "test": "test_same_policy_hash_changed_criteria_cannot_repin"
+        },
+        {
+          "status": "PASS",
+          "test": "test_stale_candidate_or_attempt_both_bindings"
+        },
+        {
+          "status": "PASS",
+          "test": "test_stale_source_or_foreign_project"
+        },
+        {
+          "status": "PASS",
+          "test": "test_zero_skipped_or_incomplete_tests_not_ready"
+        }
+      ],
+      "elapsed_seconds": 0.053,
+      "log_sha256": "a6038bdad1f11e55b96e5f13fb85f18c7ca5abcb046922bf934e8e3651473f74",
+      "name": "inspector-regression.log",
+      "passed": 8,
+      "tests": 8
+    },
+    {
+      "cases": [
+        {
+          "status": "PASS",
+          "test": "test_budget_and_replay"
+        },
+        {
+          "status": "PASS",
+          "test": "test_forged_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_missing_observer_and_changed_candidate"
+        },
+        {
+          "status": "PASS",
+          "test": "test_overspend_and_worker_pass"
+        }
+      ],
+      "elapsed_seconds": 53.914,
+      "log_sha256": "fcc9fb2629cec246511b5589e7a016f3a7152b18d446d6c0eec4ac42a15b3df9",
+      "name": "h20-regression.log",
+      "passed": 4,
+      "tests": 4
+    }
+  ],
+  "synthetic_pareto": 3,
+  "synthetic_population": 4,
+  "total_tests": 20,
+  "tree": "7f951a43efc43bc5f4446bf06e68dce54f02a7a9",
+  "unknown_required_cost": "HOLD",
+  "windows": "NOT_RUN"
+}
