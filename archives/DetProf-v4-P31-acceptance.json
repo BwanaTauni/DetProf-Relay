@@ -1,0 +1,159 @@
+{
+  "schema": "detprof.research-acceptance.v1",
+  "stage": "P3.1",
+  "verdict": "ACCEPTED_RESEARCH_PYTHON_LOCAL_PROMOTION",
+  "production": "HOLD",
+  "web": "HOLD",
+  "note": "Принят точный исследовательский снимок. Исторический заголовок WIP сохранён. Эта запись фиксирует отдельное решение по результатам проверки. Выпуск стенда и production Seal не утверждались.",
+  "commit": "2b4496328b00db8b2f3fc9764a27e408e7e39b08",
+  "tree": "7ade44f3bae935cbcba1e295f7b30ff7251d7b3c",
+  "parent": "5e24abd8d39348d2f13fccda6cc02bd3253f32ef",
+  "parent_tree": "c1ffbf22c9ffbfe34506f0192b953a8cb801cf3f",
+  "ref": "refs/heads/research/detprof-v4-p31-verified",
+  "source_recovery_bundle_sha256": "d4399cc442f35798978b72b44492a1e0a6fdf118677f871d2a60d69ed86b6341",
+  "artifacts": [
+    {
+      "name": "DetProf-v4-P31-verified.bundle",
+      "size_bytes": 350456,
+      "sha256": "193bdb1a08d20bf174e5f3f841f8156106b0118957c07f86aaf9c8beae0a5500"
+    },
+    {
+      "name": "DetProf-v4-P31-verified.zip",
+      "size_bytes": 361104,
+      "sha256": "4240f4f7cacc213fe6105670e472149dfeb457573e7b093a11352fc28ec9c4ce"
+    }
+  ],
+  "changed_files_sha256": {
+    "AGENT.md": "7ddd3bea9de54a910897172d36872fc65e489cf00ebcaec4ca20f8ab1fb0ce26",
+    "README.md": "ceeb3a07613112395ce95f5b301bb0c377579e497bcbf3b04fabfc5f0460e5df",
+    "stand/P3.1-PROMOTE.md": "8c3705369e93f8570874bdc7336df177afdcead28d190eeeeac2a11a8bb12e7d",
+    "stand/core_v4/cli.py": "75bd1f4e883929ba7723f0499be5e1bcfec654b271e34e24806a718abc84f14e",
+    "stand/core_v4/promotion.py": "987b9a7bd3cdc4e4a91a23d221687d0409aeb280564f9cd875b808cf6fc00481",
+    "stand/tests/test_cli_promotion.py": "46eb32b067be6d1f9c14a278866a60e14ba01d3094cea032f2dcd3b62a561617"
+  },
+  "unchanged_sha256": {
+    "SEALS.json": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+    "stand/core_v4/stable_release.py": "7a458fd1bba819433dd8bd79fe6b4bb620a85970e645afc18b92ecabf8a873da"
+  },
+  "integrity": {
+    "complete_git_history": true,
+    "git_bundle_verify": "PASS",
+    "fsck_full_strict": "PASS",
+    "pack_objects": 377,
+    "tracked_files": 171,
+    "checkout_archive_git_blobs_match": true,
+    "clean_fresh_checkout_after_test": true,
+    "stand_read_only": true,
+    "origin_check": "Файлы прежней рабочей копии, архивного снимка, чистой копии и ZIP совпали с Git. В добавленных строках технических ID Library, имён компьютеров и секретов при проверке не обнаружено. Исторические документы исходного P1.6 сохранены."
+  },
+  "qualification": {
+    "platform": "Linux",
+    "python": "3.12.16",
+    "git": "git version 2.56.1",
+    "original_log_zip_sha256": "3073a2da0962fae1a84dc4846a0d81c05dc08edca1af78397c13d8d2cd6487df",
+    "unique_prior_tests_passed": 42,
+    "prior_evidence": "Сверены исходные локальные журналы и ZIP. В первом пробном журнале повторяется один из сценариев, в 42 не включён. 7 CLI baseline и 5 CLI build входят в 12 legacycli. Прогон P3.1 начался до финальной правки руководства. Журналы не являются подписанной аттестацией коммита.",
+    "prior_suites": {
+      "atomic": {
+        "name": "atomic.log",
+        "sha256": "21f8f5d6f7ea19eb047f8ed722451a27b8bee9ff7c6fad0e930d8ddeb904558e",
+        "test_ids": [
+          "detprof_p04_original_tests.StableReleaseTests.test_default_no_authority_no_boolean_or_forged_receipt",
+          "detprof_p04_original_tests.StableReleaseTests.test_directory_alias_and_pointer_symlink_refused",
+          "detprof_p04_original_tests.StableReleaseTests.test_interruption_before_after_placement_and_before_pointer",
+          "detprof_p04_original_tests.StableReleaseTests.test_malformed_current_manifest_and_payload_fail_closed",
+          "detprof_p04_original_tests.StableReleaseTests.test_overlapping_builds_serialized_by_same_lock",
+          "detprof_p04_original_tests.StableReleaseTests.test_release_collision_and_existing_lock_never_auto_break",
+          "detprof_p04_original_tests.StableReleaseTests.test_required_evidence_exact_pass_only",
+          "detprof_p04_original_tests.StableReleaseTests.test_staged_mutation_or_source_revision_or_policy_change_rejected",
+          "detprof_p04_original_tests.StableReleaseTests.test_traversal_symlink_hardlink_alias_and_bounds",
+          "detprof_p04_original_tests.StableReleaseTests.test_two_successes_pure_payload_external_manifest_and_old_bytes"
+        ],
+        "count": 10
+      },
+      "context": {
+        "name": "context.log",
+        "sha256": "538fda16d8c0c376848041bd1f616df3c62ed77f063ba24394f15c32d19f5859",
+        "test_ids": [
+          "test_context.ContextTests.test_forged_git_file_and_reparse_attribute",
+          "test_context.ContextTests.test_invalid_paths_and_manifest",
+          "test_context.ContextTests.test_isolated_init_context_and_distinct_profiles",
+          "test_context.ContextTests.test_links_and_stale_context",
+          "test_context.ContextTests.test_no_project_no_flags_or_unsupported_commands_write_nothing",
+          "test_context.ContextTests.test_parent_git_not_used_and_independent_project_git",
+          "test_context.ContextTests.test_readonly_stand",
+          "test_context.ContextTests.test_root_managed_hardlink_rejected",
+          "test_context.ContextTests.test_valid_manifest_edit_invalidates_live_context",
+          "test_context.ContextTests.test_worktree_file_and_parent_common_dir_rejected"
+        ],
+        "count": 10
+      },
+      "legacycli": {
+        "name": "legacycli.log",
+        "sha256": "386581dfe93700bc7e381a917d56e6b6ee2e75c38d5de85935aceb6e23a659fc",
+        "test_ids": [
+          "test_cli_baseline.CliBaselineTests.test_actual_probe_mutates_fixture_root_policy_no_false_ready",
+          "test_cli_baseline.CliBaselineTests.test_actual_python_cli_approved_bootstrap_reused_for_fresh_runs",
+          "test_cli_baseline.CliBaselineTests.test_actual_web_cli_mandatory_browser_not_run_holds",
+          "test_cli_baseline.CliBaselineTests.test_changed_source_manifest_and_equivalent_raw_index_hold",
+          "test_cli_baseline.CliBaselineTests.test_release_proposal_deterministic_external_no_approval_or_overwrite",
+          "test_cli_baseline.CliBaselineTests.test_strict_external_plan_and_release_link_rejection",
+          "test_cli_baseline.CliBaselineTests.test_unapproved_forged_hash_scope_and_root_changes_hold_before_execution",
+          "test_cli_build.CliBuildTests.test_actual_python_build_two_routine_runs_no_automatic_promotion",
+          "test_cli_build.CliBuildTests.test_actual_smoke_mutated_root_policy_is_g0_hold",
+          "test_cli_build.CliBuildTests.test_actual_web_diagnostic_stage_browser_not_run_holds",
+          "test_cli_build.CliBuildTests.test_wrong_actual_smoke_is_hold_stage_retained",
+          "test_cli_build.CliBuildTests.test_wrong_approval_and_distinct_baseline_owner_receipt_hold_without_stage"
+        ],
+        "count": 12
+      },
+      "p04": {
+        "name": "p04.log",
+        "sha256": "0e06dcc1ec1b3b93fcd1a8601089370d9c97a5c53aef8cf5ad9fa549e828c183",
+        "test_ids": [
+          "test_p04_context.RealContextStable.test_corrupt_dirty_staged_unmerged_and_hidden_index_fail_closed",
+          "test_p04_context.RealContextStable.test_exact_context_two_promotions_and_default_denial_readonly_stand",
+          "test_p04_context.RealContextStable.test_external_clean_filter_never_runs_and_tracked_runtime_is_hold",
+          "test_p04_context.RealContextStable.test_forced_failures_and_stale_git_binding_preserve_old_current"
+        ],
+        "count": 4
+      },
+      "promotion": {
+        "name": "promotion.log",
+        "sha256": "f284d9667d127627949361e895f2fa9e55fa8c73580eb4dc779ed53539594408",
+        "test_ids": [
+          "test_cli_promotion.CliPromotionTests.test_actual_cli_promotion_and_replay",
+          "test_cli_promotion.CliPromotionTests.test_actual_web_not_run_does_not_yield_proposal",
+          "test_cli_promotion.CliPromotionTests.test_existing_current_failures_preserve_every_byte_and_retry_after_recheck",
+          "test_cli_promotion.CliPromotionTests.test_real_failed_smoke_does_not_yield_proposal",
+          "test_cli_promotion.CliPromotionTests.test_tampered_smoke_with_rehashed_outer_report_fails_independent_replay",
+          "test_cli_promotion.PointerCommitTests.test_interruption_after_visible_replace_is_not_reported_as_rollback"
+        ],
+        "count": 6
+      }
+    },
+    "fixture_git": "Для дочерних тестовых процессов maintenance.autoDetach=false. Встроенная фикстура CLI дополнительно отключает фоновое обслуживание только в своём процессе. На P1.6 наблюдалась гонка снимка временного maintenance.lock. Настройки Git машины не менялись.",
+    "fresh_cli_check": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p test_cli_promotion.py -k actual_cli_promotion_and_replay -v",
+      "core_autocrlf": true,
+      "from_bundle": true,
+      "exit_code": 0,
+      "passed": 1,
+      "repeated_not_additional": true,
+      "log_sha256": "a3894ee6f157e998fd27c0b1e8012f1ecb7d6f363da6d0ec6bbd9bde627ee556",
+      "transcript": "test_actual_cli_promotion_and_replay (test_cli_promotion.CliPromotionTests.test_actual_cli_promotion_and_replay) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 11.859s\n\nOK\n"
+    },
+    "full_regression_repeated": false,
+    "windows_run": false,
+    "production_activation": false
+  },
+  "review": [
+    "stand/core_v4/cli.py и promotion.py. Подготовка только читает проект. Команда применения требует отдельный внешний файл разрешения и его SHA-256. Проверяются владелец, срок UTC, точная предыдущая версия и оба указанных отчёта.",
+    "Файлы и каталоги выводятся из согласованного плана и проверенной исходной описи. При повторной оценке сверяются данные исходной проверки, хеши артефактов, вывод процесса, его код завершения, целостность захвата и решение. Подмена вывода с пересчитанным внешним хешем отклоняется.",
+    "При применении сначала берётся блокировка исходной проверки и сборки, затем блокировка stable. Перед размещением повторно проверяются разрешение и доказательства. Срок проверяется до допуска к размещению. Одновременные писатели проверены на уровне штатной транзакции. CLI отдельно проверен при уже занятой блокировке.",
+    "Старый CURRENT и байты выбранной версии остаются в силе до os.replace. Сбой после размещения до переключения может оставить неактивный каталог. Ошибка синхронизации каталога после замены отражается отдельным флагом. Повтор успешного выпуска блокируется.",
+    "Владелец передаёт контрольную сумму независимо. Протокол рассчитан на доверенные часы и сотрудничающие процессы. Проверка хеша не удостоверяет личность. Реальное отключение питания и злонамеренные замены файлов не проверялись.",
+    "Никаких выдач production полномочий. Все положительные переходы проведены в одноразовых SYNTHETIC_TEST_ONLY. Ветка web-static остаётся закрыта, реальный браузер не запускался. Основная ветка и действующие проекты не изменялись."
+  ],
+  "how_to_restore": "git clone -b research/detprof-v4-p31-verified DetProf-v4-P31-verified.bundle clean-p31"
+}
