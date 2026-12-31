@@ -1,13 +1,13 @@
-# DetProf DP-Hybrid H2.1 cold recovery research backup — 2027-01-01
+# DetProf DP-Hybrid H2.1.1 witness boundary research backup — 2027-01-01
 
-5/5 focused tests (2 new, 3 regressions). SQLite managed backup includes WAL changes, restored snapshot matches exactly. Eight negative cases HOLD. No duplicate launch after replay; eligible next job launches once. Research synthetic Linux with independent observer retained. Loss of observer, live workers, detailed debug, full regression, production HOLD. Private queue snapshot is excluded.
+1/1 focused test, 2 negative subcases (missing observer initially and loss before claim) HOLD, no live queue or witness consumption; runtime unchanged. Zero model calls in test, no actual worker or production qualification. Existing H2.1 prior focused results preserved, not re-run.
 
-HEAD 41f05f8b0f2f53790821eceaa37b83fd947c9700, tree 8691b44b4ecac8d84ea7454a6d41d76fb36b0d42, parent 932ac534b954d01c9a4ba67cb92063e890fdef96.
+HEAD 67b9cef00c5fad6c7fc3cd29c4fc30eb38153304, tree 4e9ec6e9234726bdc77185e61935847c08dfbbab, parent 41f05f8b0f2f53790821eceaa37b83fd947c9700.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| DetProf-Hybrid-H21-recovery.bundle | 411089 | 5da26b1225111d78cf71809f3cf5a629d05fdde416d5052cfab4d775ae99c21c |
-| DetProf-Hybrid-H21-recovery.zip | 417036 | 5bfb109e0acd81d61c464e9c1096ef43aef5ecf45fb9fd4d307cd622b637261b |
-| DetProf-Hybrid-H21-recovery-evidence.json | 11256 | 8afdd1f4986d9e7b0f05b5027545a804778e9ec0b33bae26c8e33b0181eeb74a |
+| DetProf-Hybrid-H211-witness.bundle | 411768 | fb74ddc380a2a1bf442c604a1a0e068ef0bd0d899afaa8a4d7a46ca7f121a3df |
+| DetProf-Hybrid-H211-witness.zip | 417365 | cce0b7882f0d6a9411af1e059545b55e6409f72dbfb74308562d098e59c70c8a |
+| DetProf-Hybrid-H211-witness-evidence.json | 564 | 7a4d4fd40d48fd9543134f40fa4d7a30006f1f04df0b3adb495232217b5c1bb2 |
 
 Archive-only research backup, not native product ref. No main/Seal modification.
