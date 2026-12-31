@@ -1,0 +1,257 @@
+{
+  "actual_observer": "NOT_RUN",
+  "cold_recovery": "NOT_RUN",
+  "existing_files_changed": 0,
+  "full_regression": "NOT_RUN",
+  "head": "d62c73c01685466aba8a96b01ac4f0a3dceb6832",
+  "integration": "NOT_RUN",
+  "live_worker": false,
+  "model_calls_in_tests": 0,
+  "new_files": [
+    "stand/H2-INSPECTOR.md",
+    "stand/core_v4/inspector_protocol.py",
+    "stand/tests/test_inspector_protocol.py"
+  ],
+  "parent": "e6faedd05b3dc4650ea1a7df1ad5c986042002c7",
+  "production": "HOLD",
+  "receipt": "EVIDENCE_ONLY",
+  "scheduler_traces": [
+    {
+      "case": "quota",
+      "launches": 1,
+      "observed_busy": [],
+      "records": 1,
+      "relay_exports": 0,
+      "slots": 2
+    },
+    {
+      "case": "missing-proof",
+      "launches": 1,
+      "observed_busy": [],
+      "records": 0,
+      "relay_exports": 0,
+      "slots": 2
+    },
+    {
+      "case": "restart",
+      "launches": 1,
+      "observed_busy": [],
+      "records": 1,
+      "relay_exports": 1,
+      "slots": 2
+    },
+    {
+      "case": "supersession",
+      "launches": 2,
+      "observed_busy": [],
+      "records": 1,
+      "relay_exports": 0,
+      "slots": 2
+    },
+    {
+      "case": "queue-live-cancel",
+      "launches": 2,
+      "observed_busy": [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "records": 1,
+      "relay_exports": 0,
+      "slots": 2
+    },
+    {
+      "case": "queue-race",
+      "launches": 3,
+      "observed_busy": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "records": 3,
+      "relay_exports": 0,
+      "slots": 2
+    },
+    {
+      "case": "queue-saved-cancel",
+      "launches": 2,
+      "observed_busy": [
+        1,
+        0
+      ],
+      "records": 1,
+      "relay_exports": 0,
+      "slots": 2
+    },
+    {
+      "case": "concurrency",
+      "launches": 1,
+      "observed_busy": [],
+      "records": 1,
+      "relay_exports": 0,
+      "slots": 2
+    }
+  ],
+  "schema": "detprof.inspector.research-evidence.v1",
+  "suites": [
+    {
+      "cases": [
+        {
+          "status": "PASS",
+          "test": "test_bad_candidate_and_changed_candidate_reject_old_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_forged_pass_without_evidence_or_tampered_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_raw_trace_tamper_and_race"
+        },
+        {
+          "status": "PASS",
+          "test": "test_receipt_is_deterministic_evidence_only"
+        },
+        {
+          "status": "PASS",
+          "test": "test_same_policy_hash_changed_criteria_cannot_repin"
+        },
+        {
+          "status": "PASS",
+          "test": "test_stale_candidate_or_attempt_both_bindings"
+        },
+        {
+          "status": "PASS",
+          "test": "test_stale_source_or_foreign_project"
+        },
+        {
+          "status": "PASS",
+          "test": "test_zero_skipped_or_incomplete_tests_not_ready"
+        }
+      ],
+      "elapsed_seconds": 0.032,
+      "log_sha256": "0b9afe7b0be4e6ada9ba84bb44c67d18fd6056c02b2d8c99339f1106dc611a14",
+      "name": "inspector-tests.log",
+      "passed": 8,
+      "tests": 8
+    },
+    {
+      "cases": [
+        {
+          "status": "PASS",
+          "test": "test_all_nonpass_explicit_and_never_aggregated"
+        },
+        {
+          "status": "PASS",
+          "test": "test_artifact_observation_types_reject_untyped_results"
+        },
+        {
+          "status": "PASS",
+          "test": "test_carrier_stale_worktree_manifest_tree_context_and_predicate_list"
+        },
+        {
+          "status": "PASS",
+          "test": "test_exact_p04_carrier_reconstructs_not_trusts_receipt"
+        },
+        {
+          "status": "PASS",
+          "test": "test_exact_ready_deterministic_order_and_immutable"
+        },
+        {
+          "status": "PASS",
+          "test": "test_false_green_observation_and_negative_control"
+        },
+        {
+          "status": "PASS",
+          "test": "test_missing_duplicate_extra_predicate_ids"
+        },
+        {
+          "status": "PASS",
+          "test": "test_missing_extra_duplicate_artifact_and_bounds"
+        },
+        {
+          "status": "PASS",
+          "test": "test_no_production_provider_no_receipt_or_boolean"
+        },
+        {
+          "status": "PASS",
+          "test": "test_raw_binary_hash_no_implicit_line_ending_normalization"
+        },
+        {
+          "status": "PASS",
+          "test": "test_stale_evidence_tree_manifest_context_all_binding_fields"
+        },
+        {
+          "status": "PASS",
+          "test": "test_synthetic_end_to_end_actual_p04_promotion_without_production_provider"
+        },
+        {
+          "status": "PASS",
+          "test": "test_tampered_record_or_observed_without_matching_raw_record"
+        },
+        {
+          "status": "PASS",
+          "test": "test_trusted_profile_missing_controls_or_tests"
+        },
+        {
+          "status": "PASS",
+          "test": "test_zero_expected_zero_execution_and_partial_tests"
+        }
+      ],
+      "elapsed_seconds": 0.143,
+      "log_sha256": "42e8eaba82f7eeb705befeff0cd755653986b923fca4e2cc82ad43f2f6bb3f78",
+      "name": "p1-evidence-regression.log",
+      "passed": 15,
+      "tests": 15
+    },
+    {
+      "cases": [
+        {
+          "status": "PASS",
+          "test": "test_confirmed_quota_survives_restart_requires_due_and_explicit_resume"
+        },
+        {
+          "status": "PASS",
+          "test": "test_exit_success_and_claimed_pass_without_artifact_never_accept"
+        },
+        {
+          "status": "PASS",
+          "test": "test_lost_ack_and_archive_commit_restart"
+        },
+        {
+          "status": "PASS",
+          "test": "test_newer_base_wins_twice_delayed_pass_is_historical"
+        },
+        {
+          "status": "PASS",
+          "test": "test_queue_live_cancel_ack_then_late_result"
+        },
+        {
+          "status": "PASS",
+          "test": "test_queue_race_for_last_slot_and_restart"
+        },
+        {
+          "status": "PASS",
+          "test": "test_queue_saved_before_cancel_never_reconciles_old_result"
+        },
+        {
+          "status": "PASS",
+          "test": "test_two_process_claims_and_conflicting_redelivery"
+        }
+      ],
+      "elapsed_seconds": 298.593,
+      "log_sha256": "449524a6b5b8c62bc5e300145525e548b1bed42fd31e2e7a3d0ae2c7c3a7cfdf",
+      "name": "h11-regression.log",
+      "passed": 8,
+      "tests": 8
+    }
+  ],
+  "total_tests": 31,
+  "tree": "c49ce859e4365364cbdbab04bf97e4907020e72c",
+  "windows": "NOT_RUN"
+}
