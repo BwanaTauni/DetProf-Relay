@@ -1,0 +1,562 @@
+{
+  "schema": "detprof.automation-qualification.v1",
+  "stage": "DP-Hybrid H1.1",
+  "status": "RESEARCH_ACCEPTED_FIXTURE_ONLY",
+  "scope": "SYNTHETIC_TEST_ONLY",
+  "release_permission": false,
+  "date_utc": "2026-12-31",
+  "source": {
+    "branch": "research/detprof-h11-bounded-queue",
+    "commit": "e6faedd05b3dc4650ea1a7df1ad5c986042002c7",
+    "tree": "8d2fd8e2367c50f499bf1e8bc8b1907b2c52ae9a",
+    "parent": "283cd298576e8f0b58914ecb82957bef29805ce4",
+    "parent_tree": "8ddec090d5881b4af4e722f07eb0829e04236a75",
+    "paths": [
+      {
+        "path": "AGENT.md",
+        "insertions": 1,
+        "deletions": 1,
+        "lines": [
+          5,
+          5
+        ],
+        "bytes": [
+          1965,
+          1965
+        ],
+        "sha256": "d7a463efb56248c3ee066c9ff947f11a3976ee38f2670f4f9ecf17c4dacc6ff2"
+      },
+      {
+        "path": "README.md",
+        "insertions": 2,
+        "deletions": 2,
+        "lines": [
+          37,
+          37
+        ],
+        "bytes": [
+          4933,
+          4955
+        ],
+        "sha256": "b57d35663057b45d6ec9d19925365f329e62ea45c5454d581675d976c91c8d04"
+      },
+      {
+        "path": "stand/H1.0-AUTOMATION.md",
+        "insertions": 17,
+        "deletions": 6,
+        "lines": [
+          40,
+          51
+        ],
+        "bytes": [
+          8668,
+          12540
+        ],
+        "sha256": "d1caf8c4cf0e84a3115beb11b0b6577ec8a064a0ca4ee74eb10b2f090ec77c23"
+      },
+      {
+        "path": "stand/core_v4/automation.py",
+        "insertions": 87,
+        "deletions": 23,
+        "lines": [
+          201,
+          265
+        ],
+        "bytes": [
+          10371,
+          13804
+        ],
+        "sha256": "dcfff61f92abd72cfba88d7580aa8120e1bc08aba20b076b2446ae5443a91b33"
+      },
+      {
+        "path": "stand/tests/h10_fixture.py",
+        "insertions": 15,
+        "deletions": 3,
+        "lines": [
+          135,
+          147
+        ],
+        "bytes": [
+          6529,
+          7227
+        ],
+        "sha256": "a69d5f1057e80bb3f5d39367be475398c9e4bb08fe24e8054f3634d4c57d3f40"
+      },
+      {
+        "path": "stand/tests/p1_context_fixture.py",
+        "insertions": 2,
+        "deletions": 2,
+        "lines": [
+          167,
+          167
+        ],
+        "bytes": [
+          9942,
+          9966
+        ],
+        "sha256": "462ed02794df51d05b3d900efd728efb958271f7f875872123fe80c8f61db3ab"
+      },
+      {
+        "path": "stand/tests/test_h10_automation.py",
+        "insertions": 104,
+        "deletions": 5,
+        "lines": [
+          175,
+          274
+        ],
+        "bytes": [
+          9204,
+          14709
+        ],
+        "sha256": "182aab2e3cccc9320a246bad3d8d4e30b68e6ebdb3b1b22bffaa4f879c1a5fbd"
+      }
+    ],
+    "seal_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871"
+  },
+  "environment": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "python": "3.12.16",
+    "git": "git version 2.56.1",
+    "sqlite": "3.55.0",
+    "git_auto_maintenance": false,
+    "git_gc_auto": 0
+  },
+  "verification": {
+    "full_bundle_history": true,
+    "bundle_verify": true,
+    "fresh_strict_fsck": true,
+    "fresh_core_autocrlf": true,
+    "zip_crc_and_git_blobs": 178,
+    "fresh_raw_byte_deltas": 0,
+    "object_counts": {
+      "tree": 141,
+      "blob": 252,
+      "commit": 34
+    },
+    "new_identifier_or_secret_pattern_matches": 0,
+    "inherited_opaque_references": "Two unchanged historical documents P1.5-ORIGINAL and P1.6-ORIGINAL retain six storage references from H1.0. No new storage IDs in the change or this receipt. Pattern scan is not a security guarantee."
+  },
+  "tests": {
+    "passed": 10,
+    "skipped": 0,
+    "failed": 0,
+    "runs": [
+      {
+        "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_h10_automation.py' -v -k test_queue_",
+        "passed": 3,
+        "rc": 0,
+        "skipped": 0,
+        "elapsed_seconds": 160.96,
+        "tests": [
+          "test_queue_live_cancel_ack_then_late_result",
+          "test_queue_race_for_last_slot_and_restart",
+          "test_queue_saved_before_cancel_never_reconciles_old_result"
+        ],
+        "log_sha256": "057c43836d01c07ef3f07a22069043f21377f4ab6648bb3adb51b515bbc3730e"
+      },
+      {
+        "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_h10_automation.py' -v -k test_lost_ -k test_confirmed_ -k test_newer_ -k test_two_ -k test_exit_",
+        "passed": 5,
+        "rc": 0,
+        "skipped": 0,
+        "elapsed_seconds": 135.1,
+        "tests": [
+          "test_confirmed_quota_survives_restart_requires_due_and_explicit_resume",
+          "test_exit_success_and_claimed_pass_without_artifact_never_accept",
+          "test_lost_ack_and_archive_commit_restart",
+          "test_newer_base_wins_twice_delayed_pass_is_historical",
+          "test_two_process_claims_and_conflicting_redelivery"
+        ],
+        "log_sha256": "0a911cb399cc42e80653019cec7d96555400cfbdc06289332d503d9639e5aa0b"
+      },
+      {
+        "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_p1[23]_context_chain.py' -v",
+        "passed": 2,
+        "rc": 0,
+        "skipped": 0,
+        "elapsed_seconds": 17.528,
+        "tests": [
+          "test_explicit_ticket_dirty_boundary_and_restore_before_diagnostic_probe",
+          "test_actual_diagnostic_never_implicitly_accepts_or_exports"
+        ],
+        "log_sha256": "4ed61cad1d73e344e030177c02458e343bb1f52f479ae9f6263c4db3f62aa6f8"
+      }
+    ],
+    "fixture_model_calls": 0,
+    "usage": "UNKNOWN_SQL_NULL",
+    "traces": {
+      "queue-live-cancel": {
+        "attempts": [
+          {
+            "cancel": "ACKNOWLEDGED",
+            "job": "f17e2bca7bfad189823d77db90fd1cf6805b9fa204902757eb894c9005f7dcd5",
+            "resume_at": null,
+            "saved": true,
+            "state": "HISTORICAL",
+            "terminal": true,
+            "usage": null
+          },
+          {
+            "cancel": null,
+            "job": "3507c57874a03087a78e5a374ffebc866b41572c5fa9772f70dab6ec3f793754",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": null,
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "48204099acc75bae232e2e7bbd28f370cd978364",
+            "key": "f17e2bca7bfad189823d77db90fd1cf6805b9fa204902757eb894c9005f7dcd5",
+            "priority": 0,
+            "revision": 1,
+            "state": "SUPERSEDED"
+          },
+          {
+            "accepted": "8e347d37da4b58226c65cfa6fe0f853b67e8c5d7dac78626862954f0369f7633",
+            "evaluator": "77f5bd4c650a088a91fbb248f6f9134d83a4e8ef5467843c164feb97a77341c2",
+            "head": "de122889e174cbf2b83ba03b2e7199890f31b7d7",
+            "key": "3507c57874a03087a78e5a374ffebc866b41572c5fa9772f70dab6ec3f793754",
+            "priority": 0,
+            "revision": 2,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 2,
+        "observed_busy": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "records": 1,
+        "relay_exports": 0,
+        "slots": 2
+      },
+      "queue-race": {
+        "attempts": [
+          {
+            "cancel": null,
+            "job": "b7ae317fc69588c3c00fe9ca4a849f5ec913e1f821812d54a3b9f2a55633dadc",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          },
+          {
+            "cancel": null,
+            "job": "05e051b45d49fecf75058d705da3c8313958ef3a6e0000cce62b9e56631c3106",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          },
+          {
+            "cancel": null,
+            "job": "bd316579129c4fc2d9a1ca852fb6cbef282f92d57dbe72858d53380db1e1227d",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": "90edd7bf503c2dda1e5ee39afc78eda033aab8783c504553fa7a3fba7aa66ecb",
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "02ccd26ab4f2199ee0a3f4d78b065caab4c93c1b",
+            "key": "bd316579129c4fc2d9a1ca852fb6cbef282f92d57dbe72858d53380db1e1227d",
+            "priority": 0,
+            "revision": 1,
+            "state": "ACCEPTED"
+          },
+          {
+            "accepted": "0975589c379b07cc8f8dc93aaf886cfc3003088a3e276d04b6868c6277dfa3ee",
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "ee4a8b8acc78815a94a51252a07a9146980604b9",
+            "key": "05e051b45d49fecf75058d705da3c8313958ef3a6e0000cce62b9e56631c3106",
+            "priority": 0,
+            "revision": 1,
+            "state": "ACCEPTED"
+          },
+          {
+            "accepted": "68062668b17a2257e19621de7083149fa29d6392b828eea31cefce86a1e27d41",
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "ab2105de9a1ce821e76788461a87eafdee87e83b",
+            "key": "b7ae317fc69588c3c00fe9ca4a849f5ec913e1f821812d54a3b9f2a55633dadc",
+            "priority": -1,
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 3,
+        "observed_busy": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          0
+        ],
+        "records": 3,
+        "relay_exports": 0,
+        "slots": 2
+      },
+      "queue-saved-cancel": {
+        "attempts": [
+          {
+            "cancel": "ACKNOWLEDGED",
+            "job": "a73cd59c1ff8199eae77ce4b8367a655f575aca5359cfb64f6a90fa38d84ae0b",
+            "resume_at": null,
+            "saved": true,
+            "state": "HISTORICAL",
+            "terminal": true,
+            "usage": null
+          },
+          {
+            "cancel": null,
+            "job": "edf43415f0fa31cf2b1e7babfabe97673214e99761fb9246f36bc657df1e2f64",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": null,
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "43c0a2959bcd1a74cabb3c7991d4c62d5617acfa",
+            "key": "a73cd59c1ff8199eae77ce4b8367a655f575aca5359cfb64f6a90fa38d84ae0b",
+            "priority": 0,
+            "revision": 1,
+            "state": "SUPERSEDED"
+          },
+          {
+            "accepted": "2ae7e3493cec7a9aa0dc6181184fd5c7d898cfb13318218807bf5b1bac065215",
+            "evaluator": "77f5bd4c650a088a91fbb248f6f9134d83a4e8ef5467843c164feb97a77341c2",
+            "head": "271e93bb9ff0bc66129e8e9941cd18212b4d81de",
+            "key": "edf43415f0fa31cf2b1e7babfabe97673214e99761fb9246f36bc657df1e2f64",
+            "priority": 0,
+            "revision": 2,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 2,
+        "observed_busy": [
+          1,
+          0
+        ],
+        "records": 1,
+        "relay_exports": 0,
+        "slots": 2
+      },
+      "quota": {
+        "attempts": [
+          {
+            "cancel": null,
+            "job": "7ad466a8c89c42738f38da2b70bb9ffc239af92e44fc2fb5589f2f1d171ef656",
+            "resume_at": 1100,
+            "saved": false,
+            "state": "QUOTA_HOLD",
+            "terminal": true,
+            "usage": null
+          },
+          {
+            "cancel": null,
+            "job": "7ad466a8c89c42738f38da2b70bb9ffc239af92e44fc2fb5589f2f1d171ef656",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": "47de8ef3a7605fa83c5bb69993f69b3ed5d10ca54c03672b9cf3725867700b61",
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "98b54ed1970950c1bc4a2b73dd1016c676ec853c",
+            "key": "7ad466a8c89c42738f38da2b70bb9ffc239af92e44fc2fb5589f2f1d171ef656",
+            "priority": 0,
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 1,
+        "observed_busy": [],
+        "records": 1,
+        "relay_exports": 0,
+        "slots": 2
+      },
+      "missing-proof": {
+        "attempts": [
+          {
+            "cancel": null,
+            "job": "253cd8acbd5c055b04116860f0666048ea1a16fd2a4357018500f6a58d714f12",
+            "resume_at": null,
+            "saved": true,
+            "state": "SAVED",
+            "terminal": false,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": null,
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "d81e6be6661c6282a5f1e80f8cc6ba1953cf6d16",
+            "key": "253cd8acbd5c055b04116860f0666048ea1a16fd2a4357018500f6a58d714f12",
+            "priority": 0,
+            "revision": 1,
+            "state": "RUNNING"
+          }
+        ],
+        "launches": 1,
+        "observed_busy": [],
+        "records": 0,
+        "relay_exports": 0,
+        "slots": 2
+      },
+      "restart": {
+        "attempts": [
+          {
+            "cancel": null,
+            "job": "3e2beb9dcfaa855542c38ae1c04ce9096688f1abd7a8685d79487f996a2cea55",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": "89cbee014711d0d84a8bde63b71bfaefa19932a73b27fa38615a3015dfc870e2",
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "5bd5a91095d56ea05f8e954e24cad419fc616c56",
+            "key": "3e2beb9dcfaa855542c38ae1c04ce9096688f1abd7a8685d79487f996a2cea55",
+            "priority": 0,
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 1,
+        "observed_busy": [],
+        "records": 1,
+        "relay_exports": 1,
+        "slots": 2
+      },
+      "supersession": {
+        "attempts": [
+          {
+            "cancel": null,
+            "job": "6f17a36cccedb3def48fc50a9979db02ebec0ad39b5a8593a09d82fea2351137",
+            "resume_at": null,
+            "saved": true,
+            "state": "HISTORICAL",
+            "terminal": true,
+            "usage": null
+          },
+          {
+            "cancel": null,
+            "job": "62f8ea87a7d91febbae221d013609d9cc6e3dd623c5aea71023e75e43a5899d4",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": null,
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "796fe0447e376ef736a6af4d31e830676376c2b2",
+            "key": "6f17a36cccedb3def48fc50a9979db02ebec0ad39b5a8593a09d82fea2351137",
+            "priority": 0,
+            "revision": 1,
+            "state": "SUPERSEDED"
+          },
+          {
+            "accepted": "0ec622600e9f2aa6177509f5f7bd5083b350d4bd6431de25b9771c8c85b8c32c",
+            "evaluator": "77f5bd4c650a088a91fbb248f6f9134d83a4e8ef5467843c164feb97a77341c2",
+            "head": "87167827132ac8dec6d62266a621ab51bd97b05e",
+            "key": "62f8ea87a7d91febbae221d013609d9cc6e3dd623c5aea71023e75e43a5899d4",
+            "priority": 0,
+            "revision": 2,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 2,
+        "observed_busy": [],
+        "records": 1,
+        "relay_exports": 0,
+        "slots": 2
+      },
+      "concurrency": {
+        "attempts": [
+          {
+            "cancel": null,
+            "job": "87fc152bfedb86584b581520f65e1b6836e2fec6e5390c299736d6cab1f6aa8f",
+            "resume_at": null,
+            "saved": true,
+            "state": "VERIFIED",
+            "terminal": true,
+            "usage": null
+          }
+        ],
+        "jobs": [
+          {
+            "accepted": "427ed79133947a3cd7fd4a6e1a6c139ec9f948d27c2434226174bf03b8645707",
+            "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+            "head": "7ad9bfdb3380823f6bf0a718de1e4a4a7895a464",
+            "key": "87fc152bfedb86584b581520f65e1b6836e2fec6e5390c299736d6cab1f6aa8f",
+            "priority": 0,
+            "revision": 1,
+            "state": "ACCEPTED"
+          }
+        ],
+        "launches": 1,
+        "observed_busy": [],
+        "records": 1,
+        "relay_exports": 0,
+        "slots": 2
+      }
+    },
+    "execution_note": "Focused subsets only. H1.1 tests exercised the final Python and test files while documentation was being updated. H1.0 and context checks used the final sources. Durations are single runs, not benchmarks."
+  },
+  "interpretation": [
+    "One SQLite ledger per cooperative local queue, schema 2. BEGIN IMMEDIATE covers capacity, per-project exclusion, priority, tie-break and reservation. Lower integer first, then casefolded project, then job key. next_job is advisory.",
+    "Three projects admitted before dispatch. Two fresh processes contend for the remaining slot. Unreconciled SAVED rows still count after restart. Occupancy samples are checkpoints, not a continuous monitor.",
+    "A separate live fake process received a stop instruction and its exit code was checked before trusted acknowledgement. A second acknowledgement could not release the replacement. Late and pre-supersession replies stayed historical.",
+    "The coordinator confirms a synchronous worker has returned before delaying delivery. A confirmed quota stop requires both matching attempt and due time to resume. Invalid evidence remains blocked.",
+    "Fixture snapshots of stand, ticket and backup, sources, tests, output, seal, index and prior stable bytes checked unchanged. Relay exports only on explicit request in the restart test."
+  ],
+  "limits": [
+    "Linux synthetic single-host cooperative processes, one retained ledger. No migration of v1 ledgers, loss-of-storage recovery, distributed lock or untrusted worker isolation tested.",
+    "Trusted coordinator signals only. No provider, live agent, external tracker, production authorization, stable promotion, Windows qualification or full regression in this wave."
+  ],
+  "artifacts": [
+    {
+      "name": "DetProf-Hybrid-H11-queue.bundle",
+      "bytes": 383310,
+      "sha256": "83b26dc4ea33389aae235e2025874373f4f185e922f204e19e6d05f3a674cc84"
+    },
+    {
+      "name": "DetProf-Hybrid-H11-queue.zip",
+      "bytes": 389592,
+      "sha256": "b39d90fecaf19a068981881c55b9e8fafc5cb07d78575872c793ee87339f69d5"
+    }
+  ]
+}
