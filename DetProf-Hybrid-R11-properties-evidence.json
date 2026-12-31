@@ -1,0 +1,21 @@
+{
+  "existing_files_changed": 0,
+  "frozen_roster_before_proof": true,
+  "head": "42e358134024932720ff7e65d0496de878a497b4",
+  "independent_oracle_match": true,
+  "log_sha256": "dca2f169a69db3a439159c2b05323fb679a9c594160a348e4775c74710c575ad",
+  "model_calls_in_tests": 0,
+  "monotonic_pairs": 16,
+  "parent": "9d1a959e47a6aecea508553ef67e11ad3ea4ec39",
+  "passed": 3,
+  "production": "HOLD",
+  "random_population_candidates": 454,
+  "random_populations": 64,
+  "real_benchmark": "NOT_RUN",
+  "schema": "detprof.raid.property-evidence.v1",
+  "seed": 20270101,
+  "tamper_or_omission_controls": 18,
+  "tests": 3,
+  "tree": "115322638e68328c0d2e1354c910bba8c503d122",
+  "verified_projections": 160
+}

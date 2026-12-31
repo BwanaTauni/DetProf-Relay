@@ -1,13 +1,13 @@
-# DetProf DP-Hybrid R1.0 RAID per-class selection research backup — 2027-01-01
+# DetProf DP-Hybrid R1.1 scripted properties — 2027-01-01
 
-8/8 new, 8/8 Inspector, 4/4 integrated fixture focused checks (20/20). Independent evidence-only per-class Pareto projection, full frozen campaign and reservation roster, synthetic 4 candidates / 3 nondominated, deterministic replay, no global winner. Changed policy, tampered receipts and metrics, omitted/duplicate candidates, development/holdout overlap, unknown required cost all HOLD. No real candidate generation, holdout qualification, benchmarking, financial/stitch result, new authority, actual worker, or production. Zero model calls in tests.
+3/3 tests PASS, fixed seed 20270101. 64 generated populations (454 candidate records) compared to independent reference and permuted; 16 monotonic transform pairs; 160 verified projections and 18 tamper/omission controls. Roster pin captured before observer proof; existing code unchanged. Zero model calls in tests; no actual benchmark, market or production qualification.
 
-HEAD 9d1a959e47a6aecea508553ef67e11ad3ea4ec39, tree 7f951a43efc43bc5f4446bf06e68dce54f02a7a9, parent 932ac534b954d01c9a4ba67cb92063e890fdef96.
+HEAD 42e358134024932720ff7e65d0496de878a497b4, tree 115322638e68328c0d2e1354c910bba8c503d122, parent 9d1a959e47a6aecea508553ef67e11ad3ea4ec39.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| DetProf-Hybrid-R10-raid.bundle | 410108 | d011efa97b191049d16f2bd249560ed0ae5a5035ede707d2217b7de9e8b2b43b |
-| DetProf-Hybrid-R10-raid.zip | 416072 | d376bd0daaa2986571562f7d3aed77703838a070b16d274ee2664ea21909f026 |
-| DetProf-Hybrid-R10-raid-evidence.json | 3854 | bb4a3b4b5960180d9cd03c6cc0bb8b63de3349135f0891c5967639f5676da14e |
+| DetProf-Hybrid-R11-properties.bundle | 412336 | 413edc9b4176873a3a67b8ca710c76c30cb71d8608c568401439af80bf01036f |
+| DetProf-Hybrid-R11-properties.zip | 418118 | f92fea6dcdb0ecd81c278ea0c6bb62f1ca969365d4223e7139f9586d4388caf0 |
+| DetProf-Hybrid-R11-properties-evidence.json | 698 | 88739dd5080098d3544cd1f7f8b73232deff2b710286380b17c3a7279b0dbd24 |
 
-Original research ref is contained in the Git bundle. Archive-only branch, not native product ref. No production release or main/Seal modification.
+Archive-only research backup, not native product ref. No main/Seal modification.
