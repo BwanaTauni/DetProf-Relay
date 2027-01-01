@@ -1,0 +1,55 @@
+{
+  "accepted_archive": "NOT_RUN",
+  "archived_postcheck": {
+    "change": "postcheck reads nested spec.predicate_id",
+    "matched_references": 9,
+    "simulation_reruns": 0,
+    "status": "PASS"
+  },
+  "authority": "NONE",
+  "build": "NOT_RUN",
+  "current_replay": {
+    "exit_code": 1,
+    "reason": "worktree identity changed on reconnection, retained plan did not match",
+    "rebound": false,
+    "status": "HOLD"
+  },
+  "historical_evidence": {
+    "input_mutation": "REJECTED",
+    "positive_control": "ACCEPTED",
+    "receipt_sha256": "a3f70b3b66b556676f65223c77f30d0b5c4efacaa3ed477e1039145a334fee09",
+    "report_mutation": "REJECTED",
+    "result": "normalized bytes identical after removing only a validated clock suffix",
+    "status": "EVIDENCE_READY",
+    "tests": {
+      "error": 0,
+      "fail": 0,
+      "pass": 7,
+      "skip": 0
+    }
+  },
+  "limits": "No admission, queue deduplication, physical recovery or production guarantee.",
+  "original_processes": {
+    "evidence_issued": 1,
+    "exit_codes": {
+      "direct": 0,
+      "dispatch": 72,
+      "replay": 0,
+      "restart": 0,
+      "worker": 0
+    },
+    "injected_stop": "coordinator exit after persisted local worker delivery, before evidence issuance",
+    "replay": "identical receipt under original binding",
+    "restarts_of_worker": 0,
+    "worker_launches": 1
+  },
+  "promotion": "NOT_RUN",
+  "queue": "NOT_RUN",
+  "schema": "detprof.offline-inspection.postcheck.v1",
+  "scope": "One private offline application. Independent evidence review only.",
+  "stand": {
+    "commit": "342eeb203626a9cdd571c811e6bae7468bacc9df",
+    "tree": "4f34b3dc135b77dcbbb375263c06f85e381cbaf1",
+    "version": "H6.1"
+  }
+}
