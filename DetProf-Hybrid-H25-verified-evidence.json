@@ -1,0 +1,383 @@
+{
+  "artifacts": [
+    {
+      "bytes": 443710,
+      "file": "DetProf-Hybrid-H25-verified.bundle",
+      "sha256": "5065b497d76e4003c387f22b9f5d76c134c4534ee2aed594d4893a0984df3f58"
+    },
+    {
+      "bytes": 447773,
+      "file": "DetProf-Hybrid-H25-verified.zip",
+      "sha256": "31206b9a4661bf6c999f368ddccc1f2939277e904404fdbce67fdaccc1228c9d"
+    }
+  ],
+  "branch": "research/detprof-h25-verified",
+  "failed": 0,
+  "head": "277b25b2c5a4c817624df00593e2d2d6324de9b3",
+  "input_bundle_sha256": "bc040e05c6a60d12e45e353cf2e5f28c0a7091c9c2bd34527d032786f73d3f27",
+  "label": "FOCUSED_PASS_SYNTHETIC_ONLY",
+  "limits": [
+    "Process crash only, not power failure. Retained local fixture and pre-dispatch bindings. No real execution service or sandbox qualification.",
+    "Exit 75 is the existing H1 synthetic provider on the same queue/archive boundary. H2.5 inspected edit covers exits 71, 72, 73. Conflicting redelivery is a separate case.",
+    "No full regression, browser, live market, project, production authorization or release."
+  ],
+  "order": [
+    "stand/core_v4/inspected_run.py:201-209 checks the saved row before Queue.tick.",
+    "stand/core_v4/automation.py:265-268 and 284-302 calls the archive first. Existing record and provider proof must agree before marking the ledger verified.",
+    "stand/core_v4/accepted_evidence.py:307-328 verifies and installs the accepted record. stand/tests/h10_fixture.py:70-73 exits 75 after accept returns, before the scheduler updates.",
+    "stand/core_v4/automation.py:110-121 commits the transaction after updating jobs and attempts. H2.5 exit 73 happens after both commits and before the acknowledgement."
+  ],
+  "parent": "fa55d439eb5f2825dafb71f8bfafc41873adaaa9",
+  "passed": 4,
+  "platform": {
+    "git": "git version 2.56.1",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "schema": "detprof.h25.verify.v1",
+  "scope_vs_h24": [
+    "README.md",
+    "stand/tests/test_h25_crash.py"
+  ],
+  "skipped": 0,
+  "source_change_since_interrupted_tree": false,
+  "tests": {
+    "existing_h10": {
+      "exit": 0,
+      "failed": 0,
+      "fixture_summaries": [
+        {
+          "attempts": [
+            {
+              "cancel": null,
+              "job": "63143f885100afc4b72423043d4fe82b274724021abca7e7fcd6ad4b4f34deab",
+              "resume_at": null,
+              "saved": true,
+              "state": "VERIFIED",
+              "terminal": true,
+              "usage": null
+            }
+          ],
+          "case": "restart",
+          "jobs": [
+            {
+              "accepted": "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158",
+              "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+              "head": "a923750ab00cdb66dde14a5570ee7330c8e0c963",
+              "key": "63143f885100afc4b72423043d4fe82b274724021abca7e7fcd6ad4b4f34deab",
+              "priority": 0,
+              "revision": 1,
+              "state": "ACCEPTED"
+            }
+          ],
+          "launches": 1,
+          "observed_busy": [],
+          "records": 1,
+          "relay_exports": 1,
+          "slots": 2
+        },
+        {
+          "attempts": [
+            {
+              "cancel": null,
+              "job": "f97850d741a244399b05339e421265277cc341882f2868b612a9c37d18d77e46",
+              "resume_at": null,
+              "saved": true,
+              "state": "VERIFIED",
+              "terminal": true,
+              "usage": null
+            }
+          ],
+          "case": "concurrency",
+          "jobs": [
+            {
+              "accepted": "996fd3f090592ed6ddb4c0c12b54351a5a30febd7b8cf3741b00b018b25e5761",
+              "evaluator": "f47cf210572423fa4dbedd63170adc7fa7b33103a4f53a482c7477f978ab15d9",
+              "head": "756182763c0a77badc9a0acf503ccf34e70c9f1a",
+              "key": "f97850d741a244399b05339e421265277cc341882f2868b612a9c37d18d77e46",
+              "priority": 0,
+              "revision": 1,
+              "state": "ACCEPTED"
+            }
+          ],
+          "launches": 1,
+          "observed_busy": [],
+          "records": 1,
+          "relay_exports": 0,
+          "slots": 2
+        }
+      ],
+      "observation": "Same two original tests run by unittest.main with a read-only sys.setprofile callback in the test parent. It reads SQLite rows, hashes the result and all accepted JSON files after main-thread child calls. Concurrency driver threads are checked by test assertions.",
+      "observations": [
+        {
+          "accepted": null,
+          "action": "lost-ack",
+          "archive": [],
+          "attempt": "SAVED",
+          "case": "test_lost_ack_and_archive_commit_restart",
+          "delivery": "02b07a149d9c8a760f0516a93eae28ba5fe40cf7a01a3ce2078f0d9274f62abf",
+          "exit": 74,
+          "launches": 1,
+          "reply": null
+        },
+        {
+          "accepted": null,
+          "action": "interrupt-archive",
+          "archive": [
+            "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158"
+          ],
+          "attempt": "SAVED",
+          "case": "test_lost_ack_and_archive_commit_restart",
+          "delivery": "02b07a149d9c8a760f0516a93eae28ba5fe40cf7a01a3ce2078f0d9274f62abf",
+          "exit": 75,
+          "launches": 1,
+          "reply": null
+        },
+        {
+          "accepted": "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158",
+          "action": "tick",
+          "archive": [
+            "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158"
+          ],
+          "attempt": "VERIFIED",
+          "case": "test_lost_ack_and_archive_commit_restart",
+          "delivery": "02b07a149d9c8a760f0516a93eae28ba5fe40cf7a01a3ce2078f0d9274f62abf",
+          "exit": 0,
+          "launches": 1,
+          "reply": "ACCEPTED"
+        },
+        {
+          "accepted": "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158",
+          "action": "tick",
+          "archive": [
+            "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158"
+          ],
+          "attempt": "VERIFIED",
+          "case": "test_lost_ack_and_archive_commit_restart",
+          "delivery": "02b07a149d9c8a760f0516a93eae28ba5fe40cf7a01a3ce2078f0d9274f62abf",
+          "exit": 0,
+          "launches": 1,
+          "reply": "ACCEPTED"
+        },
+        {
+          "accepted": "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158",
+          "action": "relay",
+          "archive": [
+            "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158"
+          ],
+          "attempt": "VERIFIED",
+          "case": "test_lost_ack_and_archive_commit_restart",
+          "delivery": "02b07a149d9c8a760f0516a93eae28ba5fe40cf7a01a3ce2078f0d9274f62abf",
+          "exit": 0,
+          "launches": 1,
+          "reply": "EXPORTED"
+        },
+        {
+          "accepted": "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158",
+          "action": "tick",
+          "archive": [
+            "4b27e0c9fcbf835f82fc0a55fc7d14cb09fd40c9ef1163be9a9b343773676158"
+          ],
+          "attempt": "VERIFIED",
+          "case": "test_lost_ack_and_archive_commit_restart",
+          "delivery": "02b07a149d9c8a760f0516a93eae28ba5fe40cf7a01a3ce2078f0d9274f62abf",
+          "exit": 0,
+          "launches": 1,
+          "reply": "ACCEPTED"
+        },
+        {
+          "accepted": null,
+          "action": "deliver",
+          "archive": [],
+          "attempt": "SAVED",
+          "case": "test_two_process_claims_and_conflicting_redelivery",
+          "delivery": "3bee7e0cd7ad0fe36639ea74775d6d5537788dcbb4ae3f51c2e91c9cfe9ec4c7",
+          "exit": 0,
+          "launches": 1,
+          "reply": "SAVED"
+        },
+        {
+          "accepted": null,
+          "action": "conflict",
+          "archive": [],
+          "attempt": "SAVED",
+          "case": "test_two_process_claims_and_conflicting_redelivery",
+          "delivery": "3bee7e0cd7ad0fe36639ea74775d6d5537788dcbb4ae3f51c2e91c9cfe9ec4c7",
+          "exit": 20,
+          "launches": 1,
+          "reply": "HOLD"
+        },
+        {
+          "accepted": "996fd3f090592ed6ddb4c0c12b54351a5a30febd7b8cf3741b00b018b25e5761",
+          "action": "tick",
+          "archive": [
+            "996fd3f090592ed6ddb4c0c12b54351a5a30febd7b8cf3741b00b018b25e5761"
+          ],
+          "attempt": "VERIFIED",
+          "case": "test_two_process_claims_and_conflicting_redelivery",
+          "delivery": "3bee7e0cd7ad0fe36639ea74775d6d5537788dcbb4ae3f51c2e91c9cfe9ec4c7",
+          "exit": 0,
+          "launches": 1,
+          "reply": "ACCEPTED"
+        }
+      ],
+      "observer_script": "import hashlib, json, sys, unittest\nfrom pathlib import Path\ndef observe_return(frame, event, value):\n    if event != \"return\" or frame.f_code.co_name != \"call\" or not frame.f_code.co_filename.endswith(\"/test_h10_automation.py\"):\n        return\n    data = frame.f_locals\n    test = data[\"self\"]\n    proc = data[\"proc\"]\n    row, = test.rows()\n    digest = lambda raw: hashlib.sha256(raw).hexdigest() if raw else None\n    records = sorted(digest(p.read_bytes()) for p in test.a.ctx.paths.accepted.glob(\"*.json\"))\n    print(\"H25_ORDER\", json.dumps(dict(case=test._testMethodName,action=data[\"action\"],exit=proc.returncode,\n        launches=test.launches(),attempt=row[\"state\"],delivery=digest(row[\"result\"]),archive=records,\n        accepted=test.rows(\"jobs\")[0][\"accepted\"],reply=value and value.get(\"state\")),sort_keys=True),flush=True)\nsys.setprofile(observe_return)\ntry:\n    run = unittest.main(module=None, argv=[\"unittest\",\"discover\",\"-s\",\"stand/tests\",\"-p\",\"test_h10_automation.py\",\n       \"-k\",\"test_lost_ack_and_archive_commit_restart\",\"-k\",\"test_two_process_claims_and_conflicting_redelivery\",\"-v\"],exit=False)\nfinally:\n    sys.setprofile(None)\nraise SystemExit(0 if run.result.wasSuccessful() and run.result.testsRun == 2 and not run.result.skipped else 1)",
+      "passed": 2,
+      "reproduce": "python3 -I -B -m unittest discover -s stand/tests -p 'test_h10_automation.py' -k test_lost_ack_and_archive_commit_restart -k test_two_process_claims_and_conflicting_redelivery -v",
+      "skipped": 0,
+      "stderr_sha256": "f5b5cc6fd2d52eff5309533517135d667ce0d52e15fd98f9ab63a4e7e0659b59",
+      "stdout_sha256": "dd566cf2f8a97df9f0b7c03e1b170f7f2b13d79a7a1ec775e0d4bc849a041fdf",
+      "tree": "deac77368a774bbd39d12f75c56dbb2a512134cd",
+      "unittest": [
+        "test_lost_ack_and_archive_commit_restart (test_h10_automation.Automation.test_lost_ack_and_archive_commit_restart) ... ok",
+        "test_two_process_claims_and_conflicting_redelivery (test_h10_automation.Automation.test_two_process_claims_and_conflicting_redelivery) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 35.405s",
+        "",
+        "OK"
+      ]
+    },
+    "h25": {
+      "cases": [
+        {
+          "admissions": 1,
+          "calls": [
+            {
+              "exit": 72,
+              "messages": [
+                {
+                  "event": "launch"
+                },
+                {
+                  "edited": "0400cfc70e027f9f0eb955cc72823a2768ae1a59f8e77d1445f700439a215618",
+                  "event": "exit",
+                  "worker_exit": 0
+                }
+              ],
+              "phase": "save"
+            },
+            {
+              "exit": 0,
+              "messages": [
+                {
+                  "event": "HOLD",
+                  "kind": "EvidenceHold",
+                  "reason": "no-observer"
+                }
+              ],
+              "phase": "no-observer"
+            },
+            {
+              "exit": 0,
+              "messages": [
+                {
+                  "event": "HOLD",
+                  "kind": "ContextError",
+                  "reason": "no-ledger"
+                }
+              ],
+              "phase": "no-ledger"
+            },
+            {
+              "exit": 0,
+              "messages": [
+                {
+                  "event": "HOLD",
+                  "kind": "ArchiveHold",
+                  "reason": "no-input"
+                }
+              ],
+              "phase": "no-input"
+            },
+            {
+              "exit": 73,
+              "messages": [],
+              "phase": "ack"
+            },
+            {
+              "exit": 0,
+              "messages": [
+                {
+                  "event": "accepted",
+                  "record": "9c4f2a9c2dbdf6ad4c6862818791b098246a4d95d7e23523f9eec071d2baabb3"
+                }
+              ],
+              "phase": "resume"
+            }
+          ],
+          "case": "test_saved_then_lost_ack",
+          "delivery": "a9028340548026c7c26cf41ce28d614bfe7f62ffe4b26186e1438c61814624ca",
+          "launches": 1,
+          "record": "9c4f2a9c2dbdf6ad4c6862818791b098246a4d95d7e23523f9eec071d2baabb3",
+          "state": "VERIFIED",
+          "tokens": null
+        },
+        {
+          "admissions": 0,
+          "calls": [
+            {
+              "exit": 71,
+              "messages": [
+                {
+                  "event": "launch"
+                },
+                {
+                  "edited": "0400cfc70e027f9f0eb955cc72823a2768ae1a59f8e77d1445f700439a215618",
+                  "event": "exit",
+                  "worker_exit": 0
+                }
+              ],
+              "phase": "unknown"
+            },
+            {
+              "exit": 0,
+              "messages": [
+                {
+                  "event": "HOLD",
+                  "kind": "EvidenceHold",
+                  "reason": "unresolved"
+                }
+              ],
+              "phase": "unresolved"
+            }
+          ],
+          "case": "test_unknown_outcome",
+          "delivery": null,
+          "launches": 1,
+          "record": null,
+          "state": "CLAIMED",
+          "tokens": null
+        }
+      ],
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_h25_crash.py' -v",
+      "exit": 0,
+      "failed": 0,
+      "passed": 2,
+      "skipped": 0,
+      "stderr_sha256": "20a2e54b8e63d47a567539d9c7c5d2a99e628004462f8ee86afe7107adc1636b",
+      "stdout_sha256": "fae016428c8204b47b84e25f050ae5b905327a55da7525460e19214fb6865053",
+      "tree": "deac77368a774bbd39d12f75c56dbb2a512134cd",
+      "unittest": [
+        "test_saved_then_lost_ack (test_h25_crash.Crash.test_saved_then_lost_ack) ... ok",
+        "test_unknown_outcome (test_h25_crash.Crash.test_unknown_outcome) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 25.152s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "tree": "deac77368a774bbd39d12f75c56dbb2a512134cd",
+  "unchanged_seal_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+  "validation": {
+    "bundle_verify": true,
+    "commits": 45,
+    "different_files": 0,
+    "fresh_clone_fsck_full_strict": true,
+    "full_history": true,
+    "zip_crc": true,
+    "zip_vs_git_and_fresh_files": 200
+  }
+}
