@@ -3,7 +3,7 @@
   "as_of": "2027-01-01",
   "review_policy": "Сверить изменения нужного файла и раздела, лицензию и совместимость. В отдельной ветке проверить местный контракт и негативный тест. Обновлять закреплённые данные только после явного подтверждения.",
   "baseline_sha256": "1366a134456f7aeee95ed5af3dd8332e60f3197438333292bfb8fb8bbb085d0e",
-  "inventory_sha256": "e12470d41886197f55b7b374a70d8bc9bdbc3c524e763a66af137e2b631e7b23",
+  "inventory_sha256": "f5b82dae5f5e36a878d2e99d8d5d14eaa1a7d03046dfc9d566115971f4a9e456",
   "documents": {
     "symphony": {
       "repo": "openai/symphony",
@@ -693,6 +693,43 @@
       "tests": [],
       "links": [],
       "review": "Сопоставлять только статически. Не переносить прежний вердикт в действующее ядро."
+    },
+    {
+      "id": "context-keeper",
+      "status": "FIXTURE",
+      "origin": "OWN",
+      "purpose": "Хранитель контекста. Манифест задания, обязательные факты, независимые хэши подтверждённых зависимостей, точная повторная загрузка в пределах бюджета.",
+      "local": [
+        "core_v4/context_keeper.py:deposit",
+        "core_v4/context_keeper.py:_graph",
+        "core_v4/context_keeper.py:_content",
+        "core_v4/context_keeper.py:rehydrate",
+        "demo_context.py:fixture",
+        "demo_context.py:current",
+        "demo_context.py:edit",
+        "demo_context.py:Observer.snapshot",
+        "demo_context.py:freeze",
+        "demo_context.py:demo"
+      ],
+      "tests": [
+        "tests/test_h50_context_keeper.py:Keeper.test_budget_and_untrusted_hint",
+        "tests/test_h50_context_keeper.py:Keeper.test_entry_inspector_and_negative",
+        "tests/test_h50_context_keeper.py:Keeper.test_forgery_and_witness_loss",
+        "tests/test_h50_context_keeper.py:Keeper.test_minimum_reads_and_reopen",
+        "tests/test_h50_context_keeper.py:Keeper.test_missing_and_tampered_payload",
+        "tests/test_h50_context_keeper.py:Keeper.test_missing_mandatory_contract_cycle_and_invalidation",
+        "tests/test_h50_context_keeper.py:Keeper.test_open_facts_survive_new_revision",
+        "tests/test_h50_context_keeper.py:Keeper.test_stale_dependency_and_partial_reapproval"
+      ],
+      "links": [
+        {
+          "source": "deepagents",
+          "relation": "PRINCIPLE",
+          "section": "Идея изоляции контекста. Журнал 0.7.57 используется для наблюдения за изменениями работы с контекстом.",
+          "anchor": "#L20-L26"
+        }
+      ],
+      "review": "Проверить обязательные факты, актуальность зависимостей, выдачу по ID и равенство квитанций Inspector при двух размерах пакета."
     }
   ]
 }

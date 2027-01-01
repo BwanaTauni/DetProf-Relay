@@ -300,6 +300,19 @@
         "project_location": 91
       }
     },
+    "core_v4/context_keeper.py": {
+      "role": "CORE",
+      "sha256": "e1812662d786e073d8d7ecf7fd5d36f42a873bf9dd041a396c2ccc16c2013869",
+      "symbols": {
+        "_content": 80,
+        "_external": 30,
+        "_graph": 35,
+        "_graph.visit": 58,
+        "deposit": 88,
+        "rehydrate": 105,
+        "require": 25
+      }
+    },
     "core_v4/evidence_decision.py": {
       "role": "CORE",
       "sha256": "92b905f669d02bee56c647b2630a3f7d41e48e4c9d917523c556194ced529654",
@@ -710,6 +723,20 @@
         "_srcset": 44,
         "_static": 137,
         "run_web": 188
+      }
+    },
+    "demo_context.py": {
+      "role": "DEMO",
+      "sha256": "fbce6bcd3c33553cc9f7c42a325060a6f3e4eb5424ce7f285059711c51d1bff3",
+      "symbols": {
+        "Observer.__init__": 82,
+        "Observer.snapshot": 85,
+        "current": 59,
+        "demo": 103,
+        "edit": 70,
+        "fixture": 29,
+        "fixture.add": 32,
+        "freeze": 91
       }
     },
     "demo_edit.py": {
@@ -1828,6 +1855,23 @@
         "sha": 17
       }
     },
+    "tests/test_h50_context_keeper.py": {
+      "role": "TEST",
+      "sha256": "2d344da76c2f977089b102c55986b9c0309f1c94d757215eaf69be2dc7aa9991",
+      "symbols": {
+        "Keeper.packet": 27,
+        "Keeper.setUp": 20,
+        "Keeper.staged": 30,
+        "Keeper.test_budget_and_untrusted_hint": 137,
+        "Keeper.test_entry_inspector_and_negative": 34,
+        "Keeper.test_forgery_and_witness_loss": 103,
+        "Keeper.test_minimum_reads_and_reopen": 53,
+        "Keeper.test_missing_and_tampered_payload": 145,
+        "Keeper.test_missing_mandatory_contract_cycle_and_invalidation": 120,
+        "Keeper.test_open_facts_survive_new_revision": 70,
+        "Keeper.test_stale_dependency_and_partial_reapproval": 84
+      }
+    },
     "tests/test_inspector_protocol.py": {
       "role": "TEST",
       "sha256": "b8583cfd64a92b8afc27bdb29e1adec9dc17eb0f4352ce1101fcf91040a08968",
@@ -2648,6 +2692,44 @@
         "review": "Сопоставлять только статически. Не переносить прежний вердикт в действующее ядро.",
         "status": "ARCHIVE",
         "tests": []
+      },
+      {
+        "id": "context-keeper",
+        "links": [
+          {
+            "anchor": "#L20-L26",
+            "relation": "PRINCIPLE",
+            "section": "Идея изоляции контекста. Журнал 0.7.57 используется для наблюдения за изменениями работы с контекстом.",
+            "source": "deepagents",
+            "url": "https://github.com/langchain-ai/deepagents/blob/86e79284bd2fe9dfa37463da2394714257206dd7/libs/deepagents/CHANGELOG.md#L20-L26"
+          }
+        ],
+        "local": [
+          "core_v4/context_keeper.py:deposit",
+          "core_v4/context_keeper.py:_graph",
+          "core_v4/context_keeper.py:_content",
+          "core_v4/context_keeper.py:rehydrate",
+          "demo_context.py:fixture",
+          "demo_context.py:current",
+          "demo_context.py:edit",
+          "demo_context.py:Observer.snapshot",
+          "demo_context.py:freeze",
+          "demo_context.py:demo"
+        ],
+        "origin": "OWN",
+        "purpose": "Хранитель контекста. Манифест задания, обязательные факты, независимые хэши подтверждённых зависимостей, точная повторная загрузка в пределах бюджета.",
+        "review": "Проверить обязательные факты, актуальность зависимостей, выдачу по ID и равенство квитанций Inspector при двух размерах пакета.",
+        "status": "FIXTURE",
+        "tests": [
+          "tests/test_h50_context_keeper.py:Keeper.test_budget_and_untrusted_hint",
+          "tests/test_h50_context_keeper.py:Keeper.test_entry_inspector_and_negative",
+          "tests/test_h50_context_keeper.py:Keeper.test_forgery_and_witness_loss",
+          "tests/test_h50_context_keeper.py:Keeper.test_minimum_reads_and_reopen",
+          "tests/test_h50_context_keeper.py:Keeper.test_missing_and_tampered_payload",
+          "tests/test_h50_context_keeper.py:Keeper.test_missing_mandatory_contract_cycle_and_invalidation",
+          "tests/test_h50_context_keeper.py:Keeper.test_open_facts_survive_new_revision",
+          "tests/test_h50_context_keeper.py:Keeper.test_stale_dependency_and_partial_reapproval"
+        ]
       }
     ],
     "documents": {
@@ -2701,7 +2783,7 @@
         "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/SPEC.md"
       }
     },
-    "inventory_sha256": "e12470d41886197f55b7b374a70d8bc9bdbc3c524e763a66af137e2b631e7b23",
+    "inventory_sha256": "f5b82dae5f5e36a878d2e99d8d5d14eaa1a7d03046dfc9d566115971f4a9e456",
     "manual": {
       "alphaevolve": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
       "alphaevolve-impact": "https://deepmind.google/blog/alphaevolve-impact/",
@@ -2713,14 +2795,14 @@
   },
   "status": "INDEXED",
   "symbol_counts": {
-    "CORE": 468,
-    "DEMO": 25,
+    "CORE": 475,
+    "DEMO": 33,
     "MAINTENANCE": 17,
     "REFERENCE": 272,
     "TEMPLATE": 4,
-    "TEST": 437
+    "TEST": 448
   },
-  "unmapped_count": 1038,
+  "unmapped_count": 1046,
   "unmapped_unknown": [
     "actualize.py:checked",
     "actualize.py:decode",
@@ -2862,6 +2944,9 @@
     "core_v4/context.py:_layout_identities",
     "core_v4/context.py:_same_dir",
     "core_v4/context.py:project_location",
+    "core_v4/context_keeper.py:_external",
+    "core_v4/context_keeper.py:_graph.visit",
+    "core_v4/context_keeper.py:require",
     "core_v4/evidence_decision.py:EvidenceArtifact.ref",
     "core_v4/evidence_decision.py:EvidenceDecision.report_sha256",
     "core_v4/evidence_decision.py:RunBinding.digest",
@@ -3089,6 +3174,8 @@
     "core_v4/web_static_probe.py:_resolve",
     "core_v4/web_static_probe.py:_srcset",
     "core_v4/web_static_probe.py:_static",
+    "demo_context.py:Observer.__init__",
+    "demo_context.py:fixture.add",
     "demo_edit.py:main",
     "demo_edit.py:require",
     "demo_edit.py:reserve",
@@ -3697,6 +3784,9 @@
     "tests/test_h40_actualize.py:Actualize.test_online_metadata_only",
     "tests/test_h40_actualize.py:Actualize.test_reject_bad_baseline_or_target",
     "tests/test_h40_actualize.py:sha",
+    "tests/test_h50_context_keeper.py:Keeper.packet",
+    "tests/test_h50_context_keeper.py:Keeper.setUp",
+    "tests/test_h50_context_keeper.py:Keeper.staged",
     "tests/test_inspector_protocol.py:FakeObserver.__init__",
     "tests/test_inspector_protocol.py:FakeObserver.prove",
     "tests/test_inspector_protocol.py:FakeObserver.snapshot",
