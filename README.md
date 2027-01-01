@@ -1,24 +1,17 @@
-# DetProf Hybrid H2.4 research archive
-Source head: fa55d439eb5f2825dafb71f8bfafc41873adaaa9
-Tree: 43b72d061a4fab0723c61677cd30b90b28441275
-Parent: 1eb0f89af9f9d3d7dafe0e843a5f8095dc0b9d6b
-Candidate branch: research/detprof-h24-offline-demo
+# DetProf Hybrid H2.5 interrupted WIP preservation
+Source archive commit: 277b25b2c5a4c817624df00593e2d2d6324de9b3
+Exact tested tree: deac77368a774bbd39d12f75c56dbb2a512134cd
+Parent: fa55d439eb5f2825dafb71f8bfafc41873adaaa9
+Candidate branch: research/detprof-h25-crash-wip
 
-4/4 targeted checks in 33.638 s; trusted local subprocess with 275-byte context and one authorized edited file.
-Single acceptance and duplicate handling, false PASS HOLD, timeout after early PASS stopped without repeat, debug evidence parity.
-199 files match source Git. Fresh restore and strict fsck passed.
-Demo: python3 -I -B stand/demo_edit.py
-Production HOLD: cooperative local code only, no sandbox for untrusted code, no real models, Strategy Lab or live orders. No product merge or release.
-
-## Separate H2.3 independent regression, not H2.4 qualification
-Exact H2.3 source: 177 tests, 144 PASS, 25 ERROR, 8 SKIP, 0 FAIL in 659.682 s.
-The 25 setup errors persisted in two isolated reruns (12 + 13): Git ancestor lookup failed with a non-repository marker in the execution environment. No product correctness claim for these cases. Browser cases explicitly NOT_RUN because configured executable/product/SHA absent.
-Source status clean. Original stdout SHA256 cba75f52e75e67243628535e574238ef1907509a31d0e4f2305ed0f50a0a651c.
-Original stderr SHA256 e153fda4df340a68e49409eb0f33d013c81e80c326fbcd6bfe4c8e4fa82a5a2a.
-Full qualification remains HOLD.
+The worker ran 2/2 targeted tests in 8.400 s and recorded this exact tree before the workspace ran out of credits.
+Coordinator preserved the staged patch unchanged in a separate archival commit, no independent test rerun or final worker qualification.
+Only README and a new test changed; worker recorded local subprocess exits 72 and 73, one acceptance/one launch, missing observer/ledger/input HOLD, unknown outcome HOLD.
+Source restore, strict fsck and 200 ZIP files matched. This is a research WIP, not a release, full regression, real model run or sandbox for arbitrary code.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| DetProf-Hybrid-H24-offline-demo.bundle | 440329 | 91253174338a78e9d8dcedb98c94d14744fddefcea4fa927613d266c67c145fc |
-| DetProf-Hybrid-H24-offline-demo.zip | 444621 | a67f5fe80904d2121e7866255b0b153009636ab23c3c32c2dd6596268f440dbf |
-| DetProf-Hybrid-H24-offline-demo-evidence.json | 9949 | 9828edd4fdd6a0205e155704bf07e0c01b666f7c1448655bcb85e32fc4f78830 |
+| DetProf-Hybrid-H25-interrupted.bundle | 443711 | bc040e05c6a60d12e45e353cf2e5f28c0a7091c9c2bd34527d032786f73d3f27 |
+| DetProf-Hybrid-H25-interrupted.zip | 447773 | 31206b9a4661bf6c999f368ddccc1f2939277e904404fdbce67fdaccc1228c9d |
+| DetProf-Hybrid-H25-interrupted-evidence.json | 3772 | 479e6fad63fb0850a5101a87f778cd55a24f57c91c3fd9bb06d1a8974c876e2f |
+| H25-tested-tree.patch | 9003 | 9daad32da877b04267a3ceaaa9019ea2163ff08ab97600e62e2682223d95843c |

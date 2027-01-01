@@ -1,0 +1,133 @@
+{
+  "head": "277b25b2c5a4c817624df00593e2d2d6324de9b3",
+  "limits": [
+    "Root archived exact tested tree, did not rerun tests",
+    "No runtime changes, only README and new test",
+    "Research only; no real models, production, market or untrusted code sandbox",
+    "No full regression qualification"
+  ],
+  "parent": "fa55d439eb5f2825dafb71f8bfafc41873adaaa9",
+  "reason": "workspace credits exhausted before worker checkpoint publication",
+  "recorded_test_tree": "deac77368a774bbd39d12f75c56dbb2a512134cd",
+  "schema": "detprof.h25.interrupted-preservation.v1",
+  "status": "WIP_ARCHIVED_WORKER_TARGETED_PASS_NO_FINAL_QUALIFICATION",
+  "tree": "deac77368a774bbd39d12f75c56dbb2a512134cd",
+  "worker_tests": {
+    "cases": [
+      {
+        "admissions": 1,
+        "calls": [
+          {
+            "exit": 72,
+            "messages": [
+              {
+                "event": "launch"
+              },
+              {
+                "edited": "0400cfc70e027f9f0eb955cc72823a2768ae1a59f8e77d1445f700439a215618",
+                "event": "exit",
+                "worker_exit": 0
+              }
+            ],
+            "phase": "save"
+          },
+          {
+            "exit": 0,
+            "messages": [
+              {
+                "event": "HOLD",
+                "kind": "EvidenceHold",
+                "reason": "no-observer"
+              }
+            ],
+            "phase": "no-observer"
+          },
+          {
+            "exit": 0,
+            "messages": [
+              {
+                "event": "HOLD",
+                "kind": "ContextError",
+                "reason": "no-ledger"
+              }
+            ],
+            "phase": "no-ledger"
+          },
+          {
+            "exit": 0,
+            "messages": [
+              {
+                "event": "HOLD",
+                "kind": "ArchiveHold",
+                "reason": "no-input"
+              }
+            ],
+            "phase": "no-input"
+          },
+          {
+            "exit": 73,
+            "messages": [],
+            "phase": "ack"
+          },
+          {
+            "exit": 0,
+            "messages": [
+              {
+                "event": "accepted",
+                "record": "2d8eb767d52c477303fda50306c70e49f7712ede9443ba2d8bcf88527329767b"
+              }
+            ],
+            "phase": "resume"
+          }
+        ],
+        "case": "test_saved_then_lost_ack",
+        "delivery": "bd87dd28a2896da9b2b4ac2a9cbfbc9ea1205fb1c5115e973334462366684875",
+        "launches": 1,
+        "record": "2d8eb767d52c477303fda50306c70e49f7712ede9443ba2d8bcf88527329767b",
+        "state": "VERIFIED",
+        "tokens": null
+      },
+      {
+        "admissions": 0,
+        "calls": [
+          {
+            "exit": 71,
+            "messages": [
+              {
+                "event": "launch"
+              },
+              {
+                "edited": "0400cfc70e027f9f0eb955cc72823a2768ae1a59f8e77d1445f700439a215618",
+                "event": "exit",
+                "worker_exit": 0
+              }
+            ],
+            "phase": "unknown"
+          },
+          {
+            "exit": 0,
+            "messages": [
+              {
+                "event": "HOLD",
+                "kind": "EvidenceHold",
+                "reason": "unresolved"
+              }
+            ],
+            "phase": "unresolved"
+          }
+        ],
+        "case": "test_unknown_outcome",
+        "delivery": null,
+        "launches": 1,
+        "record": null,
+        "state": "CLAIMED",
+        "tokens": null
+      }
+    ],
+    "fail": 0,
+    "pass": 2,
+    "seconds": 8.4,
+    "stderr_sha256": "948dfc5b84990f10ae79536e6571cfdbbded2579cc8aaf68738a02f418c1d9d4",
+    "stdout_sha256": "040caf771940b22bfef4de3b0c84e10f670166a098933469d02c5dddd394667e"
+  }
+}

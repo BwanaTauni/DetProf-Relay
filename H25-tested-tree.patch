@@ -1,0 +1,182 @@
+diff --git a/README.md b/README.md
+index 65518ed..84a1f70 100644
+--- a/README.md
++++ b/README.md
+@@ -126,3 +126,23 @@ The child runs under the same OS account and can access other resources.
+ * Exit 1 signals a setup or invariant error. Do not infer admission or retry
+   permission. Each demo deletes its temporary data. No live service, project
+   integration, market access, model or production release is exercised.
++
++## DP-Hybrid H2.5
++
++Run the Linux crash check from the root with the H2.4 demo prerequisites.
++
++```sh
++python3 -I -B -m unittest discover -s stand/tests -p 'test_h25_crash.py' -v
++```
++
++Each coordinator runs in a fresh interpreter. The trusted test parent retains the
++pre-dispatch bindings and counts worker starts. After the worker exits, the first
++coordinator exits abruptly with code 72 after saving the inspected delivery.
++A new coordinator reconciles it and exits with code 73 before acknowledging
++acceptance. The final one must find the identical archive record. The test also
++withholds the observer, closed ledger and edit input individually. Each must
++block acceptance and redispatch. Code 71 exercises a separate ticket with no
++durable outcome. The new coordinator must leave its claim unresolved.
++
++These are controlled process exits with a retained local fixture. The check
++does not cover power loss, restoring a destroyed host or running untrusted code.
+diff --git a/stand/tests/test_h25_crash.py b/stand/tests/test_h25_crash.py
+new file mode 100644
+index 0000000..ebc3b73
+--- /dev/null
++++ b/stand/tests/test_h25_crash.py
+@@ -0,0 +1,148 @@
++"""H2.5. Fresh coordinators share only the test fixture and pre-dispatch bindings."""
++from multiprocessing import get_context
++import os
++from pathlib import Path
++import sys
++from tempfile import TemporaryDirectory
++from unittest import TestCase, skipUnless
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++import demo_edit as demo
++from core_v4.accepted_evidence import ArchiveHold
++from core_v4.context import open_context
++from core_v4.evidence_decision import EvidenceHold
++from core_v4.path_policy import ContextError
++from core_v4.ticket_state import canonical, parse
++
++
++def coordinator(root, pins, phase, pipe):
++    # Spawn opens a new interpreter. No DB handle, delivery or acceptance is passed in.
++    def count(event, args):
++        if event == 'subprocess.Popen' and args[2] and Path(args[2]).name.startswith('detprof-edit-'):
++            pipe.send_bytes(canonical(dict(event='launch')))
++
++    sys.addaudithook(count)
++    ctx = open_context(root/'demo'/'stand', str(root/'demo'/'projects'/'offline'))
++    observer = None if phase == 'no-observer' else demo.BudgetObserver
++    run = demo.InspectedRun(demo.Queue(root/'queue'), ctx, *pins, observer=observer)
++    if phase in ('save', 'unknown'):
++        info = dict(launches=0)
++        actual, late = demo.edit(run, 'edit', info)
++        demo.require(not late and info['launches'] == 1 and info['worker_exit'] == 0)
++        pipe.send_bytes(canonical(dict(event='exit', worker_exit=info['worker_exit'], edited=demo.pin(actual))))
++        if phase == 'unknown':
++            os._exit(71)  # test parent saw exit, next coordinator sees only a claim
++        demo.require(run.save(run.issue()) == 'SAVED')
++        os._exit(72)  # committed delivery, no acceptance or acknowledgement
++
++    try:
++        ref = run.reconcile()
++    except (ArchiveHold, ContextError, EvidenceHold) as exc:
++        kind, reason = {'no-ledger': (ContextError, 'missing required path:'),
++                        'no-input': (ArchiveHold, 'independent observation unavailable'),
++                        'no-observer': (EvidenceHold, 'missing independent observer'),
++                        'unresolved': (EvidenceHold, 'no current saved or verified attempt')}[phase]
++        demo.require(isinstance(exc, kind) and str(exc).startswith(reason))
++        pipe.send_bytes(canonical(dict(event='HOLD', reason=phase, kind=kind.__name__)))
++        return
++    if phase == 'ack':
++        os._exit(73)  # archive and scheduler committed, no record ID sent
++    pipe.send_bytes(canonical(dict(event='accepted', record=ref.record_sha256)))
++
++
++@skipUnless(sys.platform.startswith('linux'), 'Linux local demo only')
++class Crash(TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory(prefix='detprof-h25-', dir='/tmp')
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++        files = {'source': {'calc.py': demo.SOURCE}, 'tests': {'example.txt': b'990 500 500 => 490\n'},
++                 'contracts': {'rule.txt': b'Minimum 500 cents. Debit remaining balance.\n'}}
++        f = demo.Fixture(self.root, 'demo', 'python-strict', files, project_id='offline')
++        self.addCleanup(f.close)
++        self.run_info = demo.reserve(self.root, f.ctx, False)
++        self.addCleanup(lambda: self.assertEqual(f.protected_snapshot(), f.before))
++        stable = demo.snapshot(f.ctx.paths.stable)
++        self.addCleanup(lambda: self.assertEqual(demo.snapshot(f.ctx.paths.stable), stable))
++        self.calls = []
++        self.accepted = f.ctx.paths.accepted
++        self.spawn = get_context('spawn')
++
++    def call(self, phase, expected, *events):
++        r = self.run_info
++        pins = (r.order, r.campaign, r.frozen_pin, r.frozen_batch)
++        rx, tx = self.spawn.Pipe(duplex=False)
++        with rx, tx:
++            proc = self.spawn.Process(target=coordinator, args=(self.root, pins, phase, tx))
++            proc.start()
++            tx.close()
++            proc.join(75)
++            if proc.is_alive():
++                proc.kill()
++                proc.join()
++                self.fail('coordinator timeout')
++            self.assertEqual(proc.exitcode, expected)
++            messages = []
++            try:
++                while True:
++                    messages.append(parse(rx.recv_bytes(1024)))
++            except EOFError:
++                pass
++        self.assertEqual([m['event'] for m in messages], list(events))
++        self.calls.append(dict(phase=phase, exit=proc.exitcode, messages=messages))
++        proc.close()
++        return messages[-1] if messages else None
++
++    def row(self, state, admissions):
++        q, order = self.run_info.queue, self.run_info.order
++        with q._transaction() as db:
++            self.assertEqual(db.execute('SELECT COUNT(*) FROM attempts').fetchone()[0], 1)
++            row = q._record(db, order.job, order.attempt)
++        self.assertEqual((row['state'], row['terminal'], row['token_usage']), (state, admissions, None))
++        records = list(self.accepted.glob('*.json'))
++        self.assertEqual(len(records), admissions)
++        self.assertEqual(row['accepted'], demo.pin(records[0].read_bytes()) if admissions else None)
++        return row
++
++    def report(self, row):
++        launches = sum(m['event'] == 'launch' for c in self.calls for m in c['messages'])
++        self.assertEqual(launches, 1)
++        print('H25 '+canonical(dict(case=self._testMethodName, calls=self.calls, launches=launches,
++              admissions=int(bool(row['accepted'])), record=row['accepted'], state=row['state'],
++              tokens=row['token_usage'], delivery=demo.pin(row['result']) if row['result'] else None)).decode(),
++              flush=True)
++
++    def test_saved_then_lost_ack(self):
++        msg = self.call('save', 72, 'launch', 'exit')
++        saved = self.row('SAVED', 0)['result']
++        self.assertEqual(parse(saved)['receipt']['candidate_sha256'], msg['edited'])
++        q = self.run_info.queue
++        self.call('no-observer', 0, 'HOLD')
++        self.assertEqual(self.row('SAVED', 0)['result'], saved)
++        # Withhold one closed fixture resource at a time. Never copy a live DB or reset it.
++        self.assertFalse(list(q.root.glob(q.file.name+'-*')))
++        for reason, path in [('no-ledger', q.file), ('no-input', q.root/self.run_info.order.attempt/'input')]:
++            held = path.rename(self.root/'held')
++            try:
++                self.call(reason, 0, 'HOLD')
++                self.assertFalse(path.exists())
++                self.assertFalse(list(self.accepted.iterdir()))
++            finally:
++                if not path.exists():
++                    held.rename(path)
++            self.assertEqual(self.row('SAVED', 0)['result'], saved)
++        self.call('ack', 73)
++        first = self.row('VERIFIED', 1)['accepted']
++        before = demo.snapshot(self.accepted)
++        self.assertEqual(self.call('resume', 0, 'accepted')['record'], first)
++        self.assertEqual(demo.snapshot(self.accepted), before)
++        verified = self.row('VERIFIED', 1)
++        self.assertEqual(verified['result'], saved)
++        self.report(verified)
++
++    def test_unknown_outcome(self):
++        self.call('unknown', 71, 'launch', 'exit')
++        self.call('unresolved', 0, 'HOLD')
++        row = self.row('CLAIMED', 0)
++        self.assertIsNone(row['result'])
++        self.report(row)
