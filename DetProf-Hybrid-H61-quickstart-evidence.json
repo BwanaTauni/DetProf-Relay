@@ -1,0 +1,561 @@
+{
+  "schema": "detprof.h61.research-evidence.v1",
+  "authorization": "NONE",
+  "release": "HOLD",
+  "scope": "DOCUMENTATION_ONLY",
+  "branch": "research/detprof-h61-quickstart",
+  "head": "342eeb203626a9cdd571c811e6bae7468bacc9df",
+  "tree": "4f34b3dc135b77dcbbb375263c06f85e381cbaf1",
+  "parent": "31d7866ed8544b51bdf068033016fedf015d97b0",
+  "parent_tree": "b9a2d1676318f4cea309d9572c15c3e604312b30",
+  "parent_bundle_sha256": "4c2f7b5a10f7ed6e768484d2b7b5ebe76c84b5dfbf1031f5d3d33867596242ec",
+  "seal_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+  "unchanged_stand_tree": "cd8ef06ff49a60e63221af9c430b59fea460a4ab",
+  "guide": {
+    "file": "QUICKSTART-RU.md",
+    "bytes": 10212,
+    "sha256": "a4752a046110477165a40db34fc2fa4237c2aa00cfadb0f25a0174f2cd6240aa"
+  },
+  "artifacts": [
+    {
+      "file": "DetProf-Hybrid-H61-quickstart.bundle",
+      "bytes": 526798,
+      "sha256": "99b758d40173d3fe6be91b9e9abf9778641c91f4d30268d8a5c0f0d49be8555f"
+    },
+    {
+      "file": "DetProf-Hybrid-H61-quickstart.zip",
+      "bytes": 527897,
+      "sha256": "e80452d995935382bfcdcd80bae617388278340658ba6d285908c9428702dc91"
+    }
+  ],
+  "restore": {
+    "bundle_verify": "PASS",
+    "full_history": true,
+    "documented_recovery_commands": [
+      "git clone --branch research/detprof-h61-quickstart \"$BUNDLE\" detprof-h61",
+      "git -C detprof-h61 fsck --full --strict",
+      "git -C detprof-h61 rev-parse HEAD 'HEAD^{tree}'"
+    ],
+    "fresh_fsck_full_strict": "PASS",
+    "clean_worktree": true,
+    "zip_crc_and_git_blob_bytes": 221,
+    "fresh_map_byte_equal": true
+  },
+  "previous_h6": {
+    "evidence": {
+      "file": "DetProf-Hybrid-H6-qualification-evidence.json",
+      "bytes": 24215,
+      "sha256": "88f21486ed4155b50047c2d58cc95de6bc190ebadac1459f3be491ca74e1f4fb"
+    },
+    "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_*.py' -v",
+    "total": 211,
+    "counts": {
+      "PASS": 210,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "by_group": {
+      "linux_core_and_other": {
+        "counts": {
+          "PASS": 191,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 563.7592
+      },
+      "web_cdp_full_cli": {
+        "counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 124.3193
+      },
+      "web_cdp_full_native": {
+        "counts": {
+          "PASS": 4,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 13.7897
+      },
+      "web_dump_dom_only": {
+        "counts": {
+          "PASS": 0,
+          "FAIL": 1,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 12.094
+      },
+      "web_no_browser_gate": {
+        "counts": {
+          "PASS": 7,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 43.2023
+      },
+      "web_plan_guards": {
+        "counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 4.4221
+      },
+      "web_static_other": {
+        "counts": {
+          "PASS": 2,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 0.1185
+      }
+    },
+    "seconds": 761.306,
+    "exceptions": {
+      "DumpNative.test_one_bounded_native_reduced_positive_then_negative": "FAIL"
+    },
+    "repeated_in_h61": false,
+    "windows": "NOT_RUN"
+  },
+  "h61_cli": {
+    "scope": "SYNTHETIC_TEST_ONLY",
+    "guide_sha256": "a4752a046110477165a40db34fc2fa4237c2aa00cfadb0f25a0174f2cd6240aa",
+    "steps": [
+      {
+        "status": "BOOTSTRAP_PROPOSAL_ONLY",
+        "approved": false,
+        "release_permission": false,
+        "stable_accepted": false,
+        "phase": "baseline request",
+        "rc": 0,
+        "seconds": 1.005
+      },
+      {
+        "status": "EVIDENCE_READY",
+        "report": {
+          "manifest_sha256": "ea52af47f3eb56cac6c8a5f11793abc20ef96b26ed84797e27617963e9d370a6",
+          "run_id": "baseline-one"
+        },
+        "scope": "SYNTHETIC_TEST_ONLY",
+        "release_permission": false,
+        "stable_accepted": false,
+        "predicate_states": [
+          [
+            "G0-context",
+            "PASS"
+          ],
+          [
+            "G1-syntax",
+            "PASS"
+          ],
+          [
+            "G2-counts",
+            "PASS"
+          ],
+          [
+            "negative",
+            "PASS"
+          ],
+          [
+            "normal",
+            "PASS"
+          ],
+          [
+            "positive",
+            "PASS"
+          ]
+        ],
+        "phase": "baseline",
+        "rc": 0,
+        "seconds": 2.921
+      },
+      {
+        "status": "BUILD_REGISTRATION_PROPOSAL_ONLY",
+        "approved": false,
+        "release_permission": false,
+        "stable_accepted": false,
+        "phase": "build request",
+        "rc": 0,
+        "seconds": 2.24
+      },
+      {
+        "status": "EVIDENCE_READY",
+        "report": {
+          "manifest_sha256": "39fb917008bbdd9b869678f59243e1ae74e70845cfbe774bb8f41bbd39e892a2",
+          "run_id": "build-run-one"
+        },
+        "scope": "SYNTHETIC_TEST_ONLY",
+        "release_permission": false,
+        "stable_accepted": false,
+        "predicate_states": [
+          [
+            "G0-context",
+            "PASS"
+          ],
+          [
+            "G1-syntax",
+            "PASS"
+          ],
+          [
+            "G2-counts",
+            "PASS"
+          ],
+          [
+            "build-payload",
+            "PASS"
+          ],
+          [
+            "build-smoke",
+            "PASS"
+          ],
+          [
+            "negative",
+            "PASS"
+          ],
+          [
+            "normal",
+            "PASS"
+          ],
+          [
+            "positive",
+            "PASS"
+          ]
+        ],
+        "phase": "build",
+        "rc": 0,
+        "seconds": 4.769
+      },
+      {
+        "status": "PROMOTION_PROPOSAL_ONLY",
+        "approved": false,
+        "release_permission": false,
+        "stable_accepted": false,
+        "phase": "promotion request",
+        "rc": 0,
+        "seconds": 2.99
+      },
+      {
+        "status": "HOLD",
+        "stable_accepted": false,
+        "phase": "no release approval",
+        "rc": 20,
+        "seconds": 0.213
+      },
+      {
+        "status": "STABLE_PROMOTED",
+        "scope": "SYNTHETIC_TEST_ONLY",
+        "release_permission": false,
+        "stable_accepted": true,
+        "phase": "synthetic acceptance",
+        "rc": 0,
+        "seconds": 4.744
+      },
+      {
+        "status": "HOLD",
+        "report": {
+          "manifest_sha256": "ce9f0b0c85c0ba9984a1e1f2335579ac5d5ad52ad7f9b8b3be02ea851520d6bf",
+          "run_id": "build-run-two"
+        },
+        "scope": "SYNTHETIC_TEST_ONLY",
+        "release_permission": false,
+        "stable_accepted": false,
+        "predicate_states": [
+          [
+            "G0-context",
+            "PASS"
+          ],
+          [
+            "G1-syntax",
+            "PASS"
+          ],
+          [
+            "G2-counts",
+            "PASS"
+          ],
+          [
+            "build-payload",
+            "PASS"
+          ],
+          [
+            "build-smoke",
+            "FAIL"
+          ],
+          [
+            "negative",
+            "PASS"
+          ],
+          [
+            "normal",
+            "PASS"
+          ],
+          [
+            "positive",
+            "PASS"
+          ]
+        ],
+        "phase": "wrong expected output",
+        "rc": 20,
+        "seconds": 4.87
+      }
+    ],
+    "initial": [
+      "PROJECT_INITIALIZED",
+      "CONTEXT_VALIDATED"
+    ],
+    "git": "project-owned, clean",
+    "previous_current": "238dc6bb3a554459741a64c17acaea580ddaec22de0313e6af260125042e2312",
+    "accepted_bytes": "4fa111c62c7eee6e109cd30eec0bd6eaa1134a0cfa966457ce01c77064569cb5",
+    "files": [
+      "calc.py",
+      "main.py"
+    ],
+    "after_current": "238dc6bb3a554459741a64c17acaea580ddaec22de0313e6af260125042e2312",
+    "after_stable_bytes": "4fa111c62c7eee6e109cd30eec0bd6eaa1134a0cfa966457ce01c77064569cb5",
+    "stable_unchanged": true,
+    "stand_read_only": true,
+    "source_unchanged": true,
+    "release_permission": false
+  },
+  "cli_method": [
+    "Read the Bash blocks from QUICKSTART-RU.md. Executed documented init, context, project Git, baseline request and run, build request and stage, promote request and conditional acceptance in one disposable Python project.",
+    "Used the existing synthetic-only CLI fixture helpers and a read-only fixture stand. No live owner keys or actual production approvals. Inputs included calc.py, main.py, omitted.txt, three cases and a contract.",
+    "Observed HOLD without release approval, then STABLE_PROMOTED only with separate synthetic permission. Wrong smoke expectation under a separate test build registration led to HOLD. Checked the exact prior pointer, all stable file hashes, paths and modes before and after.",
+    "Documented standalone unittest example was part of H6. No second run of that unchanged suite in H6.1.",
+    "Executed the documented Git recovery block from the final bundle in a new directory. Checked full history, exact HEAD, tree, Git blobs, ZIP CRC, working bytes and local map."
+  ],
+  "diagnostic": {
+    "start_utc": "2027-01-01 09:28:13 UTC",
+    "stop_utc": "2027-01-01 09:29:46 UTC",
+    "platform": "linux",
+    "python": "3.12.16",
+    "executable_name": "test-chromium",
+    "product": "HeadlessChrome/158.0.8127.0",
+    "executable_sha256_before_after": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "native_invocations": 2,
+    "results": [
+      {
+        "fixture": "fixture",
+        "source_sha256": {
+          "index.html": "8a8eddbd2085a9f30f63a24b7212d2783eaa2e255a4c69a80c88f64329c2e46a",
+          "app.js": "4a4314e535156e3a31d8c271bb8077ad1696355b1218b74a742bc019a6e5b80b",
+          "data.json": "206f7b5543e6f2ef39bf334988fd7097b725caeed16588cd9d785480f2f0f8f6"
+        },
+        "product": "HeadlessChrome/158.0.8127.0",
+        "mode": "DUMP_DOM_ONLY",
+        "timeout_seconds": 12,
+        "state": "ERROR",
+        "dom_smoke": "NOT_RUN",
+        "reason": "browser dump process/capture/exit failed",
+        "commands": {
+          "version": {
+            "elapsed_ms": 21,
+            "exit_code": 0,
+            "timeout": false,
+            "output_exceeded": false,
+            "incomplete_io": false,
+            "argv": [
+              "--version"
+            ],
+            "stream_id": 0,
+            "stdout_bytes": 22,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6edfff885f2f1857984abdd007979428c6374593f690c5fafa51c1bbadc007ec",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "console_marker": false,
+            "dom_marker": false,
+            "version": "Chromium 158.0.8127.0"
+          },
+          "dump": {
+            "elapsed_ms": 12020,
+            "exit_code": -9,
+            "timeout": true,
+            "output_exceeded": false,
+            "incomplete_io": false,
+            "argv": [
+              "--headless=new",
+              "--disable-gpu",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-default-apps",
+              "--disable-extensions",
+              "--disable-breakpad",
+              "--disable-domain-reliability",
+              "--disable-quic",
+              "--safebrowsing-disable-auto-update",
+              "--disable-features=OptimizationHints,MediaRouter,Translate",
+              "--user-data-dir=<fresh_profile>",
+              "--proxy-server=http://127.0.0.1:<port>",
+              "--proxy-bypass-list=<-loopback>;127.0.0.1:<port>",
+              "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+              "--disable-background-mode",
+              "--dump-dom",
+              "--virtual-time-budget=2000",
+              "http://127.0.0.1:<port>/index.html"
+            ],
+            "stream_id": 1,
+            "stdout_bytes": 0,
+            "stderr_bytes": 5462,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "a52cfd3211f717fb253554e6a5f5ca541d76895823d838d37174ed2a8843c292",
+            "console_marker": true,
+            "dom_marker": false
+          }
+        },
+        "requests": [
+          [
+            "GET",
+            "/index.html",
+            200
+          ],
+          [
+            "GET",
+            "/app.js",
+            200
+          ],
+          [
+            "GET",
+            "/data.json",
+            200
+          ]
+        ],
+        "fresh_profile": true
+      },
+      {
+        "fixture": "sync",
+        "source_sha256": {
+          "index.html": "8a8eddbd2085a9f30f63a24b7212d2783eaa2e255a4c69a80c88f64329c2e46a",
+          "app.js": "9dbc3c962ca7b46c9e64e285df784e77d87d49ce0eda041eb01404370bddbff6"
+        },
+        "product": "HeadlessChrome/158.0.8127.0",
+        "mode": "DUMP_DOM_ONLY",
+        "timeout_seconds": 12,
+        "state": "ERROR",
+        "dom_smoke": "NOT_RUN",
+        "reason": "browser dump process/capture/exit failed",
+        "commands": {
+          "version": {
+            "elapsed_ms": 21,
+            "exit_code": 0,
+            "timeout": false,
+            "output_exceeded": false,
+            "incomplete_io": false,
+            "argv": [
+              "--version"
+            ],
+            "stream_id": 0,
+            "stdout_bytes": 22,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6edfff885f2f1857984abdd007979428c6374593f690c5fafa51c1bbadc007ec",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "console_marker": false,
+            "dom_marker": false,
+            "version": "Chromium 158.0.8127.0"
+          },
+          "dump": {
+            "elapsed_ms": 12021,
+            "exit_code": -9,
+            "timeout": true,
+            "output_exceeded": false,
+            "incomplete_io": false,
+            "argv": [
+              "--headless=new",
+              "--disable-gpu",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-default-apps",
+              "--disable-extensions",
+              "--disable-breakpad",
+              "--disable-domain-reliability",
+              "--disable-quic",
+              "--safebrowsing-disable-auto-update",
+              "--disable-features=OptimizationHints,MediaRouter,Translate",
+              "--user-data-dir=<fresh_profile>",
+              "--proxy-server=http://127.0.0.1:<port>",
+              "--proxy-bypass-list=<-loopback>;127.0.0.1:<port>",
+              "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+              "--disable-background-mode",
+              "--dump-dom",
+              "--virtual-time-budget=2000",
+              "http://127.0.0.1:<port>/index.html"
+            ],
+            "stream_id": 1,
+            "stdout_bytes": 0,
+            "stderr_bytes": 5462,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "7b9fa7113a244e3eff385225bf9cb1d33b5f9abf4fb68a482168c657df1e87d9",
+            "console_marker": true,
+            "dom_marker": false
+          }
+        },
+        "requests": [
+          [
+            "GET",
+            "/index.html",
+            200
+          ],
+          [
+            "GET",
+            "/app.js",
+            200
+          ]
+        ],
+        "fresh_profile": true
+      }
+    ],
+    "flag_strings": {
+      "dump-dom": false,
+      "virtual-time-budget": false,
+      "remote-debugging-port": true,
+      "headless_shell": false,
+      "disable-gpu": true,
+      "print-to-pdf": false,
+      "screenshot": true,
+      "user-data-dir": true,
+      "literal dump-dom anywhere": false
+    },
+    "fixture": "stand/tests/p16_original/test_browser_probe.py FIXTURE",
+    "sync_control_script": "const el=document.createElement(\"div\");el.id=\"detprof-ready\";el.textContent=\"5\";document.body.appendChild(el);console.log(\"actual dynamic marker\");",
+    "mode": "DUMP_DOM_ONLY",
+    "required_web_mode": "CDP_FULL",
+    "fallback": false,
+    "observation": "Python subprocess audit events identified argv and corresponding stdout and stderr pairs by order. Profiles and ports replaced with placeholders. SHA pinned in the surrounding runner. Original reduced plan does not support an in-plan executable SHA.",
+    "finding": "Both the original and a synchronous version without fetch complete their JavaScript. No DOM appears on stdout. The bounded runner terminates both processes after 12 seconds. Shell --version works. No literal dump-dom or virtual-time-budget in the executable. This supports a missing CLI capability in this build. It does not prove why its internals behave this way.",
+    "stdout_binding": "Linux --version is the first command. The dump command is second. Original test_browser_dump.py:29 fails before line 31 can read stdout:0, which here belongs to --version. No stream reassignment, test change or synthetic match.",
+    "limitation": "Positive reduced smoke unavailable. Negative marker scenario not reached. No new CDP qualification, system change, extra browser installation or downgrade."
+  },
+  "actualizer": {
+    "status": "INDEXED",
+    "local": {
+      "added": [],
+      "changed_files": [],
+      "removed": [],
+      "stale_links": []
+    },
+    "map_sha256": "7ab6c236213eeb955f7ba0d03ebf554b7b4740b6451337de44e9a3f27ab5d6b9",
+    "inventory_bytes_equal": true,
+    "focused_symbol": "Queue.tick",
+    "origin": "PRINCIPLE",
+    "offline_external_copy": "NO_CHANGE",
+    "source": "previously pinned H6 baseline, no online refresh"
+  },
+  "limitations": [
+    "No production release, real project, physical hardware, market actions or production permissions.",
+    "The 210/211 result belongs to H6. Only the guide changed. Windows and the reduced negative remain unqualified."
+  ]
+}
