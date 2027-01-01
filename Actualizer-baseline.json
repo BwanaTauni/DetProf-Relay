@@ -1,0 +1,51 @@
+[
+  {
+    "repo": "openai/symphony",
+    "ref": "be10a1b79df723d6d7612b5651c8522704dafb2e",
+    "path": "SPEC.md",
+    "blob": "cd24131a1e2358cbfecc4f6efb028fc9fc6edefc",
+    "err": false
+  },
+  {
+    "repo": "google/adk-python",
+    "ref": "22d9bd6995aa37098a691673ee372e928aae64a2",
+    "path": "docs/guides/workflow/workflow/index.md",
+    "blob": "105af830a7d320a995522229be4e64b6fcbcb73f",
+    "err": false
+  },
+  {
+    "repo": "langchain-ai/deepagents",
+    "ref": "86e79284bd2fe9dfa37463da2394714257206dd7",
+    "path": "libs/deepagents/CHANGELOG.md",
+    "blob": "88ebc1b14e1b7ab9a61a8e2563bc344b8346b78c",
+    "err": false
+  },
+  {
+    "repo": "anthropics/claude-code",
+    "ref": "7fcd2e10cd586aede1a7ac1920927d3bb52e178c",
+    "path": "CHANGELOG.md",
+    "blob": "2f7e703b4dd4bef49eb6f2a53f91ac111fdea3f6",
+    "err": false
+  },
+  {
+    "repo": "openai/codex",
+    "ref": "cfbdbdcc4a6308425c91e70d30fca332f1bdd530",
+    "path": "README.md",
+    "blob": "06b02fced7db972084bf0188cb03f60375b51c1c",
+    "err": false
+  },
+  {
+    "repo": "OpenHands/software-agent-sdk",
+    "ref": "de083aaac0ffa744f25bca5ff09adcd10b892a57",
+    "path": "README.md",
+    "blob": "386dc8945133cb51969192b0b29c8396719cbff6",
+    "err": false
+  },
+  {
+    "repo": "OpenHands/automation",
+    "ref": "2aa4d260ede8669b4b69a3c961ccf07594187c1b",
+    "path": "README.md",
+    "blob": "fa6063a7fed197980e7abd2776d6019ee410e486",
+    "err": false
+  }
+]
