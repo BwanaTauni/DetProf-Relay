@@ -1,16 +1,18 @@
-# DetProf Hybrid H2.5 verified research archive
-Source head: 277b25b2c5a4c817624df00593e2d2d6324de9b3
-Tree: deac77368a774bbd39d12f75c56dbb2a512134cd
-Parent: fa55d439eb5f2825dafb71f8bfafc41873adaaa9
-Candidate branch: research/detprof-h25-verified
+# DetProf Hybrid H3.0 verified research archive
+Source head: 33211b7a3159623de35fc7b179e506c1e431b77d
+Tree: 4013201d1e204bd6fb2bcf5462810ab31e46c59c
+Parent: 277b25b2c5a4c817624df00593e2d2d6324de9b3
+Candidate branch: research/detprof-h30-raid-screen
 
-4/4 targeted checks on unchanged WIP tree (H2.5 2/2 25.152 s; H1.0 existing interval checks 2/2 35.405 s).
-Exit 71 unknown result HOLD; exit 72 persisted delivery before acceptance once; exit 75 archive committed while scheduler still SAVED, same accepted record on recovery; exit 73 lost ACK after commit returns same record. Conflicting delivery HOLD. No duplicate launch.
-Source ZIP identical to interrupted checkpoint; evidence newly verified. 200 files match source Git. Fresh restore and strict fsck passed.
-Production HOLD: local cooperative fixtures only, no destructive host loss, arbitrary-code sandbox, real models or Strategy Lab qualification. Full regression not rerun. No product merge or release.
+22 targeted checks passed. Three trusted local processes, separate workspaces, pre-frozen complete roster, independent check of 524288 decoded bytes.
+Literal 524289 bytes / 8 reads; Run16 65537 / 57873; Run255 8193 / 7245. Pareto retains Literal and Run255; Run16 dominated.
+Common measured process interval 44.287 ms, no sequential speed-up claim. Reversed delivery same selection; missing, duplicate, tampered report/receipt and corrupted bytes HOLD. Authorization NONE; no acceptance or release, holdout reserved and unused.
+Demo: python3 -I -B stand/demo_raid.py
+203 files match source Git. Fresh restore and strict fsck passed.
+Production HOLD: local cooperative fixtures only; full regression, real Strategy Lab, models, market and arbitrary-code isolation unqualified. No product merge or release.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| DetProf-Hybrid-H25-verified.bundle | 443710 | 5065b497d76e4003c387f22b9f5d76c134c4534ee2aed594d4893a0984df3f58 |
-| DetProf-Hybrid-H25-verified.zip | 447773 | 31206b9a4661bf6c999f368ddccc1f2939277e904404fdbce67fdaccc1228c9d |
-| DetProf-Hybrid-H25-verified-evidence.json | 15164 | 6c661f7b2df0c712d9e713c2c9a386229bbcbf9d40fd85f13177d1c69844909d |
+| DetProf-Hybrid-H30-raid-screen.bundle | 450152 | 63563338db2a88dacf390bcef7490e17deadb4d7a92f2b49494b2b7cba43590d |
+| DetProf-Hybrid-H30-raid-screen.zip | 454175 | f56885494f06f62558f86450a56a596ef36ae06567ecc0f83f790233017eab6a |
+| DetProf-Hybrid-H30-raid-screen-evidence.json | 11474 | d38c5ed04a41d0f636665317c351c3083d0458926eb643ab9c0a20dd89d22c2b |

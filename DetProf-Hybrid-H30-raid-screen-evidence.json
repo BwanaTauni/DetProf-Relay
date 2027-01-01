@@ -1,0 +1,263 @@
+{
+  "artifacts": [
+    {
+      "bytes": 450152,
+      "file": "DetProf-Hybrid-H30-raid-screen.bundle",
+      "sha256": "63563338db2a88dacf390bcef7490e17deadb4d7a92f2b49494b2b7cba43590d"
+    },
+    {
+      "bytes": 454175,
+      "file": "DetProf-Hybrid-H30-raid-screen.zip",
+      "sha256": "f56885494f06f62558f86450a56a596ef36ae06567ecc0f83f790233017eab6a"
+    }
+  ],
+  "branch": "research/detprof-h30-raid-screen",
+  "command": "python3 -I -B stand/demo_raid.py",
+  "demo": {
+    "holdout": "NOT_RUN",
+    "scope": "SYNTHETIC_SCREEN_ONLY",
+    "selection": {
+      "authorization": "NONE",
+      "batch_sha256": "87e1d1006c95fa96432147446b7caead9c8c23489f5f7711b0b57268062a1283",
+      "campaign_sha256": "c7e988628dca8de130380cd10742ee7ac79753b3c3bb40df96ce6543fae5cd6d",
+      "class_id": "invert",
+      "evaluated": 3,
+      "pareto": [
+        "248f6a73f0c7ce4c662fb2fd33075c5d59357492c5118a191d41238935e58965",
+        "03704c380acd0bba6df00b8ee58567769c988298dba4d6456325aedb432e7d4b"
+      ],
+      "population": [
+        {
+          "attempt": "run255",
+          "candidate_sha256": "248f6a73f0c7ce4c662fb2fd33075c5d59357492c5118a191d41238935e58965",
+          "evidence_report_sha256": "7ed60cd35483a55c498535f1d509f99c0e404f3c3f99cbb15db8f20274a0f793",
+          "metrics": [
+            8193,
+            7245
+          ]
+        },
+        {
+          "attempt": "literal",
+          "candidate_sha256": "03704c380acd0bba6df00b8ee58567769c988298dba4d6456325aedb432e7d4b",
+          "evidence_report_sha256": "2a303fa0584c333c277d1f1a7faea05e275f67e8a7a9d18f1eada37aa511c8b6",
+          "metrics": [
+            524289,
+            8
+          ]
+        },
+        {
+          "attempt": "run16",
+          "candidate_sha256": "02eccd5b131ecb6c411a14c14f45b28b4374434e10326ee694d0812d779103b4",
+          "evidence_report_sha256": "bffdfd622d69df86e4038a4473844e6066b58fb171462f0757ec196319ec9b4d",
+          "metrics": [
+            65537,
+            57873
+          ]
+        }
+      ],
+      "schema": "detprof.raid.selection.v1",
+      "seed": 30
+    },
+    "selection_sha256": "0c5a4fac6d10258e408320572f9a21d144de52d91bc746534f3dbeaca226db20",
+    "timing": {
+      "intervals_ns": [
+        [
+          "literal",
+          0,
+          12719958,
+          58924897
+        ],
+        [
+          "run16",
+          12476651,
+          12706149,
+          78440148
+        ],
+        [
+          "run255",
+          4591684,
+          12678282,
+          57006770
+        ]
+      ],
+      "ready_overlap_ns": 44530119,
+      "work_overlap_ns": 44286812,
+      "workers": 3
+    },
+    "units": [
+      "bytes",
+      "byte-reads"
+    ]
+  },
+  "demo_exit": 0,
+  "failed": 0,
+  "head": "33211b7a3159623de35fc7b179e506c1e431b77d",
+  "input_bundle_sha256": "5065b497d76e4003c387f22b9f5d76c134c4534ee2aed594d4893a0984df3f58",
+  "label": "FOCUSED_PASS_SYNTHETIC_ONLY",
+  "limits": [
+    "Linux. Local trusted children, no sandbox. Synthetic content IDs only. Holdout placeholder is unused.",
+    "No scheduler dispatch, accepted record, authorization, provider, live project, market, model call or release. No full regression."
+  ],
+  "method": [
+    "Three distinct child processes share a release signal. Each has its own private input and output, with no worker-supplied verdict.",
+    "Freeze class, oracle, worker, objectives, query offsets, evaluator and batch before launch. Inspector checks the whole 524288-byte inversion, independent queries and controls. RAID verifies deliveries again.",
+    "Costs include one header byte in file size. Lookup reads count visited lengths plus the returned byte. Independently cross-checked against the fixed run lengths.",
+    "Timing arrays are attempt, ready, work start, end in ns from first readiness. The measured work intersection excludes ready waiting and includes file I/O. No speedup or simultaneous CPU claim.",
+    "Timing is excluded from selection. Reversed delivery order and separate runs reproduced the same selection."
+  ],
+  "parent": "277b25b2c5a4c817624df00593e2d2d6324de9b3",
+  "passed": 22,
+  "platform": {
+    "git": "git version 2.56.1",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "query_offsets": [
+    0,
+    1,
+    17,
+    128,
+    8123,
+    131071,
+    262143,
+    524287
+  ],
+  "schema": "detprof.h30.screen.v1",
+  "scope": [
+    {
+      "bytes": 13168,
+      "file": "README.md",
+      "sha256": "aea6603901ee5839ae28226cbd3d8b74f07bcd3bf09b67ddf0694702476bca85"
+    },
+    {
+      "bytes": 8675,
+      "file": "stand/demo_raid.py",
+      "sha256": "91c63a9c5e52d002d8bbbaa1b9c19b9e4acf0e0feb1bac00a04b1401d68be558"
+    },
+    {
+      "bytes": 1302,
+      "file": "stand/demo_raid_worker.py",
+      "sha256": "9e30fe77d5763af350ef4fee0a87d8d41aa47fd8e83049a3f0074970bb412dc0"
+    },
+    {
+      "bytes": 3157,
+      "file": "stand/tests/test_h30_raid.py",
+      "sha256": "0ce2ca35ba8a5b9fda6b002b8802e23151847d3f22aded16a372afb91e31c6ab"
+    }
+  ],
+  "skipped": 0,
+  "tests": {
+    "h30_raid": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_h30_raid.py' -v",
+      "exit": 0,
+      "failed": 0,
+      "output": [
+        "H30_REPLAY 0c5a4fac6d10258e408320572f9a21d144de52d91bc746534f3dbeaca226db20",
+        "H30_HOLD missing",
+        "H30_HOLD duplicate",
+        "H30_HOLD report",
+        "H30_HOLD receipt",
+        "H30_HOLD changed-pixel"
+      ],
+      "passed": 3,
+      "skipped": 0,
+      "stderr_sha256": "40f3b2be1eedc23382163ea980f4f416318e89ed005636919d22516483a1d98e",
+      "stdout_sha256": "becf3f58b6c54b4e876d929e86d7bb8275b11d168a8e43b6ce3dc25d5f876839",
+      "unittest": [
+        "test_command_and_independent_replay (test_h30_raid.Screening.test_command_and_independent_replay) ... ok",
+        "test_incomplete_duplicate_or_tampered_batch (test_h30_raid.Screening.test_incomplete_duplicate_or_tampered_batch) ... ok",
+        "test_unqueried_byte_changed_after_issue (test_h30_raid.Screening.test_unqueried_byte_changed_after_issue) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 1.417s",
+        "",
+        "OK"
+      ]
+    },
+    "inspector_protocol": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_inspector_protocol.py' -v",
+      "exit": 0,
+      "failed": 0,
+      "output": [],
+      "passed": 8,
+      "skipped": 0,
+      "stderr_sha256": "292721973539540681ff01ca9ebd70dab0c46f0c502caab3e8d51279e63f056a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unittest": [
+        "test_bad_candidate_and_changed_candidate_reject_old_receipt (test_inspector_protocol.InspectorProtocolTests.test_bad_candidate_and_changed_candidate_reject_old_receipt) ... ok",
+        "test_forged_pass_without_evidence_or_tampered_receipt (test_inspector_protocol.InspectorProtocolTests.test_forged_pass_without_evidence_or_tampered_receipt) ... ok",
+        "test_raw_trace_tamper_and_race (test_inspector_protocol.InspectorProtocolTests.test_raw_trace_tamper_and_race) ... ok",
+        "test_receipt_is_deterministic_evidence_only (test_inspector_protocol.InspectorProtocolTests.test_receipt_is_deterministic_evidence_only) ... ok",
+        "test_same_policy_hash_changed_criteria_cannot_repin (test_inspector_protocol.InspectorProtocolTests.test_same_policy_hash_changed_criteria_cannot_repin) ... ok",
+        "test_stale_candidate_or_attempt_both_bindings (test_inspector_protocol.InspectorProtocolTests.test_stale_candidate_or_attempt_both_bindings) ... ok",
+        "test_stale_source_or_foreign_project (test_inspector_protocol.InspectorProtocolTests.test_stale_source_or_foreign_project) ... ok",
+        "test_zero_skipped_or_incomplete_tests_not_ready (test_inspector_protocol.InspectorProtocolTests.test_zero_skipped_or_incomplete_tests_not_ready) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 8 tests in 0.019s",
+        "",
+        "OK"
+      ]
+    },
+    "raid_properties": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_raid_properties.py' -v",
+      "exit": 0,
+      "failed": 0,
+      "output": [
+        "RAID_PROPERTIES tamper_or_omission_controls=18",
+        "RAID_PROPERTIES monotonic_pairs=16 verified_projections=32",
+        "RAID_PROPERTIES seeded_populations=64 candidates=454 verified_projections=128 seed=20270101"
+      ],
+      "passed": 3,
+      "skipped": 0,
+      "stderr_sha256": "7a8859386f9e15fb35fbc0a60d54d4760b118103de9fea9c71c9588fe9b1c515",
+      "stdout_sha256": "da82740ae210cf9d523f4a3abdeac331ea501e875c1bbb84ba4df9375a91a0f0",
+      "unittest": [
+        "test_all_subsets_and_report_mutations_hold (test_raid_properties.RaidProperties.test_all_subsets_and_report_mutations_hold) ... ok",
+        "test_monotone_metric_transform_preserves_pareto_set (test_raid_properties.RaidProperties.test_monotone_metric_transform_preserves_pareto_set) ... ok",
+        "test_seeded_populations_against_independent_oracle_and_permutations (test_raid_properties.RaidProperties.test_seeded_populations_against_independent_oracle_and_permutations) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 6.449s",
+        "",
+        "OK"
+      ]
+    },
+    "raid_selection": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_raid_selection.py' -v",
+      "exit": 0,
+      "failed": 0,
+      "output": [],
+      "passed": 8,
+      "skipped": 0,
+      "stderr_sha256": "dd19df35c6905aa059d4a43f4562dfb1f8cf466e8170f2ff995526730c8b593f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unittest": [
+        "test_changed_criteria_and_frozen_campaign (test_raid_selection.RaidSelectionTests.test_changed_criteria_and_frozen_campaign) ... ok",
+        "test_class_independent_no_cross_profile (test_raid_selection.RaidSelectionTests.test_class_independent_no_cross_profile) ... ok",
+        "test_holdout_overlap_by_id_or_input_hash (test_raid_selection.RaidSelectionTests.test_holdout_overlap_by_id_or_input_hash) ... ok",
+        "test_missing_receipt_and_tampered_metric_report (test_raid_selection.RaidSelectionTests.test_missing_receipt_and_tampered_metric_report) ... ok",
+        "test_missing_reservation_or_omitted_delivery_duplicate_candidate (test_raid_selection.RaidSelectionTests.test_missing_reservation_or_omitted_delivery_duplicate_candidate) ... ok",
+        "test_pareto_ties_and_replay (test_raid_selection.RaidSelectionTests.test_pareto_ties_and_replay) ... ok",
+        "test_population_cap (test_raid_selection.RaidSelectionTests.test_population_cap) ... ok",
+        "test_stale_candidate_attempt_and_unmeasured_cost (test_raid_selection.RaidSelectionTests.test_stale_candidate_attempt_and_unmeasured_cost) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 8 tests in 0.173s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "tree": "4013201d1e204bd6fb2bcf5462810ab31e46c59c",
+  "unchanged_seal_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+  "validation": {
+    "bundle_verify": true,
+    "commits": 46,
+    "different_files": 0,
+    "fresh_clone_fsck_full_strict": true,
+    "full_history": true,
+    "zip_crc": true,
+    "zip_vs_git_and_fresh_files": 203
+  }
+}
