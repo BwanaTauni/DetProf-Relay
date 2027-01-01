@@ -1,0 +1,222 @@
+{
+  "archive": {
+    "bundle_verify": true,
+    "commits": 48,
+    "different_files": 0,
+    "fresh_clone_fsck_full_strict": true,
+    "full_history": true,
+    "zip_crc": true,
+    "zip_vs_git_and_fresh_files": 208
+  },
+  "artifacts": [
+    {
+      "bytes": 457193,
+      "name": "DetProf-Hybrid-H31-holdout.bundle",
+      "sha256": "9cce638955a11df1361beec1b0230691f9d2492d89d4d8f6504ea9ec9a930703"
+    },
+    {
+      "bytes": 461176,
+      "name": "DetProf-Hybrid-H31-holdout.zip",
+      "sha256": "b05776da4136c07d2c8f3bdabd0303ab26bd73e19a400e6d170c9b93702d41ab"
+    }
+  ],
+  "base_bundle_sha256": "63563338db2a88dacf390bcef7490e17deadb4d7a92f2b49494b2b7cba43590d",
+  "base_h30": "33211b7a3159623de35fc7b179e506c1e431b77d",
+  "branch": "research/detprof-h31-holdout",
+  "command": "python3 -I -B stand/demo_holdout.py",
+  "files": {
+    "README.md": {
+      "bytes": 14457,
+      "name": "README.md",
+      "sha256": "a40c8a55232eceeac07e05e27f2c83d613259eeaf7c59647ab54813640f0e66f"
+    },
+    "stand/demo_holdout.py": {
+      "bytes": 5352,
+      "name": "demo_holdout.py",
+      "sha256": "4fb6fce467f788bdc0ac31aec563d9ba312a732f7548569b9a9f8b01357ea2c7"
+    },
+    "stand/fixtures/h31/input.bin": {
+      "bytes": 4096,
+      "name": "input.bin",
+      "sha256": "ef71cfb8c69248b6f4c92e2c37e3f2c0dff395e5985b8505956eb548f0ac40f7"
+    },
+    "stand/fixtures/h31/oracle.bin": {
+      "bytes": 4096,
+      "name": "oracle.bin",
+      "sha256": "2bac04acf74c1e466c6fb8329a9e2966abf52e6a747f3aefd52e2102de94dae9"
+    },
+    "stand/fixtures/h31/plan.json": {
+      "bytes": 1836,
+      "name": "plan.json",
+      "sha256": "65e80c476a354f55b13904d0e7004a3ba6058944f227e593021904f1fa0e44a1"
+    },
+    "stand/tests/test_h31_holdout.py": {
+      "bytes": 3961,
+      "name": "test_h31_holdout.py",
+      "sha256": "ac92dc1014474419a4602741e73123e22f610aedbc627a05656a7e3dd8572dfd"
+    }
+  },
+  "freeze_tree": "0ea578ce370538aca806a85f5b09555016f9beb9",
+  "frozen_plan": {
+    "algorithm": "91c63a9c5e52d002d8bbbaa1b9c19b9e4acf0e0feb1bac00a04b1401d68be558",
+    "case_id": "boundary-mix-v1",
+    "cohort": [
+      [
+        "run255",
+        255
+      ],
+      [
+        "literal",
+        0
+      ]
+    ],
+    "length": 4096,
+    "limits": {
+      "max_encoded_bytes": 4097,
+      "max_payload_reads": 4096
+    },
+    "prior_evidence": "d38c5ed04a41d0f636665317c351c3083d0458926eb643ab9c0a20dd89d22c2b",
+    "prior_head": "33211b7a3159623de35fc7b179e506c1e431b77d",
+    "queries": [
+      0,
+      254,
+      255,
+      256,
+      1023,
+      2048,
+      3071,
+      4095
+    ],
+    "requirements": [
+      "exact-canonical-inverted-bytes",
+      "all-queries-match-oracle",
+      "all-members-required",
+      "no-reranking"
+    ],
+    "schema": "detprof.h31.preregistered.v1",
+    "selection": {
+      "authorization": "NONE",
+      "batch_sha256": "87e1d1006c95fa96432147446b7caead9c8c23489f5f7711b0b57268062a1283",
+      "campaign_sha256": "c7e988628dca8de130380cd10742ee7ac79753b3c3bb40df96ce6543fae5cd6d",
+      "class_id": "invert",
+      "evaluated": 3,
+      "pareto": [
+        "248f6a73f0c7ce4c662fb2fd33075c5d59357492c5118a191d41238935e58965",
+        "03704c380acd0bba6df00b8ee58567769c988298dba4d6456325aedb432e7d4b"
+      ],
+      "population": [
+        {
+          "attempt": "run255",
+          "candidate_sha256": "248f6a73f0c7ce4c662fb2fd33075c5d59357492c5118a191d41238935e58965",
+          "evidence_report_sha256": "7ed60cd35483a55c498535f1d509f99c0e404f3c3f99cbb15db8f20274a0f793",
+          "metrics": [
+            8193,
+            7245
+          ]
+        },
+        {
+          "attempt": "literal",
+          "candidate_sha256": "03704c380acd0bba6df00b8ee58567769c988298dba4d6456325aedb432e7d4b",
+          "evidence_report_sha256": "2a303fa0584c333c277d1f1a7faea05e275f67e8a7a9d18f1eada37aa511c8b6",
+          "metrics": [
+            524289,
+            8
+          ]
+        },
+        {
+          "attempt": "run16",
+          "candidate_sha256": "02eccd5b131ecb6c411a14c14f45b28b4374434e10326ee694d0812d779103b4",
+          "evidence_report_sha256": "bffdfd622d69df86e4038a4473844e6066b58fb171462f0757ec196319ec9b4d",
+          "metrics": [
+            65537,
+            57873
+          ]
+        }
+      ],
+      "schema": "detprof.raid.selection.v1",
+      "seed": 30
+    },
+    "selection_sha256": "0c5a4fac6d10258e408320572f9a21d144de52d91bc746534f3dbeaca226db20",
+    "worker": "9e30fe77d5763af350ef4fee0a87d8d41aa47fd8e83049a3f0074970bb412dc0"
+  },
+  "head": "7adbe66e89774da897c5487284c4cfa9d590e275",
+  "label": "FOCUSED_PASS_SYNTHETIC_ONLY",
+  "limits": [
+    "Public fixture replay only. No claim of secrecy, unseen performance on future changes or rollback protection against a modified trusted gate.",
+    "No production authority, queue admissions, provider, market, real project or full regression. Trusted local Linux code, no sandbox."
+  ],
+  "parent_freeze": "9ff95b1d597b7110c035cf17f14bf4bbfb00dd9a",
+  "platform": {
+    "git": "git version 2.56.1",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "result": {
+    "authorization": "NONE",
+    "campaign": "1c038fe12d3a455b5881f035215a31e11a0534726d425d545b537f7220a05885",
+    "development_selection": "0c5a4fac6d10258e408320572f9a21d144de52d91bc746534f3dbeaca226db20",
+    "h30_holdout": "NOT_RUN",
+    "measurements": [
+      {
+        "attempt": "run255",
+        "bytes": 681,
+        "cap": 255,
+        "decoded_sha256": "2bac04acf74c1e466c6fb8329a9e2966abf52e6a747f3aefd52e2102de94dae9",
+        "encoded_sha256": "9b53179f87143cc17d51c0649a10ebbed9408f788a81040b6874f470950aaca1",
+        "payload_reads": 1283
+      },
+      {
+        "attempt": "literal",
+        "bytes": 4097,
+        "cap": 0,
+        "decoded_sha256": "2bac04acf74c1e466c6fb8329a9e2966abf52e6a747f3aefd52e2102de94dae9",
+        "encoded_sha256": "c6e8f1e10c086fb1426640a1518c6732b074730211409021f48c707e97dd1b27",
+        "payload_reads": 8
+      }
+    ],
+    "oracle": "2bac04acf74c1e466c6fb8329a9e2966abf52e6a747f3aefd52e2102de94dae9",
+    "plan": "65e80c476a354f55b13904d0e7004a3ba6058944f227e593021904f1fa0e44a1",
+    "scope": "H31_PUBLIC_FIXTURE_ONLY",
+    "source": "ef71cfb8c69248b6f4c92e2c37e3f2c0dff395e5985b8505956eb548f0ac40f7",
+    "status": "CHECKED",
+    "worker": "9e30fe77d5763af350ef4fee0a87d8d41aa47fd8e83049a3f0074970bb412dc0"
+  },
+  "schema": "detprof.h31.evidence.v1",
+  "stand_core_unchanged": true,
+  "tests": {
+    "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_h31_holdout.py' -v",
+    "exit": 0,
+    "failed": 0,
+    "holds": [
+      "H31_HOLD input CASE_CHANGED",
+      "H31_HOLD oracle CASE_CHANGED",
+      "H31_HOLD worker ALGORITHM_CHANGED",
+      "H31_HOLD algorithm ALGORITHM_CHANGED",
+      "H31_HOLD subset PLAN_CHANGED",
+      "H31_HOLD refit PLAN_CHANGED",
+      "H31_HOLD missing EVIDENCE_UNAVAILABLE"
+    ],
+    "passed": 3,
+    "record": [
+      "test_absolute_checks (test_h31_holdout.Holdout.test_absolute_checks) ... ok",
+      "test_frozen_pair (test_h31_holdout.Holdout.test_frozen_pair) ... ok",
+      "test_tamper_and_unavailable (test_h31_holdout.Holdout.test_tamper_and_unavailable) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 3 tests in 2.128s",
+      "",
+      "OK"
+    ],
+    "skipped": 0,
+    "stderr_sha256": "1b2e16e557839fc0d1023d88c882d66db28fb383391722b84ad61ddaa6349297",
+    "stdout_sha256": "624119f8cfc0919498308978aecfc2e416d0b28a4cd96125ab7753b828a5f707"
+  },
+  "tree": "5f21597632e41aa95c420668c869c1ba23e92ce2",
+  "unchanged_seal_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+  "verification": [
+    "Freeze commit contains the original development selection, both configurations and all limits. Input and oracle were added later.",
+    "CLI exercised by the positive test. No holdout reranking or selection. Negative controls use isolated copies and synthetic gate vectors.",
+    "Verified all input/oracle pairs separately by XOR 255. Rebuilt both encodings from run boundaries and rechecked byte counts, payload reads, encoded and decoded hashes.",
+    "Both new binary files are 4096-byte synthetic patterns. Prior holdout IDs had no materialized data and remain NOT_RUN."
+  ]
+}
