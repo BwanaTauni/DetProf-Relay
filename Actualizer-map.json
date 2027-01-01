@@ -30,6 +30,15 @@
       "sha256": "4349a5664993fae78d347414a1e88e60cc5e570db035c4a38d640fb8b8066db6",
       "symbols": {}
     },
+    "core_v4/accepted_context.py": {
+      "role": "CORE",
+      "sha256": "be19476cddd2c53de4529b991805056e4ccec1401b6564d334de2d68e0f7fb14",
+      "symbols": {
+        "plan_digest": 19,
+        "rehydrate_current": 24,
+        "rehydrate_current.resolve": 26
+      }
+    },
     "core_v4/accepted_evidence.py": {
       "role": "CORE",
       "sha256": "57f0612833151a878dd9fbf7573c165236063c097b8d4c5f9220d5f1cb3070f4",
@@ -1872,6 +1881,23 @@
         "Keeper.test_stale_dependency_and_partial_reapproval": 84
       }
     },
+    "tests/test_h51_accepted_context.py": {
+      "role": "TEST",
+      "sha256": "cf7e35205c750f8be17beff7142a608e6b267e806cda0138fc832671bcd43e84",
+      "symbols": {
+        "AcceptedContext.packet": 99,
+        "AcceptedContext.setUpClass": 61,
+        "AcceptedContext.tearDown": 92,
+        "AcceptedContext.test_changed_artifact_or_cache_even_while_omitted": 161,
+        "AcceptedContext.test_foreign_scope_missing_or_forged_proof": 136,
+        "AcceptedContext.test_history_and_criteria": 153,
+        "AcceptedContext.test_metadata_only_inspected_run_cannot_grant_membership": 174,
+        "AcceptedContext.test_two_tasks_and_replay": 107,
+        "live_policy": 53,
+        "task": 25,
+        "task.add": 28
+      }
+    },
     "tests/test_inspector_protocol.py": {
       "role": "TEST",
       "sha256": "b8583cfd64a92b8afc27bdb29e1adec9dc17eb0f4352ce1101fcf91040a08968",
@@ -2730,6 +2756,30 @@
           "tests/test_h50_context_keeper.py:Keeper.test_open_facts_survive_new_revision",
           "tests/test_h50_context_keeper.py:Keeper.test_stale_dependency_and_partial_reapproval"
         ]
+      },
+      {
+        "id": "accepted-context",
+        "links": [],
+        "local": [
+          "core_v4/accepted_context.py:plan_digest",
+          "core_v4/accepted_context.py:rehydrate_current",
+          "core_v4/accepted_context.py:rehydrate_current.resolve",
+          "core_v4/accepted_evidence.py:AcceptedArchive.read",
+          "core_v4/accepted_evidence.py:AcceptedArchive.status",
+          "core_v4/accepted_evidence.py:artifact_bytes",
+          "core_v4/context_keeper.py:rehydrate"
+        ],
+        "origin": "OWN",
+        "purpose": "Привязка сегмента к текущей записи AcceptedArchive и целому явно разрешённому артефакту до и после выдачи. Хранитель не выдаёт одобрений.",
+        "review": "Проверить актуальность критерия, разрешение пути, точные байты и повтор. Одна запись InspectedRun без перечня артефактов не позволяет сократить контекст.",
+        "status": "FIXTURE",
+        "tests": [
+          "tests/test_h51_accepted_context.py:AcceptedContext.test_changed_artifact_or_cache_even_while_omitted",
+          "tests/test_h51_accepted_context.py:AcceptedContext.test_foreign_scope_missing_or_forged_proof",
+          "tests/test_h51_accepted_context.py:AcceptedContext.test_history_and_criteria",
+          "tests/test_h51_accepted_context.py:AcceptedContext.test_metadata_only_inspected_run_cannot_grant_membership",
+          "tests/test_h51_accepted_context.py:AcceptedContext.test_two_tasks_and_replay"
+        ]
       }
     ],
     "documents": {
@@ -2783,7 +2833,7 @@
         "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/SPEC.md"
       }
     },
-    "inventory_sha256": "f5b82dae5f5e36a878d2e99d8d5d14eaa1a7d03046dfc9d566115971f4a9e456",
+    "inventory_sha256": "b39f2a514204c5e85c49ee48291178d5d061e6b75b611fc5a8870eda5a24a5ee",
     "manual": {
       "alphaevolve": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
       "alphaevolve-impact": "https://deepmind.google/blog/alphaevolve-impact/",
@@ -2795,14 +2845,14 @@
   },
   "status": "INDEXED",
   "symbol_counts": {
-    "CORE": 475,
+    "CORE": 478,
     "DEMO": 33,
     "MAINTENANCE": 17,
     "REFERENCE": 272,
     "TEMPLATE": 4,
-    "TEST": 448
+    "TEST": 459
   },
-  "unmapped_count": 1046,
+  "unmapped_count": 1051,
   "unmapped_unknown": [
     "actualize.py:checked",
     "actualize.py:decode",
@@ -2831,7 +2881,6 @@
     "core_v4/accepted_evidence.py:_verify_evidence",
     "core_v4/accepted_evidence.py:approved_artifact",
     "core_v4/accepted_evidence.py:archive_lock",
-    "core_v4/accepted_evidence.py:artifact_bytes",
     "core_v4/accepted_evidence.py:canonical",
     "core_v4/accepted_evidence.py:decode_record",
     "core_v4/accepted_evidence.py:digest",
@@ -3787,6 +3836,12 @@
     "tests/test_h50_context_keeper.py:Keeper.packet",
     "tests/test_h50_context_keeper.py:Keeper.setUp",
     "tests/test_h50_context_keeper.py:Keeper.staged",
+    "tests/test_h51_accepted_context.py:AcceptedContext.packet",
+    "tests/test_h51_accepted_context.py:AcceptedContext.setUpClass",
+    "tests/test_h51_accepted_context.py:AcceptedContext.tearDown",
+    "tests/test_h51_accepted_context.py:live_policy",
+    "tests/test_h51_accepted_context.py:task",
+    "tests/test_h51_accepted_context.py:task.add",
     "tests/test_inspector_protocol.py:FakeObserver.__init__",
     "tests/test_inspector_protocol.py:FakeObserver.prove",
     "tests/test_inspector_protocol.py:FakeObserver.snapshot",

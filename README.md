@@ -1,21 +1,21 @@
-# DetProf Hybrid H5.0 Context Keeper verified research archive
-Source head: 3f24d9a442d598eeb31db29196b65a0211f7eb92
-Tree: 5af0881c7379cafb20f6fc96febbd824d9dc8914
-Parent: d4be180c715122e5830a9be342669b62c83857df
-Candidate branch: research/detprof-h50-context
+# DetProf Hybrid H5.1 accepted-context verified research archive
+Source head: 14a81913617c70643d534629234ae13e582d05cc
+Tree: 23c5b52439d2f70063e4884df622dab0f4027080
+Parent: 3f24d9a442d598eeb31db29196b65a0211f7eb92
+Candidate branch: research/detprof-h51-accepted-context
 
-14/14 targeted checks (8 H5.0 + 6 H4.0). Modular context preservation with mandatory dependencies, trusted pinned state, bounded budget, deterministic rehydrate; tampering, stale dependencies, cycles, missing witness and exceeded budget HOLD.
-Same offline task: full 14860 bytes vs compact 3894 bytes (-73.8%); read segments 12 vs 10; read content bytes 9611 vs 669; independent examples 4/4 both, output and Inspector receipt identical. No measured model-token, cost or hallucination reduction claim. No model calls.
-Demo: python3 -I -B stand/demo_context.py
-Actualizer updated 28 capabilities, 127 Python files, 1249 named definitions; root independently regenerated INDEXED map no drift; current registry/map included, upstream baseline unchanged.
-216 files match source Git. Fresh restore and strict fsck passed.
-Production HOLD: fixture trust pins only; live authoritative receipt integration, full regression, actual project and arbitrary-code isolation unqualified. No main/stable/Seal changes or release.
+19/19 focused tests (5 H5.1, 8 H5.0, 6 H4.0).
+Read-only 49-line adapter validates pinned plan/scope/version, AcceptedRef, CURRENT, explicitly approved artifact path, exact bytes. Two sequential disposable Git fixture tasks: first independent Python control + existing P1.3 test provider accepted one report; second rehydrated when needed with identical replay. Altered artifact/cache, missing witness, foreign ref, stale criteria/historical version HOLD.
+Important: InspectedRun currently supplies an empty allowed-artifact list even when accepted CURRENT; tested HOLD, no authority expansion. Native queue artifact authorization is not yet implemented.
+Actualizer 29 capabilities, 129 files, 1263 definitions, regenerated INDEXED no drift, current map and registry included.
+218 files match source Git. Fresh restore and strict fsck passed.
+Production HOLD; full regression, actual project, and real provider not qualified. No product merge or release.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| DetProf-Hybrid-H50-context.bundle | 504661 | 778736818ba220cf9fb009bea46cc9e00cd4097e04a03d08cb64fe16f4197e25 |
-| DetProf-Hybrid-H50-context.zip | 508565 | 684cbf1595dd1f5fe1c872ed29618d97b233e7e89b49bfd3f25e7f94daba97e8 |
-| DetProf-Hybrid-H50-context-evidence.json | 13017 | 8129b3c9cf17a20e9d6cfa7a8a2e02fdcafc42c849d0cae0ca9735947773103e |
-| Actualizer-map.json | 174790 | b78741c21ebf19b49494bbd018e6256cbd6916c11f92a0d26418010c4bbb513c |
-| Actualizer-registry.json | 32677 | 0c7f9731bb73745c4b5551e786a98335651e333c642951f1aac407dcfc74fbcb |
+| DetProf-Hybrid-H51-accepted-context.bundle | 511696 | 8aee49865264240ddd3e7d6c5c6036a4cc01b26b70ad77bb16df137ae3c4aadf |
+| DetProf-Hybrid-H51-accepted-context.zip | 515181 | dad0c82aa374650d100f2a3146eedecf6794db6e0bdad99b10ca9bf1cd6ca68a |
+| DetProf-Hybrid-H51-accepted-context-evidence.json | 11612 | 9dbae4d093d68ced70922c393a06f8a6124f741de9a3da30382bfa6e0438797c |
+| Actualizer-map.json | 177779 | 7104c2f5592b17867f1aef91a06ebce2480ea35da3ea75a4809864ad84e647c4 |
+| Actualizer-registry.json | 34303 | 8a126996081d0ed861b66df90ff7ba9f97305b5e999ea2288bb1ed695f9a8e73 |
 | Actualizer-baseline.json | 1435 | 1366a134456f7aeee95ed5af3dd8332e60f3197438333292bfb8fb8bbb085d0e |

@@ -3,7 +3,7 @@
   "as_of": "2027-01-01",
   "review_policy": "Сверить изменения нужного файла и раздела, лицензию и совместимость. В отдельной ветке проверить местный контракт и негативный тест. Обновлять закреплённые данные только после явного подтверждения.",
   "baseline_sha256": "1366a134456f7aeee95ed5af3dd8332e60f3197438333292bfb8fb8bbb085d0e",
-  "inventory_sha256": "f5b82dae5f5e36a878d2e99d8d5d14eaa1a7d03046dfc9d566115971f4a9e456",
+  "inventory_sha256": "b39f2a514204c5e85c49ee48291178d5d061e6b75b611fc5a8870eda5a24a5ee",
   "documents": {
     "symphony": {
       "repo": "openai/symphony",
@@ -730,6 +730,30 @@
         }
       ],
       "review": "Проверить обязательные факты, актуальность зависимостей, выдачу по ID и равенство квитанций Inspector при двух размерах пакета."
+    },
+    {
+      "id": "accepted-context",
+      "status": "FIXTURE",
+      "origin": "OWN",
+      "purpose": "Привязка сегмента к текущей записи AcceptedArchive и целому явно разрешённому артефакту до и после выдачи. Хранитель не выдаёт одобрений.",
+      "local": [
+        "core_v4/accepted_context.py:plan_digest",
+        "core_v4/accepted_context.py:rehydrate_current",
+        "core_v4/accepted_context.py:rehydrate_current.resolve",
+        "core_v4/accepted_evidence.py:AcceptedArchive.read",
+        "core_v4/accepted_evidence.py:AcceptedArchive.status",
+        "core_v4/accepted_evidence.py:artifact_bytes",
+        "core_v4/context_keeper.py:rehydrate"
+      ],
+      "tests": [
+        "tests/test_h51_accepted_context.py:AcceptedContext.test_changed_artifact_or_cache_even_while_omitted",
+        "tests/test_h51_accepted_context.py:AcceptedContext.test_foreign_scope_missing_or_forged_proof",
+        "tests/test_h51_accepted_context.py:AcceptedContext.test_history_and_criteria",
+        "tests/test_h51_accepted_context.py:AcceptedContext.test_metadata_only_inspected_run_cannot_grant_membership",
+        "tests/test_h51_accepted_context.py:AcceptedContext.test_two_tasks_and_replay"
+      ],
+      "links": [],
+      "review": "Проверить актуальность критерия, разрешение пути, точные байты и повтор. Одна запись InspectedRun без перечня артефактов не позволяет сократить контекст."
     }
   ]
 }
