@@ -1,18 +1,24 @@
-# DetProf Hybrid H2.3 research archive
-Source head: 1eb0f89af9f9d3d7dafe0e843a5f8095dc0b9d6b
-Tree: e0e31211441e497081f3be48736f7111078878b0
-Parent: 8e6ca12390439d8ba78c3802d983ef53e0517381
-Candidate branch: research/detprof-h23-reserve
+# DetProf Hybrid H2.4 research archive
+Source head: fa55d439eb5f2825dafb71f8bfafc41873adaaa9
+Tree: 43b72d061a4fab0723c61677cd30b90b28441275
+Parent: 1eb0f89af9f9d3d7dafe0e843a5f8095dc0b9d6b
+Candidate branch: research/detprof-h24-offline-demo
 
-Reproduced reservation failure and added RESERVED state with rollback, same-attempt replay, and single preparation.
-Candidate targeted checks 12/12 PASS. Full candidate regression NOT RUN.
-Baseline H2.2 full initial run 146 PASS, 1 FAIL, 26 ERROR of 173; separate reruns cleared all 26 ERROR.
-DUMP_DOM_ONLY repeatedly timed out at 12 s; actual CDP and Web CLI tests passed (4 each).
-196 files match source Git. Fresh restore and strict fsck passed.
-Production HOLD; real workers and actual Strategy Lab untested. No release or product merge.
+4/4 targeted checks in 33.638 s; trusted local subprocess with 275-byte context and one authorized edited file.
+Single acceptance and duplicate handling, false PASS HOLD, timeout after early PASS stopped without repeat, debug evidence parity.
+199 files match source Git. Fresh restore and strict fsck passed.
+Demo: python3 -I -B stand/demo_edit.py
+Production HOLD: cooperative local code only, no sandbox for untrusted code, no real models, Strategy Lab or live orders. No product merge or release.
+
+## Separate H2.3 independent regression, not H2.4 qualification
+Exact H2.3 source: 177 tests, 144 PASS, 25 ERROR, 8 SKIP, 0 FAIL in 659.682 s.
+The 25 setup errors persisted in two isolated reruns (12 + 13): Git ancestor lookup failed with a non-repository marker in the execution environment. No product correctness claim for these cases. Browser cases explicitly NOT_RUN because configured executable/product/SHA absent.
+Source status clean. Original stdout SHA256 cba75f52e75e67243628535e574238ef1907509a31d0e4f2305ed0f50a0a651c.
+Original stderr SHA256 e153fda4df340a68e49409eb0f33d013c81e80c326fbcd6bfe4c8e4fa82a5a2a.
+Full qualification remains HOLD.
 
 | File | Bytes | SHA256 |
 | --- | ---: | --- |
-| DetProf-Hybrid-H23-reservation.bundle | 433326 | 64f5bd4a081865fc25703759b17fb7985a1ba9906250c7fc403f25fb30908f4e |
-| DetProf-Hybrid-H23-reservation.zip | 437680 | d10ad101a60c7af3a8ed0dd0478fb37d3b0ce9150df5ed0149197e5badca5630 |
-| DetProf-Hybrid-H23-reservation-evidence.json | 40306 | a51b879453f80812088d013ea437166facaeef22a21c15b4cf6e5216c9583a84 |
+| DetProf-Hybrid-H24-offline-demo.bundle | 440329 | 91253174338a78e9d8dcedb98c94d14744fddefcea4fa927613d266c67c145fc |
+| DetProf-Hybrid-H24-offline-demo.zip | 444621 | a67f5fe80904d2121e7866255b0b153009636ab23c3c32c2dd6596268f440dbf |
+| DetProf-Hybrid-H24-offline-demo-evidence.json | 9949 | 9828edd4fdd6a0205e155704bf07e0c01b666f7c1448655bcb85e32fc4f78830 |
