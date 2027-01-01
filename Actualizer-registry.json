@@ -3,7 +3,7 @@
   "as_of": "2027-01-01",
   "review_policy": "Сверить изменения нужного файла и раздела, лицензию и совместимость. В отдельной ветке проверить местный контракт и негативный тест. Обновлять закреплённые данные только после явного подтверждения.",
   "baseline_sha256": "1366a134456f7aeee95ed5af3dd8332e60f3197438333292bfb8fb8bbb085d0e",
-  "inventory_sha256": "89f667534f6328f481f1d99c4e274aa378266f09557a6e0eea2b7c58b4113e1a",
+  "inventory_sha256": "af07b778d74e45f17ecfaeaa594b660c7ab0249a6e601cf835038734687e0dcf",
   "documents": {
     "symphony": {
       "repo": "openai/symphony",
@@ -783,6 +783,28 @@
       ],
       "links": [],
       "review": "Проверить обособленность прав Relay и контекста, точный путь и байты, отзыв разрешения до приёмки, повтор и подмену при повторной проверке."
+    },
+    {
+      "id": "handoff-qualification",
+      "status": "FIXTURE",
+      "origin": "OWN",
+      "purpose": "Раздельные статусы трёх восстановленных входов, ожидаемых исходников и условного сравнения. Новый процесс сверяет отчёт H5.2 и повтор доставки.",
+      "local": [
+        "core_v4/accepted_context.py:rehydrate_current",
+        "core_v4/inspected_run.py:InspectedRun.reconcile",
+        "core_v4/inspected_run.py:InspectedRun.save",
+        "core_v4/context_keeper.py:rehydrate"
+      ],
+      "tests": [
+        "tests/test_h60_handoff.py:Handoff._tamper",
+        "tests/test_h60_handoff.py:Handoff.test_fresh_context_and_separate_facts",
+        "tests/test_h60_handoff.py:freeze",
+        "tests/test_h60_handoff.py:reopen",
+        "tests/test_h60_handoff.py:reopen.audit",
+        "tests/test_h60_handoff.py:reopen.packet"
+      ],
+      "links": [],
+      "review": "Полный и компактный пакеты должны сохранять факты и дату. Проверить целостность отчёта и контракта, прежнюю запись приёмки и отсутствие повторного запуска."
     }
   ]
 }

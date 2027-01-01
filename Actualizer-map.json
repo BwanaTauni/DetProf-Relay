@@ -1916,6 +1916,18 @@
         "consumer": 19
       }
     },
+    "tests/test_h60_handoff.py": {
+      "role": "TEST",
+      "sha256": "b576c7118191159b16f835f99e505d10cd9d55cbaf76c108e6bf069b97009952",
+      "symbols": {
+        "Handoff._tamper": 123,
+        "Handoff.test_fresh_context_and_separate_facts": 79,
+        "freeze": 24,
+        "reopen": 43,
+        "reopen.audit": 46,
+        "reopen.packet": 58
+      }
+    },
     "tests/test_inspector_protocol.py": {
       "role": "TEST",
       "sha256": "b8583cfd64a92b8afc27bdb29e1adec9dc17eb0f4352ce1101fcf91040a08968",
@@ -2827,6 +2839,28 @@
           "tests/test_h51_accepted_context.py:AcceptedContext.test_metadata_only_inspected_run_cannot_grant_membership",
           "tests/test_h51_accepted_context.py:AcceptedContext.test_relay_only_cannot_authorize_context"
         ]
+      },
+      {
+        "id": "handoff-qualification",
+        "links": [],
+        "local": [
+          "core_v4/accepted_context.py:rehydrate_current",
+          "core_v4/inspected_run.py:InspectedRun.reconcile",
+          "core_v4/inspected_run.py:InspectedRun.save",
+          "core_v4/context_keeper.py:rehydrate"
+        ],
+        "origin": "OWN",
+        "purpose": "Раздельные статусы трёх восстановленных входов, ожидаемых исходников и условного сравнения. Новый процесс сверяет отчёт H5.2 и повтор доставки.",
+        "review": "Полный и компактный пакеты должны сохранять факты и дату. Проверить целостность отчёта и контракта, прежнюю запись приёмки и отсутствие повторного запуска.",
+        "status": "FIXTURE",
+        "tests": [
+          "tests/test_h60_handoff.py:Handoff._tamper",
+          "tests/test_h60_handoff.py:Handoff.test_fresh_context_and_separate_facts",
+          "tests/test_h60_handoff.py:freeze",
+          "tests/test_h60_handoff.py:reopen",
+          "tests/test_h60_handoff.py:reopen.audit",
+          "tests/test_h60_handoff.py:reopen.packet"
+        ]
       }
     ],
     "documents": {
@@ -2880,7 +2914,7 @@
         "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/SPEC.md"
       }
     },
-    "inventory_sha256": "89f667534f6328f481f1d99c4e274aa378266f09557a6e0eea2b7c58b4113e1a",
+    "inventory_sha256": "af07b778d74e45f17ecfaeaa594b660c7ab0249a6e601cf835038734687e0dcf",
     "manual": {
       "alphaevolve": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
       "alphaevolve-impact": "https://deepmind.google/blog/alphaevolve-impact/",
@@ -2897,7 +2931,7 @@
     "MAINTENANCE": 17,
     "REFERENCE": 272,
     "TEMPLATE": 4,
-    "TEST": 466
+    "TEST": 472
   },
   "unmapped_count": 1052,
   "unmapped_unknown": [

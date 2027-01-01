@@ -1,23 +1,21 @@
-# DP-Hybrid H5.2 verified research checkpoint (2027-01-01)
+# DP-Hybrid H6 qualification checkpoint — HOLD (2027-01-01)
 
-Source branch: research/detprof-h52-context-report
-Source commit: a741d35c5243beb6d8295fe1b09adce126d68914
-Source tree: 28dc193faffbc10cd4811d11f400ddf12bf31fb9
-Source parent: 14a81913617c70643d534629234ae13e582d05cc
+Source branch: research/detprof-h6-qualification
+Source commit: 31d7866ed8544b51bdf068033016fedf015d97b0
+Source tree: b9a2d1676318f4cea309d9572c15c3e604312b30
+Source parent: a741d35c5243beb6d8295fe1b09adce126d68914
 
-24 focused checks passed, no skips: H5.2 1, H5.1 6, H5.0 8, H4.0 6, H2.5 2, P1.3 1.
-One trusted coordinator-pinned Inspector report, context-only permission separate from Relay handoff.
-One execution and one acceptance; exact 5806-byte report rehydrated; duplicate delivery deduplicated.
-Default deny; negative tests cover missing/tampered grant, foreign scope, stale criteria, sibling and symlink.
-Reopen is same-process. H2.5 crash tests cover prior no-grant path only. Full regression and production qualification remain pending.
-Fresh bundle restore, strict Git fsck, and 219 exact ZIP files verified. Actualizer INDEXED, no drift.
-Main remains unchanged. This branch is an archive, not a source merge, release, or production Seal.
+Full Linux suite 761.306 sec: 210 PASS, 1 FAIL, 0 ERROR, 0 SKIP; 211 tests.
+Core and other Linux 191/191; CDP_FULL browser 4/4; CDP_FULL Web CLI 3/3; static/no-browser Web 12/12. DUMP_DOM_ONLY 0/1; reproducible timeout at 12 sec on pinned Chromium 158.0.8127.0. Pending second issue: Linux stdout evidence index differs from prior test expectation. Windows NOT_RUN. All 25 past temp/Git errors resolved by verified runner preflight.
+Synthetic handoff in separate fresh interpreter preserves three distinct recovered, pending, and conditional facts with full and compact context (8783 vs 2389 bytes). One launch, one acceptance, duplicate delivery deduplicated; report/dependency corruption HOLD. No real project or crash atomicity claimed.
+Only test and Actualizer inventory/registry changed. Actualizer INDEXED, no drift. Fresh bundle restore, strict Git fsck, and 220 exact ZIP files verified.
+Main unchanged. Archive only; no source merge, release, production Seal or stable promotion.
 Authorization: NONE.
 
 ## Artifacts (SHA-256, bytes)
-4e0a3c13bc1ffeb7718dfb31fd83eaf0ee11281b8f95758ad61382ca6d633d35  10943  DetProf-Hybrid-H52-context-report-evidence.json
-697757899444ca1b4f673bc8da934ea032ea99f7c01aa75999aea3ad190b9568  519081  DetProf-Hybrid-H52-context-report.bundle
-902aca52e10dbb1fd2ae68e54c012e9e60697ef4ea8d0afd9e356e84ae320504  520801  DetProf-Hybrid-H52-context-report.zip
+88f21486ed4155b50047c2d58cc95de6bc190ebadac1459f3be491ca74e1f4fb  24215  DetProf-Hybrid-H6-qualification-evidence.json
+4c2f7b5a10f7ed6e768484d2b7b5ebe76c84b5dfbf1031f5d3d33867596242ec  522740  DetProf-Hybrid-H6-qualification.bundle
+f4ee999a12fb0180dbc2bf0e67b81b513e3e704e61b887dc3023269ab643f760  523989  DetProf-Hybrid-H6-qualification.zip
 1366a134456f7aeee95ed5af3dd8332e60f3197438333292bfb8fb8bbb085d0e  1435  Actualizer-baseline.json
-d739791000d24be9f90997c9df0d1dffc550df69d98c3a0a6a3011df42a679ec  180420  Actualizer-map.json
-6f0b164f125da85602c14b52ce76467bdadb9fd52f33c909cbdf4f32d8aa7072  36071  Actualizer-registry.json
+7ab6c236213eeb955f7ba0d03ebf554b7b4740b6451337de44e9a3f27ab5d6b9  182132  Actualizer-map.json
+d5bbd37297ade4c1148a1be43e4f1daaf3b8be1ebfb0b60bb88c4197dc7ad5f1  37371  Actualizer-registry.json

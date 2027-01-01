@@ -1,0 +1,758 @@
+{
+  "schema": "detprof.h6.research-evidence.v1",
+  "authorization": "NONE",
+  "release": "HOLD",
+  "branch": "research/detprof-h6-qualification",
+  "head": "31d7866ed8544b51bdf068033016fedf015d97b0",
+  "tree": "b9a2d1676318f4cea309d9572c15c3e604312b30",
+  "parent": "a741d35c5243beb6d8295fe1b09adce126d68914",
+  "parent_tree": "28dc193faffbc10cd4811d11f400ddf12bf31fb9",
+  "parent_bundle_sha256": "697757899444ca1b4f673bc8da934ea032ea99f7c01aa75999aea3ad190b9568",
+  "changes_sha256": {
+    "stand/actualizer/inventory.json": "af07b778d74e45f17ecfaeaa594b660c7ab0249a6e601cf835038734687e0dcf",
+    "stand/actualizer/registry.json": "d5bbd37297ade4c1148a1be43e4f1daaf3b8be1ebfb0b60bb88c4197dc7ad5f1",
+    "stand/tests/test_h60_handoff.py": "b576c7118191159b16f835f99e505d10cd9d55cbaf76c108e6bf069b97009952"
+  },
+  "seal_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+  "artifacts": [
+    {
+      "file": "DetProf-Hybrid-H6-qualification.bundle",
+      "bytes": 522740,
+      "sha256": "4c2f7b5a10f7ed6e768484d2b7b5ebe76c84b5dfbf1031f5d3d33867596242ec"
+    },
+    {
+      "file": "DetProf-Hybrid-H6-qualification.zip",
+      "bytes": 523989,
+      "sha256": "f4ee999a12fb0180dbc2bf0e67b81b513e3e704e61b887dc3023269ab643f760"
+    }
+  ],
+  "restore": {
+    "bundle_verify": "PASS",
+    "fresh_fsck_full_strict": "PASS",
+    "clean_worktree": true,
+    "full_history": true,
+    "zip_crc_and_git_blob_bytes": 220,
+    "checked_out_bytes_equal": true,
+    "fresh_map_byte_equal": true,
+    "checkout_core_autocrlf": true
+  },
+  "environment": {
+    "platform": "linux",
+    "python": "3.12.16",
+    "git": "git version 2.56.1",
+    "node": "v24.24.0",
+    "TMPDIR": "/tmp",
+    "TMP": "/tmp",
+    "TEMP": "/tmp",
+    "DETPROF_BROWSER_EXE": "<absolute path to the separately installed, verified executable>",
+    "DETPROF_BROWSER_PRODUCT": "HeadlessChrome/158.0.8127.0",
+    "DETPROF_BROWSER_SHA256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "shell_version": "Chromium 158.0.8127.0",
+    "executable_name": "test-chromium",
+    "DETPROF_BROWSER_EVIDENCE": "absent during full run, distinct empty external destinations for targeted browser diagnostics"
+  },
+  "preflight": {
+    "base_ancestry": {
+      "gettempdir": "/tmp",
+      "TemporaryDirectory": "/tmp/detprof-h6-n0ho6g2c",
+      "ancestor_markers": [],
+      "neutral_rev_parse_exit": 128,
+      "neutral_rev_parse_reason": "not a git repository",
+      "nested_git_toplevel": "/tmp/detprof-h6-n0ho6g2c/projects/fixture",
+      "nested_git_exit": 0,
+      "raw_sha256": "64442a8bc683827b1d4b86c4b5bf7f2115cf2eab5302444d1c875c3ac08cfe7d"
+    },
+    "full_ancestry": {
+      "gettempdir": "/tmp",
+      "TemporaryDirectory": "/tmp/detprof-h6-cxpb57x1",
+      "ancestor_markers": [],
+      "neutral_rev_parse_exit": 128,
+      "neutral_rev_parse_reason": "not a git repository",
+      "nested_git_toplevel": "/tmp/detprof-h6-cxpb57x1/projects/fixture",
+      "nested_git_exit": 0,
+      "raw_sha256": "7590002a861dfd6a10daea171e711448a20923b2f60fbe41004b8055caebd2a8"
+    },
+    "p12": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p test_ticket_transaction_original.py -k test_allowed_edit_delete_and_known_new_restore_exact -v",
+      "seconds": 1.519,
+      "status": "PASS",
+      "log_sha256": "47da853e8745b9e500a72ddaad7de2aa5ebbe7b494647187efefe6dc11e1906f"
+    },
+    "p13": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p test_accepted_relay_original.py -k test_exact_post_commit_acceptance_without_mandatory_relay -v",
+      "seconds": 0.684,
+      "status": "PASS",
+      "log_sha256": "b362e5c0af4fdde84c31644c14863200c8a1c05aad7d1767f18a5461ca89e962"
+    },
+    "local_page": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p test_browser_probe_original.py -k test_actual_dynamic_js_dom_console_and_local_resource -v",
+      "seconds": 1.352,
+      "status": "PASS",
+      "log_sha256": "973e93a198429034ea7a6d2744ae0d8184ccebb1a113f7251d4b22cb10da474b"
+    },
+    "h60_candidate": {
+      "command": "python3 -I -B -m unittest discover -s stand/tests -p test_h60_handoff.py -v",
+      "seconds": 10.124,
+      "status": "PASS",
+      "log_sha256": "96ee697d2e26a2c391bfb6b40b46ddae34d3d5711cd1d5b81ca4c6a97c9097ba"
+    },
+    "local_cdp": {
+      "state": "PASS",
+      "mode": "CDP_FULL",
+      "requested_product": "HeadlessChrome/158.0.8127.0",
+      "plan_executable_sha256": null,
+      "timeout_s": 12,
+      "commands": [
+        {
+          "kind": "real-chromium-devtools-dom",
+          "exit_code": 0,
+          "elapsed_ms": 1349,
+          "timeout": false,
+          "output_exceeded": false,
+          "incomplete_io": false,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "requests": [
+        [
+          "GET",
+          "/index.html",
+          200
+        ],
+        [
+          "GET",
+          "/app.js",
+          200
+        ],
+        [
+          "GET",
+          "/data.json",
+          200
+        ]
+      ],
+      "metadata_sha256": "59d6dc0da23ac988e25353f4859ab6ace8ca7dd34722b364354a7eca5f305d2b",
+      "product": "HeadlessChrome/158.0.8127.0",
+      "protocol": "1.3",
+      "marker": "5",
+      "matched": true,
+      "shutdown": {
+        "browser_close_acknowledged": true,
+        "error": null,
+        "forced_termination": false,
+        "process_exit_confirmed": true
+      },
+      "entry": "index.html"
+    }
+  },
+  "regression": {
+    "command": "python3 -I -B -m unittest discover -s stand/tests -p 'test_*.py' -v",
+    "runs": 1,
+    "exit_code": 1,
+    "unittest_seconds": 761.306,
+    "wall_seconds": 761.745,
+    "total": 211,
+    "counts": {
+      "PASS": 210,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "by_group": {
+      "linux_core_and_other": {
+        "counts": {
+          "PASS": 191,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 563.7592
+      },
+      "web_cdp_full_cli": {
+        "counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 124.3193
+      },
+      "web_cdp_full_native": {
+        "counts": {
+          "PASS": 4,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 13.7897
+      },
+      "web_dump_dom_only": {
+        "counts": {
+          "PASS": 0,
+          "FAIL": 1,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 12.094
+      },
+      "web_no_browser_gate": {
+        "counts": {
+          "PASS": 7,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 43.2023
+      },
+      "web_plan_guards": {
+        "counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 4.4221
+      },
+      "web_static_other": {
+        "counts": {
+          "PASS": 2,
+          "FAIL": 0,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "approx_wall_s": 0.1185
+      }
+    },
+    "exceptions": {
+      "DumpNative.test_one_bounded_native_reduced_positive_then_negative": "FAIL"
+    },
+    "groups_note": "Disjoint buckets. Core includes all remaining Linux tests. Per-group wall time uses successive unittest completion lines and includes setup. Browser guard tests check correct refusal, not a browser success.",
+    "by_class": {
+      "AcceptedContext": {
+        "PASS": 6,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "AcceptedContextChain": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "AcceptedRelayTests": {
+        "PASS": 12,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "ActualProbes": {
+        "PASS": 11,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Actualize": {
+        "PASS": 6,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Automation": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Bridge": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "BrowserUnit": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "BudgetPilot": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "BuildCoordinatorTest": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "CliBaselineTests": {
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "CliBuildTests": {
+        "PASS": 5,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "CliPromotionTests": {
+        "PASS": 5,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "CliWebCdpTests": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "ColdRecovery": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "ContextReport": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "ContextTests": {
+        "PASS": 10,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "CoordinatorTests": {
+        "PASS": 10,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Crash": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "DumpNative": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "EvidenceDecisionTests": {
+        "PASS": 15,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Handoff": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Holdout": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "InspectorProtocolTests": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Keeper": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "LocalEdits": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "NativeBrowserSmoke": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "OfflineDemo": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "PointerCommitTests": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "RaidProperties": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "RaidSelectionTests": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "RawIndexBindingTest": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "RealContextP1": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "RealContextStable": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Reservations": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Screening": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "StableReleaseTests": {
+        "PASS": 10,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "StatGuardTests": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "TicketContextChain": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "Tickets": {
+        "PASS": 13,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      }
+    },
+    "roster_checked": "Each test method declared on a top-level test class in stand/tests/**/test_*.py was matched exactly once by class and method.",
+    "roster_sha256": "30e0fb80fd85245cd6a06f991d45847652b693936e081037e44f301da1783129",
+    "stdout_sha256": "0060170842c87d4b394347fc4684c8fc1fda19c6ce2a76b9a6a5df2574bb763e",
+    "stderr_sha256": "819f664cfbf20f38759a115d6f7ed7c993f45acb879c6ec92955113b5b99b985",
+    "windows": "NOT_RUN"
+  },
+  "web": {
+    "cdp_cli_observations": [
+      {
+        "exit_code": 0,
+        "manifest_sha256": "116dc8161695dacc74ce8ead65b99b8db9633f09c6463d6d05f4064185fcf086",
+        "marker": "5",
+        "metadata_sha256": "e949a3bbcced59d6667982a3e261a3d48e58ab49439a5f1819305fef03fd9126",
+        "predicate": "G5-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "67d16df7903759463c55dde4f1fb7d1cca35d5dd56db758ffd88507ebc783d4b",
+        "protocol": "1.3",
+        "run": "baseline-web",
+        "state": "PASS",
+        "status": "EVIDENCE_READY",
+        "timeout": false
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "e77c7b34802333cf0ff3cfc9b8c2b259f4503fb4d11e0f6f9b27d5b689575a9a",
+        "marker": "5",
+        "metadata_sha256": "8bcc5ca6d180047924873899f105fc4a26cf4ad45471ca7ca2e7e0f086311968",
+        "predicate": "build-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "01771cb2e0e47396f4d436868c5915789f2287fb752246466a7acb4f0c6c504f",
+        "protocol": "1.3",
+        "run": "build-run-full",
+        "state": "PASS",
+        "status": "EVIDENCE_READY",
+        "timeout": false
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "6cf1236c01fdae978df7b939d6d6e9ade60b11ef516f47c7621104b89415b4b2",
+        "marker": null,
+        "metadata_sha256": "86a10c24ff5f6b04194f1c423c980748cebf0fcb8f52c5cf4e29eaadf81e00ec",
+        "predicate": "build-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "89ab3c55f72cd0b096f559a6cba2a79b5cab3c93e5c6cf93cfef072f2f846983",
+        "protocol": "1.3",
+        "run": "build-run-missing",
+        "state": "FAIL",
+        "status": "HOLD",
+        "timeout": false
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "eb1b4cac72835ff4c6eb2fc3b9d05fb215b32f2e2a1bcad190b9804cb6aa0abd",
+        "marker": "5",
+        "metadata_sha256": "abc2dcda9933cc226872517eff363267beb8a6bc06300fff039a751be21c8631",
+        "predicate": "G5-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "67d16df7903759463c55dde4f1fb7d1cca35d5dd56db758ffd88507ebc783d4b",
+        "protocol": "1.3",
+        "run": "baseline-bound",
+        "state": "PASS",
+        "status": "EVIDENCE_READY",
+        "timeout": false
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "d856efb3f746eb31455d4b6defbf2a2eacc89cd933f3754eb13c5f0f1dee73f1",
+        "marker": "5",
+        "metadata_sha256": "0e0d548b868fb66e8cc3ea3423d4011c922301734ce3e1fbe865ba668b87e7cd",
+        "predicate": "G5-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "a1842e255abd5100b45dcdf0e6421c0ac5ad1137e7c5f3511ed55c1cc827c639",
+        "protocol": "1.3",
+        "run": "baseline-marker",
+        "state": "ERROR",
+        "status": "HOLD",
+        "timeout": true
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "426cd571cc2db8009c665945cd918fef54deae0386eb63b3651c599e9c2a05ee",
+        "marker": null,
+        "metadata_sha256": "5a8a1aebf0b56c1fd0795ddd0ba4493a4f28b5258e2802843728f71894d4d122",
+        "predicate": "G5-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "1f3127af91f2dfef0497c1b03927ae76cc660d7c02184676ce4eefb1fe04f85b",
+        "protocol": "1.3",
+        "run": "baseline-version",
+        "state": "FAIL",
+        "status": "HOLD",
+        "timeout": false
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "3bdd272206995770e75804a82c94d2f0895bdcb653792390a870d08bd8beb34e",
+        "marker": null,
+        "metadata_sha256": "c87efe71a1b679028c649efee41c2b7fab049ca7feaf5b1eb8075f581d0e8e05",
+        "predicate": "G5-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "49e16371c17d0c7ac72db60610922911c0ab4f38a81359285415e028e8451a0c",
+        "protocol": "1.3",
+        "run": "baseline-script",
+        "state": "FAIL",
+        "status": "HOLD",
+        "timeout": false
+      },
+      {
+        "exit_code": 0,
+        "manifest_sha256": "a7077adf5122ef10398da5449b74d4368aa8bb6ed8f480ead5aa492451153081",
+        "marker": null,
+        "metadata_sha256": "7f19cce73fe1bc8960cef81ecc0ff63477f7de21afa68716239932a2ea26fb42",
+        "predicate": "G5-browser",
+        "product": "HeadlessChrome/158.0.8127.0",
+        "profile_sha256": "6e2490f7dcfd2f22d572e3bb085acd34c294727b4874bb5afa1024fcfb6430b7",
+        "protocol": "1.3",
+        "run": "baseline-external",
+        "state": "FAIL",
+        "status": "HOLD",
+        "timeout": false
+      }
+    ],
+    "cdp_note": "CLI predicates record 3 expected positive evaluations and 5 deliberate negative controls. Missing JSON, wrong marker, version, throwing script and external request correctly HOLD. These are distinct from unittest results.",
+    "local_fixture": {
+      "scope": "SYNTHETIC_TEST_ONLY",
+      "status": "STABLE_PROMOTED",
+      "fresh_checks": 2
+    },
+    "dump_dom_only": {
+      "rerun": {
+        "command": "python3 -I -B -m unittest discover -s stand/tests -p test_browser_dump_original.py -v",
+        "seconds": 12.092,
+        "status": "FAIL",
+        "log_sha256": "1d39a7af9751fe09fa0401aa940eb0df4023adb6ad96550825bf958a13c4ce55"
+      },
+      "observation": {
+        "state": "ERROR",
+        "mode": "DUMP_DOM_ONLY",
+        "requested_product": "HeadlessChrome/158.0.8127.0",
+        "plan_executable_sha256": null,
+        "timeout_s": 12,
+        "commands": [
+          {
+            "kind": "real-chromium-dump-dom",
+            "exit_code": 0,
+            "elapsed_ms": 21,
+            "timeout": false,
+            "output_exceeded": false,
+            "incomplete_io": false,
+            "stdout_bytes": 22,
+            "stdout_sha256": "6edfff885f2f1857984abdd007979428c6374593f690c5fafa51c1bbadc007ec"
+          },
+          {
+            "kind": "real-chromium-dump-dom",
+            "exit_code": -9,
+            "elapsed_ms": 12017,
+            "timeout": true,
+            "output_exceeded": false,
+            "incomplete_io": false,
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "requests": [
+          [
+            "GET",
+            "/index.html",
+            200
+          ],
+          [
+            "GET",
+            "/app.js",
+            200
+          ],
+          [
+            "GET",
+            "/data.json",
+            200
+          ]
+        ],
+        "metadata_sha256": "9ae14645bd3ac7a357565f3d99369959e5dfeff88f50a73c060ed8d29c164e6f",
+        "dom_smoke": "NOT_RUN",
+        "reason": "browser dump process/capture/exit failed",
+        "shell_version": "Chromium 158.0.8127.0",
+        "console_token_in_stderr": true,
+        "negative": "NOT_RUN"
+      },
+      "name": "DumpNative.test_one_bounded_native_reduced_positive_then_negative",
+      "failed_assertion": "stand/tests/p16_original/test_browser_dump.py:29",
+      "expected": "NOT_RUN for the advanced gate with a successful reduced smoke",
+      "actual": "ERROR in the positive fixture. Version command exited 0. No dump stdout before the 12 s budget. The runner terminated the process. Negative case not reached.",
+      "independent_rerun_evidence": "DETPROF_BROWSER_EVIDENCE points to a fresh diagnostics directory. One focused replay only.",
+      "static_note": "On Linux the version command occupies stdout:0, the dump occupies stdout:1. The original assertion at line 31 targets stdout:0. That assertion was not reached. No change to checks or gates.",
+      "full_invocations": [
+        {
+          "elapsed_ms": 20,
+          "exit": 0,
+          "timeout": false
+        },
+        {
+          "elapsed_ms": 12017,
+          "exit": -9,
+          "timeout": true
+        }
+      ]
+    },
+    "executable_note": "SHA256 checked before and after run. Original P1.6 tests take product + executable, the CLI additionally validates executable_sha256. No mode fallback.",
+    "unconfigured_note": "Tests of missing configurations never supply browser proof. No skip converted to a pass."
+  },
+  "h60": {
+    "accepted_sha256": "da51176bb571fb7a2df837dd043ec74c13c280adde56160586561b5f45140a48",
+    "admissions": 1,
+    "authorization": "NONE",
+    "child_exit": 0,
+    "compact_bytes": 2389,
+    "corrupt_dependency": "HOLD",
+    "corrupt_report": "HOLD",
+    "facts": {
+      "questions": {
+        "as_of": "2027-01-01",
+        "gate": "HOLD",
+        "source_inputs_for": [
+          "sample-1",
+          "sample-2",
+          "sample-3"
+        ],
+        "state": "PENDING"
+      },
+      "requirements": {
+        "performed": false,
+        "photo_comparison": "CONDITIONAL",
+        "requires": "approved sources"
+      },
+      "user": {
+        "inputs": [
+          "sample-1",
+          "sample-2",
+          "sample-3"
+        ],
+        "request_again": false,
+        "state": "RESTORED"
+      }
+    },
+    "fresh_worker_launches": 0,
+    "full_bytes": 8783,
+    "original_launches": 1,
+    "replay": "DUPLICATE",
+    "report_sha256": "579c59b9d7e01cf9d71f0d8ac64ef11618ecf68ef5cd1c231b8787c78f170a9b"
+  },
+  "actualizer": {
+    "status": "INDEXED",
+    "local": {
+      "added": [],
+      "changed_files": [],
+      "removed": [],
+      "stale_links": []
+    },
+    "symbol_counts": {
+      "CORE": 483,
+      "DEMO": 33,
+      "MAINTENANCE": 17,
+      "REFERENCE": 272,
+      "TEMPLATE": 4,
+      "TEST": 472
+    },
+    "unmapped_count": 1052,
+    "map_sha256": "7ab6c236213eeb955f7ba0d03ebf554b7b4740b6451337de44e9a3f27ab5d6b9",
+    "origin": "OWN",
+    "capability": "handoff-qualification"
+  },
+  "limitations": [
+    "One synthetic Linux handoff. Same retained fixture, queue, immutable record, reviewed pin and coordinator bindings. Reopened by a separate spawned interpreter. No claim of crash atomicity, cold restore after lost state or arbitrary-code isolation.",
+    "The previously accepted report concerns the prior synthetic edit only. Open facts for task two are provided separately. No real source requests, photo comparison, external workers or user projects.",
+    "One full suite. Targeted preflight and one diagnostic repeat of the failed dump are outside its totals. No change to existing expectations or production code.",
+    "No Windows verification, production approval, publication or live promotion. Browser traces, private state and raw local logs excluded."
+  ],
+  "qualification": "HOLD_DUMP_DOM_ONLY",
+  "unchanged_runtime": true,
+  "reproduction": [
+    "Start from the Git branch in the full bundle on Linux. Run at the root of the checked-out template. Verify the executable SHA-256 separately. Use an absolute local executable; no shell command substitution from untrusted data.",
+    "Use the environment fields above. Keep DETPROF_BROWSER_EVIDENCE absent for the full suite. The targeted preflight and dump replay used different new external directories for traces.",
+    "From a normal TemporaryDirectory on the same runner check that git rev-parse --show-toplevel returns 128 with no ancestor markers. Initialize only a nested disposable project, then require its own top-level path when invoked in its src directory.",
+    "Run the two single-test preflight commands, the local-page test and H6 test recorded above. Recheck the temporary directory before running the full regression command once.",
+    "python3 -I -B stand/actualize.py --map",
+    "python3 -I -B stand/actualize.py --map --find handoff-qualification"
+  ],
+  "recommendation": "Keep DUMP_DOM_ONLY unresolved for this executable. Verify reduced mode independently with a compatible pinned browser. Preserve the mandatory CDP_FULL predicate and existing checks."
+}
