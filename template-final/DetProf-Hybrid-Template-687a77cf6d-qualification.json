@@ -1,0 +1,314 @@
+{
+  "actualizer": {
+    "anchors": 235,
+    "capabilities": 30,
+    "files": 98,
+    "github_directory": false,
+    "local": {
+      "added": [],
+      "changed_files": [],
+      "removed": [],
+      "stale_links": []
+    },
+    "online_latest": "NOT_RUN",
+    "relative_links_checked": 60,
+    "roles": {
+      "CORE": 486,
+      "DEMO": 33,
+      "MAINTENANCE": 17,
+      "TEST": 477
+    },
+    "self_check": "NO_CHANGE",
+    "status": "INDEXED",
+    "symbols": 1013,
+    "unassigned_symbols": 793,
+    "watches": 7
+  },
+  "added": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "PASS": 2,
+    "SKIP": 0
+  },
+  "counts": {
+    "ERROR": 0,
+    "FAIL": 1,
+    "PASS": 212,
+    "SKIP": 0
+  },
+  "elapsed_seconds": 353.285,
+  "evidence_archive": {
+    "bytes": 128831,
+    "file": "DetProf-Hybrid-Template-687a77cf6d-evidence.zip",
+    "sha256": "fc89735e48d727f8946510b6acb139fdd2d2abd87ba862387b6f04df1ffa2da8"
+  },
+  "flags": {
+    "authorization": "NONE",
+    "default_cli": "unchanged authority",
+    "new_license": false,
+    "production": "HOLD",
+    "push": false,
+    "real_project_used": false,
+    "release": "HOLD",
+    "seal_approved": false,
+    "windows": "NOT_RUN"
+  },
+  "groups": {
+    "CDP_FULL_CLI": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 3,
+      "SKIP": 0
+    },
+    "CDP_FULL_native": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 4,
+      "SKIP": 0
+    },
+    "DUMP_DOM_ONLY": {
+      "ERROR": 0,
+      "FAIL": 1,
+      "PASS": 0,
+      "SKIP": 0
+    },
+    "browser_plan_guards": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 3,
+      "SKIP": 0
+    },
+    "linux_other": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 191,
+      "SKIP": 0
+    },
+    "project_isolation": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 2,
+      "SKIP": 0
+    },
+    "web_static": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 2,
+      "SKIP": 0
+    },
+    "web_without_CDP_hold": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 7,
+      "SKIP": 0
+    }
+  },
+  "modules": 39,
+  "original": {
+    "ERROR": 0,
+    "FAIL": 1,
+    "PASS": 210,
+    "SKIP": 0
+  },
+  "preflight": {
+    "architecture": "x86_64",
+    "browser_exe_sha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "browser_product": "HeadlessChrome/158.0.8127.0",
+    "browser_version": "Chromium 158.0.8127.0",
+    "controls": {
+      "cdp_full": {
+        "actual": true,
+        "elapsed_s": 0.46,
+        "rc": 0,
+        "test": "test_actual_dynamic_js_dom_console_and_local_resource"
+      },
+      "p12": {
+        "actual": true,
+        "elapsed_s": 2.51,
+        "rc": 0,
+        "test": "test_allowed_edit_delete_and_known_new_restore_exact"
+      },
+      "p13": {
+        "actual": true,
+        "elapsed_s": 1.037,
+        "rc": 0,
+        "test": "test_exact_post_commit_acceptance_without_mandatory_relay"
+      },
+      "queue": {
+        "actual": true,
+        "elapsed_s": 11.936,
+        "rc": 0,
+        "test": "test_lost_ack_and_archive_commit_restart"
+      }
+    },
+    "git": "git version 2.56.1",
+    "neutral_rc": 128,
+    "node": "v24.24.0",
+    "os": "Linux",
+    "python": "3.12.16",
+    "synthetic_git_toplevel_exact": true,
+    "tempfile_gettempdir_is_explicit": true,
+    "temporarydirectory_under_selected": true
+  },
+  "problem": {
+    "classification": "Supplemental diagnostic HOLD. Real process timed out in the positive case before dynamic DOM was available. Negative case not reached. Never an alternative to CDP_FULL.",
+    "scenario": {
+      "assets": [
+        [
+          "GET",
+          "/index.html",
+          200
+        ],
+        [
+          "GET",
+          "/app.js",
+          200
+        ],
+        [
+          "GET",
+          "/data.json",
+          200
+        ]
+      ],
+      "commands": [
+        {
+          "elapsed_ms": 20,
+          "exit_code": 0,
+          "incomplete_io": false,
+          "output_exceeded": false,
+          "timeout": false
+        },
+        {
+          "elapsed_ms": 12046,
+          "exit_code": -9,
+          "incomplete_io": false,
+          "output_exceeded": false,
+          "timeout": true
+        }
+      ],
+      "dom_smoke": "NOT_RUN",
+      "negative_case": "NOT_RUN",
+      "reason": "browser dump process/capture/exit failed",
+      "state": "ERROR"
+    },
+    "test": "detprof_p16_original_dump_tests.DumpNative.test_one_bounded_native_reduced_positive_then_negative",
+    "test_status": "FAIL"
+  },
+  "provenance": {
+    "all_test_ids_verified": true,
+    "matched_log_hashes": 39,
+    "previous_results_counted": false,
+    "previous_wip_confirmed_by_exact_sha": true,
+    "prior_checkpoint": {
+      "completed_modules_at_earlier_save": 10,
+      "final_completed_modules": 39,
+      "prior_files_unmodified": 108,
+      "prior_log_prefixes_extended": [
+        "test_cli_build.py.log",
+        "test_h10_automation.py.log",
+        "test_h23_reservation.py.log"
+      ],
+      "source_verified": true
+    },
+    "records_sha256": "c7274be5749a2db45de88c08ed85be824ec3cbb258127056cbe34e6dd3fce498",
+    "source_check_sha256": "5084539dbe959a8d3da048f798d818364362d7a4b10025eb3ac4ad255b19902a"
+  },
+  "runner": "Linux x86_64, per-file unittest discovery, three independent buckets, fresh directory per module",
+  "source": {
+    "archive": "https://github.com/BwanaTauni/DetProf-Relay/tree/aabd5b3ca5f731e4dec124a749dcdeffc72cc99a",
+    "basis": "342eeb203626a9cdd571c811e6bae7468bacc9df",
+    "branch": "research/detprof-hybrid-template",
+    "bundle": {
+      "bytes": 330908,
+      "file": "DetProf-Hybrid-Template-687a77cf6d.bundle",
+      "sha256": "4fa63fcf92aea4f10eb22e3e677d25d79ff55999fba6bb3e5ac6652ce942975b"
+    },
+    "files": 126,
+    "head": "687a77cf6ddcfbc47283fcc14a0a5e80517e9ed5",
+    "name": "DetProf-Hybrid-Template",
+    "parent": "0e54ef6c3a36c24143bbcdb581c812ad275ba823",
+    "source_tree": "4f34b3dc135b77dcbbb375263c06f85e381cbaf1",
+    "tree": "24bde6550ed35e74da665ce1c7c955200914ef66",
+    "zip": {
+      "bytes": 352692,
+      "file": "DetProf-Hybrid-Template-687a77cf6d.zip",
+      "sha256": "42431f4ee9eaa71131c216b4579f65ce9dc4ccce9deb8991d4ec2e7c310afb96"
+    }
+  },
+  "source_validation": {
+    "archived_only": {
+      "archived-example": 28,
+      "historical-doc": 15,
+      "legacy-runtime": 53
+    },
+    "external_latest_not_checked": true,
+    "internal_markdown_links": 60,
+    "matching_zip_git_blob_count": 126,
+    "no_git_lfs_pointers": true,
+    "original_fresh_restore_strict_fsck": true,
+    "readme_sha256": "82f67dcb9c2a0d9a38aa3fac977eee803b12af50c35a05493efa9d401a130d73",
+    "seal_preserved_sha256": "51a968adc097f9ea449b906056048afcca27c136d1e122d00166e7be08aba871",
+    "tracked_files_verified": true,
+    "zip_comment_matches_head": true
+  },
+  "suite_green": false,
+  "tests": 213,
+  "verdict": "HOLD_REDUCED_DIAGNOSTIC",
+  "workspace": {
+    "cold_start": {
+      "A_B_A": {
+        "A": "A 5",
+        "B": "B 5",
+        "bad_build": "HOLD",
+        "entries": 141,
+        "foreign_approval": "HOLD",
+        "install_sha256": "c56752fd255f14fb3743b8266770999dbf337fa1a6951e3dcea8b1a7a5b6d145",
+        "order": "A-B-A",
+        "scope": "SYNTHETIC_TEST_ONLY",
+        "stable_preserved": true,
+        "unchanged": true
+      },
+      "check": "NO_CHANGE",
+      "commands_sha256": "a78376e45e8be838e9fdbf811d60792f365d34d5a8fa08068716476c90ef3e6a",
+      "elapsed_s": 42.777,
+      "entry_states": [
+        "PROJECT_INITIALIZED",
+        "CONTEXT_VALIDATED",
+        "HOLD"
+      ],
+      "map": "INDEXED",
+      "rc": 0
+    },
+    "demos": {
+      "after_sha256": "b2adbe7b5ac48af52934d6c956d09cc0436bf89ee89e2ed44f5436cee4c2ab6d",
+      "before_sha256": "b2adbe7b5ac48af52934d6c956d09cc0436bf89ee89e2ed44f5436cee4c2ab6d",
+      "entries": 187,
+      "events": [],
+      "writable_before": 0
+    },
+    "duplicate_payload_registration": "A owner file with authentic digest at B, matching source inventory, distinct bootstrap. HOLD before probes.",
+    "labels": [
+      "same-run",
+      "build-run-one",
+      "build-one",
+      "release-one"
+    ],
+    "note": "Operator and demonstration installation was physically read-only including Git. Suite used a separate unchanged extraction with ordinary owner permissions for copying synthetic fixtures. No security guarantee against arbitrary code.",
+    "operator": {
+      "after_sha256": "b2adbe7b5ac48af52934d6c956d09cc0436bf89ee89e2ed44f5436cee4c2ab6d",
+      "before_sha256": "b2adbe7b5ac48af52934d6c956d09cc0436bf89ee89e2ed44f5436cee4c2ab6d",
+      "entries": 187,
+      "events": [],
+      "writable_before": 0
+    },
+    "result": "No change to the template. Only B recorded the foreign-approval denial. Bad smoke preserved B stable and A. Recheck A left B unchanged.",
+    "suite_copy": {
+      "after_sha256": "5084539dbe959a8d3da048f798d818364362d7a4b10025eb3ac4ad255b19902a",
+      "before_sha256": "5084539dbe959a8d3da048f798d818364362d7a4b10025eb3ac4ad255b19902a",
+      "entries": 141,
+      "events": [],
+      "writable_before": 141
+    },
+    "test_scope": "SYNTHETIC_TEST_ONLY"
+  }
+}
