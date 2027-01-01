@@ -1,0 +1,41 @@
+{
+  "authorization": "NONE",
+  "baseline_launches": 1,
+  "build_release": "NOT_RUN",
+  "checks": {
+    "errors": 0,
+    "excluded": "validated title clock suffix",
+    "failed": 0,
+    "input_mutation": "REJECTED",
+    "normalized_output_equal": true,
+    "passed": 7,
+    "report_mutation": "REJECTED",
+    "skipped": 0
+  },
+  "decision": "EVIDENCE_READY",
+  "entry": "core_v4.inspector_protocol.Inspector.issue_with_report + verify",
+  "extra_postcheck": "INCOMPLETE: separate summary reader KeyError predicate_id",
+  "inspector_receipt_sha256": "a3f70b3b66b556676f65223c77f30d0b5c4efacaa3ed477e1039145a334fee09",
+  "process_exit": {
+    "direct": 0,
+    "dispatch": 72,
+    "replay": 0,
+    "restart": 0,
+    "worker": 0
+  },
+  "queue": "NOT_RUN_NO_APPROVED_TICKET",
+  "restart": "Intentional coordinator exit 72 after persisted delivery. Fresh inspection and verification of the same receipt.",
+  "schema": "detprof.offline-pilot.public-wip.v1",
+  "scope": "One offline local application on frozen inputs. No private payload in this summary.",
+  "stand_commit": "342eeb203626a9cdd571c811e6bae7468bacc9df",
+  "stand_tree": "4f34b3dc135b77dcbbb375263c06f85e381cbaf1",
+  "status": "WIP",
+  "timing_ns_single_sample": {
+    "direct": 818516392,
+    "including_replay_ns": 5669954671,
+    "until_evidence_ns": 3848554877,
+    "worker": 768693035
+  },
+  "worker_launches": 1,
+  "worker_restarts": 0
+}
